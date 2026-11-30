@@ -1,5 +1,5 @@
 /* 由 scripts/build-static.ps1 生成，请勿手改。PWA 离线缓存。 */
-const CACHE='kaibang-v2-8e16361601a1';
+const CACHE='kaibang-v2-9a69a7e9cac5';
 const PRECACHE=[
   "/",
   "/index.html",

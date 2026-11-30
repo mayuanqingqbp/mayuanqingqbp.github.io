@@ -245,6 +245,26 @@ if($numCount -and [int]$numCount -ne $expectedTools){ $fail.Add("index.html 统�
 $curCount=[regex]::Match($html,'编号 001–(\d+) 为常用精选').Groups[1].Value
 if($curCount -and [int]$curCount -ne $expectedCurated){ $fail.Add("index.html 精选编号写 $curCount，数据源是 $expectedCurated（重跑 build-static.ps1）") }
 
+# ---------- 3b. 日期口径：工具页可见「更新」= JSON-LD dateModified = sitemap 里同一条 URL 的 lastmod ----------
+# 2026-11-30 线上出过不一致：页面写 11-30（取的是文件 mtime），sitemap 写 11-28（取的是数据源提交日）。
+$smText=[IO.File]::ReadAllText((Join-Path $root 'sitemap.xml'),[Text.Encoding]::UTF8)
+$smDate=@{}
+foreach($m in [regex]::Matches($smText,'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>')){ $smDate[$m.Groups[1].Value]=$m.Groups[2].Value }
+$dateBad=New-Object System.Collections.Generic.List[string]
+$dateChecked=0
+foreach($f in (Get-ChildItem (Join-Path $root 'tools') -Filter *.html)){
+  $dateChecked++
+  $t=[IO.File]::ReadAllText($f.FullName,[Text.Encoding]::UTF8)
+  $vis=[regex]::Match($t,'<span>更新 ([0-9-]{10})</span>').Groups[1].Value
+  $ldm=[regex]::Match($t,'"dateModified":"([0-9-]{10})"').Groups[1].Value
+  $lm=$smDate['https://kaibang.net/tools/'+$f.Name]
+  if(-not $vis -or -not $ldm -or -not $lm -or -not ($vis -eq $ldm -and $ldm -eq $lm)){
+    if($dateBad.Count -lt 5){ $dateBad.Add($f.Name+' 更新='+$vis+' dateModified='+$ldm+' lastmod='+$lm) }
+  }
+}
+if($dateBad.Count){ $fail.Add("$dateChecked 个工具页里日期口径不一致（重跑 build-static.ps1），例：$($dateBad -join '; ')") }
+else { "日期口径: $dateChecked 个工具页 更新/dateModified/lastmod 三处一致" }
+
 # ---------- 4. 热榜分类规则：前端与 Netlify 函数必须一致 ----------
 $appJs=[IO.File]::ReadAllText((Join-Path $root 'assets\app.js'),[Text.Encoding]::UTF8)
 $fnJs=[IO.File]::ReadAllText((Join-Path $root 'netlify\functions\trending.mjs'),[Text.Encoding]::UTF8)

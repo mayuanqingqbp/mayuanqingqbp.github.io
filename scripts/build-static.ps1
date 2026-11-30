@@ -388,6 +388,28 @@ $COMMON_FOOTER=@"
 <script src="/assets/monetize.js"></script>
 "@
 
+# ---------- 内容日期口径（工具页可见「更新」/ JSON-LD dateModified / sitemap lastmod 共用同一个值）----------
+# 只认「内容来源文件」最后一次 Git 提交的日期，不用文件 mtime：Git 检出会把 mtime 刷成检出当天，
+# 用 mtime 会让 500 个工具页标着没发生过的更新日，还会和 sitemap 里同一条 URL 的 lastmod 对不上
+# （2026-11-30 线上实测：页面写 11-30、sitemap 写 11-28）。需要完整历史，见 build-static.yml 的 fetch-depth: 0。
+$gitExe=$null
+$gitCmd=Get-Command git -ErrorAction SilentlyContinue
+if($gitCmd){ $gitExe=$gitCmd.Source }
+elseif(Test-Path 'C:\Program Files\Git\cmd\git.exe'){ $gitExe='C:\Program Files\Git\cmd\git.exe' }
+function Get-ContentDate([string]$rel){
+  if($gitExe){
+    $d=& $gitExe -C $root log -1 --format=%cs -- $rel 2>$null
+    if($LASTEXITCODE -eq 0 -and "$d" -match '^\d{4}-\d{2}-\d{2}$'){ return "$d" }
+  }
+  return (Get-Item (Join-Path $root $rel)).LastWriteTimeUtc.ToString('yyyy-MM-dd')
+}
+$dataDate=Get-ContentDate 'data/tools-data.js'
+$altDate=Get-ContentDate 'data/alternatives.js'
+$indexDate=Get-ContentDate 'index.html'
+$toolDate=if($altDate -gt $dataDate){$altDate}else{$dataDate}
+$starDate=Get-ContentDate 'data/stars.js'
+if($starDate -gt $toolDate){$toolDate=$starDate}
+
 # ---------- tool pages ----------
 foreach($d in $all){
   $cat=$CATS[$d.cat]; if(-not $cat){$cat=@{label='其他'}}
@@ -400,7 +422,7 @@ foreach($d in $all){
   $rel=$null
   if($hasRepo -and $repoByFullName.ContainsKey([string]$d.repo.ToLowerInvariant())){$rel=$repoByFullName[[string]$d.repo.ToLowerInvariant()]}
   $version=if($rel -and $rel.tag){[string]$rel.tag}else{''}
-  $dataDate=(Get-Item -LiteralPath $index).LastWriteTime.ToString('yyyy-MM-dd')
+  $pageDate=$toolDate   # 与 sitemap 中这条 URL 的 lastmod 同一个来源，不再用文件 mtime
   $canon=$d._canon
   $desc=[string]$d.desc
   if(-not $desc){$desc=[string]$d.intro}
@@ -421,7 +443,7 @@ foreach($d in $all){
   if($d.lic -and -not $closed -and $d.lic -match '^[A-Za-z][A-Za-z0-9.-]+$'){$ld['license']='https://spdx.org/licenses/'+$d.lic+'.html'}
   # 只加可核验的版本与日期；不编造评分，因此不加 aggregateRating
   if($version){$ld['softwareVersion']=$version}
-  $ld['dateModified']=$dataDate
+  $ld['dateModified']=$pageDate
   $crumb=@{'@context'='https://schema.org';'@type'='BreadcrumbList';itemListElement=@(
     @{'@type'='ListItem';position=1;name='首页';item='https://kaibang.net/'},
     @{'@type'='ListItem';position=2;name='全部工具';item='https://kaibang.net/all-tools.html'},
@@ -444,7 +466,7 @@ foreach($d in $all){
   $langText=[string]$d.lang
   $strip='<div class="data-strip"><span class="stars">★ '+(Esc $starText)+'</span><span>'+(Esc $langText)+'</span><span>'+(Esc $(if($closed){'闭源对照'}else{$d.lic}))+'</span>'
   if($version){$strip+='<span>版本 '+(Esc $version)+'</span>'}
-  $strip+='<span>更新 '+$dataDate+'</span></div>'
+  $strip+='<span>更新 '+$pageDate+'</span></div>'
 
   # 下载区：镜像取自 REPOS_DL（与首页卡片同源），git clone 行可一键复制
   $dlZone=''
@@ -815,33 +837,18 @@ $COMMON_FOOTER
 WriteUtf8 (Join-Path $root 'guides\index.html') $gindex
 
 # ---------- sitemap ----------
-# lastmod 取内容来源的修改时间，而不是构建当天：只改了 JS/CSS 时不会把 465 条 URL 全标成"今天更新"。
-# 但 Git 检出后文件 mtime 会变成检出时间，CI 每次构建都会把日期刷成当天并产生无意义提交，
-# 所以优先用文件最后一次 Git 提交的日期（需完整历史，见 build-static.yml 的 fetch-depth: 0）。
-$gitExe=$null
-$gitCmd=Get-Command git -ErrorAction SilentlyContinue
-if($gitCmd){ $gitExe=$gitCmd.Source }
-elseif(Test-Path 'C:\Program Files\Git\cmd\git.exe'){ $gitExe='C:\Program Files\Git\cmd\git.exe' }
-function Get-ContentDate([string]$rel){
-  if($gitExe){
-    $d=& $gitExe -C $root log -1 --format=%cs -- $rel 2>$null
-    if($LASTEXITCODE -eq 0 -and "$d" -match '^\d{4}-\d{2}-\d{2}$'){ return "$d" }
-  }
-  return (Get-Item (Join-Path $root $rel)).LastWriteTimeUtc.ToString('yyyy-MM-dd')
-}
-$dataDate=Get-ContentDate 'data/tools-data.js'
-$altDate=Get-ContentDate 'data/alternatives.js'
-$indexDate=Get-ContentDate 'index.html'
-$toolDate=if($altDate -gt $dataDate){$altDate}else{$dataDate}
+# lastmod 用上面「内容日期口径」算出的同一个变量：工具页用 $toolDate（页面上可见的「更新」也是它），
+# 静态页用 $indexDate（guides 的正文写在 index.html 的 <article class="guide"> 里，所以同源）。
+# 只改 JS/CSS 时这些日期不动，不会把 522 条 URL 全刷成「今天更新」。
 $sb=New-Object System.Text.StringBuilder
 [void]$sb.Append('<?xml version="1.0" encoding="UTF-8"?>'+"`n")
 [void]$sb.Append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"`n")
 [void]$sb.Append("  <url><loc>https://kaibang.net/</loc><lastmod>$indexDate</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`n")
-[void]$sb.Append("  <url><loc>https://kaibang.net/all-tools.html</loc><lastmod>$dataDate</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`n")
+[void]$sb.Append("  <url><loc>https://kaibang.net/all-tools.html</loc><lastmod>$toolDate</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`n")
 [void]$sb.Append("  <url><loc>https://kaibang.net/guides/</loc><lastmod>$indexDate</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`n")
 [void]$sb.Append("  <url><loc>https://kaibang.net/sponsor.html</loc><lastmod>$indexDate</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>`n")
 foreach($k in $CAT_ORDER){
-  [void]$sb.Append("  <url><loc>https://kaibang.net/categories/$k.html</loc><lastmod>$dataDate</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`n")
+  [void]$sb.Append("  <url><loc>https://kaibang.net/categories/$k.html</loc><lastmod>$toolDate</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`n")
 }
 foreach($a in $articles){
   [void]$sb.Append("  <url><loc>https://kaibang.net/guides/$($a.Groups[2].Value).html</loc><lastmod>$indexDate</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`n")
