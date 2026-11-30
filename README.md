@@ -2,11 +2,18 @@
 
 **在线地址：<https://kaibang.net/>** ｜ 全部工具 <https://kaibang.net/all-tools.html> ｜ 选购指南 <https://kaibang.net/guides/> ｜ 赞助与合作 <https://kaibang.net/sponsor.html>
 
-[https://kaibang.net/](https://kaibang.net/) 的优化版站点。在原始发布包（单页 `index.html`）基础上做了功能修复、安全加固、性能优化、SEO 与无障碍改造，仍然是**纯静态站点**——不需要构建工具、不需要 npm，用任意静态服务器打开就能跑（字体和 CSP 需要 HTTP 环境，见第三节）。
+[https://kaibang.net/](https://kaibang.net/) 的优化版站点。在原始发布包（单页 `index.html`）基础上做了功能修复、安全加固、性能优化、SEO 与无障碍改造，仍然是**纯静态站点**——不需要构建工具、不需要 npm，用任意静态服务器打开就能跑（字体要 HTTP 环境，见第三节）。
 
 - 收录条目：**500**（常用精选 221 + 小众优选 279；编号冻结，后续只做同编号替换）
 - 分类：8 大类（开发 / AI / 设计 / 系统 / 效率 / 网络 / 媒体 / 自托管）
-- 部署：Netlify（含 2 个 Serverless 函数 + 一个可选 GitHub Actions 构建工作流）
+- 部署：GitHub Pages（仓库 `mayuanqingqbp/mayuanqingqbp.github.io`，`main` 分支发布，自定义域名 kaibang.net）
+- 线上实测（2026-11-30 21:3x）：工具页 500、分类页 8、指南页 11、`sitemap.xml` 522 条 URL、
+  工具图标 390 个 128px WebP（PNG 已全删）、`sw.js` CACHE=`kaibang-v2-8e16361601a1`、仓库跟踪文件 973
+- ⚠ Pages 不支持自定义响应头：线上**没有任何 CSP / Cache-Control 头**（实测 `/_headers` 返回 404、
+  `/_redirects` 只当普通文件返回不执行）。仓库里的 CSP 管线本身还在跑：`build-static.ps1` 把 CSP 写进
+  `netlify.toml`、`check-build.ps1` 校验内联脚本哈希、`scripts/serve.ps1` 本地预览时按它发头
+  —— 即**本地预览发的头线上没有**，这是已知缺口（解法见第五节）。
+  `netlify/`、`netlify.toml`、`_redirects` 在 Pages 上都不生效，留在仓库里备着。
 
 ---
 
@@ -81,9 +88,9 @@ kaibang-v2/
 ├─ index.html                 # 单页应用主体（36 KB，无内联脚本 / 内联样式）
 ├─ all-tools.html             # 全部工具索引（生成）
 ├─ 404.html                   # 自定义 404 + 搜索框（生成）
-├─ tools/                     # 447 个工具详情页（生成）
+├─ tools/                     # 500 个工具详情页（生成）
 ├─ categories/                # 8 个分类页 dev/ai/…/host.html（生成）
-├─ guides/                    # 6 篇指南 + index.html 索引（生成，芯片直链工具页）
+├─ guides/                    # 10 篇指南 + index.html 索引（生成，芯片直链工具页）
 ├─ assets/
 │  ├─ theme.js                # 主题恢复（head 内阻塞执行，防闪白）
 │  ├─ app.js                  # 主业务逻辑（38 KB）
@@ -102,42 +109,54 @@ kaibang-v2/
 ├─ fonts/
 │  ├─ archivo-latin-var.woff2         # 20.5 KB（104 字符子集）
 │  └─ jetbrains-mono-latin-var.woff2  # 24.4 KB
-├─ netlify/
+├─ netlify/                   # ⚠ 旧 Netlify 部署遗留的参考文件，Pages 上不执行（/api/* 线上 404）
 │  └─ functions/
-│     ├─ trending.mjs         # GET /api/trending
-│     └─ releases.mjs         # GET /api/releases
+│     ├─ trending.mjs         # GET /api/trending（历史，现由 data/trending-*.json 快照替代）
+│     └─ releases.mjs         # GET /api/releases（历史）
 ├─ scripts/
 │  ├─ build-static.ps1        # 一条命令重建所有生成物
 │  ├─ check-build.ps1         # 部署前自检
 │  ├─ audit-data.ps1          # 数据体检：许可证/链接/stars/版本配置
-│  └─ update-stars.ps1        # 更新 stars 快照（批量 GitHub API）
+│  ├─ update-stars.ps1        # 更新 stars 快照（批量 GitHub API）
+│  ├─ gen-trending.mjs        # 生成 data/trending-day|week|month.json（11-30 起）
+│  ├─ fetch-icons.ps1         # 抓 64px 头像（旧管线）
+│  ├─ fetch-icons-hd.py       # 抓 128px WebP（现管线，390 个）
+│  ├─ cjk-display.mjs         # 从文案生成中文用字表
+│  ├─ subset-cjk.py           # 用字表 → 字体子集
+│  ├─ cjk-title-charset.txt   # 中文用字表（现 302 字）
+│  └─ serve.ps1               # 无 Node/Python 时的本地静态服务器
 ├─ .github/workflows/
 │  ├─ build-static.yml        # 推送时自动重建并提交（GitHub Actions）
+│  ├─ trending.yml            # 每 4 小时刷新热榜快照并提交
 │  └─ audit-data.yml          # 每月数据体检，发现问题自动开 issue
-├─ netlify.toml               # 路由 / 安全头（CSP 由脚本写） / 缓存头
-├─ _redirects                 # 旧域名 301 + 旧 slug 映射（生成）
+├─ netlify.toml               # ⚠ 旧 Netlify 配置（路由 / 安全头 / 缓存头），GitHub Pages 不读它
+├─ _redirects                 # 旧域名 301 + 旧 slug 映射（生成）；⚠ Pages 不执行，线上只当普通文件返回
 ├─ robots.txt
-├─ sitemap.xml                # 生成
+├─ sitemap.xml                # 生成（现 522 条 URL）
 ├─ manifest.webmanifest       # 生成
 ├─ og-cover.png               # 1200×630 社交分享封面
 ├─ apple-touch-icon.png
 └─ favicon.svg
 ```
 
-**数据流向**：`data/tools-data.js` 是唯一数据源 → 首页 `app.js` 直接读取 → `scripts/build-static.ps1` 也读它，生成静态页、sitemap、`_redirects`、资源指纹与 CSP。
+**数据流向**：`data/tools-data.js` 是唯一数据源 → 首页 `app.js` 直接读取 → `scripts/build-static.ps1` 也读它，生成静态页、sitemap、`_redirects` 与资源指纹。
 
 ---
 
 ## 三、本地预览
 
-必须用 HTTP 服务器，不要直接双击 `index.html`：字体用绝对路径 `/fonts/...`，`file://` 下会解析成 `C:/fonts/...` 而 404；页面带 CSP，本地测试要拿到同样的响应头才接近线上。
+必须用 HTTP 服务器，不要直接双击 `index.html`：字体用绝对路径 `/fonts/...`，`file://` 下会解析成 `C:/fonts/...` 而 404。
+注意 `scripts/serve.ps1` 会按 `netlify.toml` 发 CSP 头，而线上 GitHub Pages 不发任何头 —— 「本地零 CSP 违规」不等于线上有 CSP。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\serve.ps1   # 仓库自带，无需 Node/Python，监听 127.0.0.1:8765
+```
 
 ```bash
-npx netlify dev          # 连函数一起跑，最接近线上
 python -m http.server 8765
 ```
 
-没有 Node / Python 时可用仓库自带的 PowerShell 片段（见旧版说明或 `scripts/`），关键是**把 `netlify.toml` 里的 CSP 一并发出去**。访问 <http://127.0.0.1:8765/>。本地没有 Netlify 函数，热榜走 GitHub 直连兜底，可能受未登录限流——预期行为。
+访问 <http://127.0.0.1:8765/>。热榜没有服务端接口（`/api/*` 线上也 404），前端读 `data/trending-day|week|month.json` 快照，或走 GitHub 直连兜底，可能受未登录限流——预期行为。
 
 ---
 
@@ -150,7 +169,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build-static.ps1
 powershell -ExecutionPolicy Bypass -File scripts\check-build.ps1   # 部署前自检
 ```
 
-输出示例：
+输出示例（下面是 11-28 那次的原样输出，`447` 现在已是 `500`；当前数量见第二节的「线上实测」）：
 
 ```
 generated: 447 tool pages, all-tools.html, sitemap, 404, manifest
@@ -174,7 +193,17 @@ CSP: 0 inline script hashes
 
 ---
 
-## 五、部署到 Netlify
+## 五、部署
+
+### 现网（2026-11-30 起）：GitHub Pages
+
+- 站点由仓库 `mayuanqingqbp/mayuanqingqbp.github.io` 的 `main` 分支直接发布（Pages 源 = 分支根目录，平台侧不做构建），`CNAME` 绑 `kaibang.net`。
+- 改站流程：`git pull --ff-only origin main` → 改源文件 → `scripts\build-static.ps1` + `scripts\check-build.ps1` 全绿 → `git push origin main`。生成物（`tools/`、`categories/`、`guides/`、`all-tools.html`、`sitemap.xml`、`sw.js`、`_redirects`）全部提交进仓库。
+- Actions 三个：`build-static.yml`（`data/`、`assets/`、`fonts/`、`scripts/`、`index.html`、`data/icons.js` 变化时自动重建并提交 `[skip ci]`）、`trending.yml`（cron `23 */4 * * *` 刷 `data/trending-*.json`）、`audit-data.yml`（每月数据体检，异常自动开 issue）。
+- 没有 serverless：`/api/trending`、`/api/releases` 线上 404。热榜读 `data/trending-*.json` 快照，前端另有 GitHub 直连兜底。
+- 要响应头（CSP / 301 / Cache-Control）只有两条路：① 发布方式换成 `actions/configure-pages` + `actions/upload-pages-artifact` + `actions/deploy-pages`（`configure-pages` 支持自定义响应头）；② 换支持头配置的托管。换完必须重验 `Cache-Control`、`sw.js` 版本与 301 行为。
+
+### 以下为 Netlify 期（11-28 之前）的记录，现网不适用
 
 ### 用 Git 部署（不能拖拽）
 
@@ -192,20 +221,34 @@ Netlify → Site configuration → Environment variables，加 `GITHUB_TOKEN`（
 
 原版 HUD 注入的 `MutationObserver` 已在 CSS 里隐藏 `#nl-badge-frame`，且 CSP 只放行同源脚本（注入脚本会被拦）。最干净的做法是在 Site configuration → Build & deploy → Post processing 里关掉 Netlify Drawer / HUD。要用 Snippet injection 加统计脚本时，记得把它放进 `netlify.toml` 的 `script-src`（同源或加 sha256）。
 
-### 部署后自检
+### 部署后自检（现网实测，2026-11-30）
 
 ```bash
-curl -sI https://kaibang.net/ | grep -i content-security-policy   # 应含 script-src 'self'; style-src 'self'
-curl -i https://kaibang.net/api/trending | head -20               # 200 + application/json
+curl -sI https://kaibang.net/ | grep -i content-security-policy   # 现在：空——Pages 不发 CSP
+curl -i https://kaibang.net/api/trending | head -5                # 现在：404（无 serverless）
 curl -i https://kaibang.net/not-a-real-page | head -5             # 404
-curl -s https://kaibang.net/sitemap.xml | grep -c '<loc>'         # 468
+curl -s https://kaibang.net/sitemap.xml | grep -c '<loc>'         # 522
+curl -s https://kaibang.net/sw.js | grep -o "CACHE='[^']*'"       # kaibang-v2-<12 位哈希>
+curl -sI https://kaibang.net/_headers | head -3                   # 404（Pages 不读 _headers）
 ```
 
-浏览器控制台 Filter 输入 `Content Security`，刷新首页——应该一条都没有。最后在 Google Search Console / Bing 提交 sitemap。
+浏览器控制台 Filter 输入 `Content Security` 刷新首页：线上没有 CSP 头，所以必然零违规 —— 这不等于加固已生效。最后在 Google Search Console / Bing 提交 sitemap。
 
 ---
 
 ## 六、验证记录
+
+### 2026-11-30 复核（GitHub Pages 现网，本节为准）
+
+- 线上 = `origin/main` = `e3bd8e2`；`index.html`、`sw.js`、`sponsor.html`、`sitemap.xml`、`tools/vs-code.html`、
+  `all-tools.html`、`data/icons.js` 七个工作副本文件与线上 sha256 逐个一致。
+- 计数：工具页 500、分类页 8、指南 10 篇 + 索引、`sitemap.xml` 522 条 URL、图标 390 个 128px WebP
+  （PNG 已全删，合计 1,087,738B）、CJK 用字表 302 字、`fonts/noto-sc-display-900.woff2` 43,856B。
+- 响应头实测：**无 CSP、无 Cache-Control**；`/_headers` 404；`/_redirects` 返回 200 但不执行；`/api/trending` 404。
+- `sw.js` CACHE=`kaibang-v2-8e16361601a1`，PRECACHE 53 条，含 `data/trending-day|week|month.json`。
+- `sponsor.html` 四档 `2000.00 / 800.00 / 500.00 / 199.00`，两块 JSON-LD（OfferCatalog + BreadcrumbList）。
+- 收录推送：IndexNow 整站 522 条一次 POST → HTTP 200；百度当日配额用尽（`over quota`）；Bing 月额度 100 已用完。
+- 下面那批 11-28 的「CSP / Netlify / 447 / 468」记录保持原样，是当时 Netlify 期的事实，现网口径以本节为准。
 
 - W3C Nu Validator：`index.html` / `all-tools.html` / `404.html` / `tools/figma.html` 均 **0 error 0 warning**。
 - 全部 447 个工具页 + 8 分类页 + 11 指南页无失效站内链接、无解析失败的 JSON-LD；`sitemap.xml` 468 条。指南正文的内链芯片全部转成工具页静态链接。
@@ -326,7 +369,9 @@ curl -s https://kaibang.net/sitemap.xml | grep -c '<loc>'         # 468
 **已执行的 5 项决策**：
 
 1. **构建期抓真实图标**：`scripts/fetch-icons.ps1` 用 `github.com/<owner>.png?size=64` 抓仓库头像，落盘 `assets/icons/`（394 个文件 / 1113 KB）与 `data/icons.js`（394 条）。用 `Test-BlankImage` 丢弃纯色占位图（不看字节大小），并清理数据里已删条目的孤立图标。`app.js` 的 `iconOf()`/`specimenHTML()` 优先用真实头像，未命中保留首字母 tile；捕获阶段 `error` 监听把破图换成首字母。实测 48 个标本位：46 IMG / 2 首字母 / 0 破图。
+   （11-30 现状：改用 `scripts/fetch-icons-hd.py` 抓 128px WebP，390 个 / 1,087,738B，PNG 已全删，`data/icons.js` 390 条。）
 2. **中文标题字小范围子集**：Noto Sans SC（OFL 1.1，`fonts/OFL-NotoSansSC.txt`）按站点标题用字子集到 `wght=900`，派生族名 `Kaibang Display SC`，产物 `fonts/noto-sc-display-900.woff2`（295 字 / 42.5 KB）。`scripts/cjk-display.mjs` 从文案生成用字表、`scripts/subset-cjk.py` 做子集、build/check 双向校验覆盖率；**改中文文案后必须重跑这两个脚本**。
+   （11-30 现状：用字表 302 字，产物 43,856B。）
 3. **卡片动作收敛**：1 个主按钮 + 1 个次按钮，其他下载线路收进弹层。
 4. **变现落点重做**：付费卡片不再插在首屏之上，改为卡片列表固定第 13 张（`slot:12`），**只在默认浏览视图出现**；筛选 / 搜索 / 排序 / 收藏后完全消失。无网格的生成页把付费节追加到 main 末尾；全站常驻自推广位收成页脚一行细带 `.mz-band`。开关仍在 `data/sponsors.js`，本轮实测后恢复 `enabled:false`，不对外显示占位内容。实测：第 13 张、`rel="noopener noreferrer sponsored"`、筛选后 0 张、细带桌面一行高 / 手机链接 44px。
 5. **保留硬边图鉴风格**：直角、偏移阴影、分类色脊不变，只做规格收敛与对比度修正。
@@ -334,6 +379,7 @@ curl -s https://kaibang.net/sitemap.xml | grep -c '<loc>'         # 468
 **验证记录**：
 
 - `build-static.ps1` + `check-build.ps1` 全绿：`generated: 500 tool pages`、27 处指纹一致、394 个图标文件全部存在、CJK 295 字覆盖、热榜前后端一致。
+  （11-30 现状：图标 390 个、CJK 302 字；`87f6cf9` 起 check-build 另加「生成页 `?v=` = 文件哈希」断言，扫 3,647 处。）
 - `consistency.mjs --no-rhythm --widths 1440,1024,820,768,390`：约定的真实缺陷类（`off-viewport tap-size text-contrast cut-text overlap-text field-label links button-styles row-lines focus-visible nav off-grid hero-fill fold-action copy-actions`）**0 FAIL**；320 窄屏与 1280/1152/896 扫描也无发现。剩余 FAIL 全属已豁免或检查器误报：`no-visual` / `text-only` / `card-layout`（营销/图文页专属，本站是卡片列表目录站）、`section-tile`（7+ 屏长列表，屏幕节奏族）、`contrast`（检查器把 `body` 的点状纸纹当 effect，截图文字实际为深色实底上的高对比文字；`text-contrast` 本身 PASS）。
 - `perf.mjs`：0 FAIL；两视口合计 9 WARN（请求数、JS 解析量、字体族数、两张收款码尺寸 / 缺 width+height），与扩容前同量级，无新增 FAIL。
 
