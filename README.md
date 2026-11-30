@@ -7,8 +7,8 @@
 - 收录条目：**500**（常用精选 221 + 小众优选 279；编号冻结，后续只做同编号替换）
 - 分类：8 大类（开发 / AI / 设计 / 系统 / 效率 / 网络 / 媒体 / 自托管）
 - 部署：GitHub Pages（仓库 `mayuanqingqbp/mayuanqingqbp.github.io`，`main` 分支发布，自定义域名 kaibang.net）
-- 线上实测（2026-11-30 21:3x）：工具页 500、分类页 8、指南页 11、`sitemap.xml` 522 条 URL、
-  工具图标 390 个 128px WebP（PNG 已全删）、`sw.js` CACHE=`kaibang-v2-8e16361601a1`、仓库跟踪文件 973
+- 线上实测（2026-11-30 22:0x）：工具页 500、分类页 8、指南页 11、`sitemap.xml` 522 条 URL、
+  工具图标 390 个 128px WebP（PNG 已全删）、`sw.js` CACHE=`kaibang-v2-9a69a7e9cac5`、仓库跟踪文件 973
 - ⚠ Pages 不支持自定义响应头：线上**没有任何 CSP / Cache-Control 头**（实测 `/_headers` 返回 404、
   `/_redirects` 只当普通文件返回不执行）。仓库里的 CSP 管线本身还在跑：`build-static.ps1` 把 CSP 写进
   `netlify.toml`、`check-build.ps1` 校验内联脚本哈希、`scripts/serve.ps1` 本地预览时按它发头
@@ -57,10 +57,10 @@
 
 ### 4. SEO
 
-- 修正标题 / description / canonical / OG / Twitter 卡片，统一指向 `https://kaibang.net/`，数量口径统一为 447。
-- **447 个独立工具页**：`/tools/<slug>.html`，每页含 `SoftwareApplication` + `BreadcrumbList` 结构化数据、canonical、OG、同类工具内链。
-- **`all-tools.html`**：全部工具的分类索引，含 `CollectionPage` + `ItemList`（447 项）。
-- **`sitemap.xml`**：468 条 URL（首页 + 全工具索引 + 指南索引 + 8 分类页 + 10 指南页 + 447 工具页），`lastmod` 按内容来源文件的修改时间生成。
+- 修正标题 / description / canonical / OG / Twitter 卡片，统一指向 `https://kaibang.net/`，数量口径与数据源一致（现 500 条）。
+- **500 个独立工具页**：`/tools/<slug>.html`，每页含 `SoftwareApplication` + `BreadcrumbList` 结构化数据、canonical、OG、同类工具内链。
+- **`all-tools.html`**：全部工具的分类索引，含 `CollectionPage` + `ItemList`（500 项）。
+- **`sitemap.xml`**：522 条 URL（首页 + 全工具索引 + 赞助页 + 8 分类页 + 指南索引 + 10 篇指南页 + 500 工具页），`lastmod` 按内容来源文件的最后一次 Git 提交日生成，与页面可见的「更新」日期同源（见「维护约定」）。
 - `robots.txt` 指向 sitemap 并 `Disallow: /api/`；`404.html`、`manifest.webmanifest`、重绘的 `og-cover.png`（1200×630）。
 - 首页补 `FAQPage` 结构化数据；404 页带搜索框，首页读 `?q=` 预填——搜索链接可分享，坏链接也有自救路径。
 
@@ -248,6 +248,8 @@ curl -sI https://kaibang.net/_headers | head -3                   # 404（Pages 
 - `sw.js` CACHE=`kaibang-v2-8e16361601a1`，PRECACHE 53 条，含 `data/trending-day|week|month.json`。
 - `sponsor.html` 四档 `2000.00 / 800.00 / 500.00 / 199.00`，两块 JSON-LD（OfferCatalog + BreadcrumbList）。
 - 收录推送：IndexNow 整站 522 条一次 POST → HTTP 200；百度当日配额用尽（`over quota`）；Bing 月额度 100 已用完。
+- 22:0x 复核（`60c95ec` 统一日期口径后）：`tools/vs-code.html` 可见「更新」= JSON-LD `dateModified` = sitemap `lastmod` = `2026-11-28`；
+  sitemap 分布 = 工具页 500 + 分类页 8 取 11-28、指南 11 + 首页/赞助 2 取 11-30；`sw.js` CACHE=`kaibang-v2-9a69a7e9cac5`（PRECACHE 仍 53 条）、首页仍 54,744B。
 - 下面那批 11-28 的「CSP / Netlify / 447 / 468」记录保持原样，是当时 Netlify 期的事实，现网口径以本节为准。
 
 - W3C Nu Validator：`index.html` / `all-tools.html` / `404.html` / `tools/figma.html` 均 **0 error 0 warning**。
@@ -384,6 +386,8 @@ curl -sI https://kaibang.net/_headers | head -3                   # 404（Pages 
 - `perf.mjs`：0 FAIL；两视口合计 9 WARN（请求数、JS 解析量、字体族数、两张收款码尺寸 / 缺 width+height），与扩容前同量级，无新增 FAIL。
 
 **维护约定**：新增图标或改图标源 → 重跑 `fetch-icons.ps1` + build/check；改中文文案 → 重跑 `cjk-display.mjs` + `subset-cjk.py`；改 JS/CSS/图片/字体 → 重跑 build/check 更新指纹。所有生成物（`tools/`、`categories/`、`guides/`、`all-tools.html`、`404.html`、`sitemap.xml`、`tools.css`、`sw.js`、`_redirects`）由构建脚本生成，不要手改。
+
+**日期口径**：全站只有 500 个工具页带可见日期（页尾「更新 yyyy-mm-dd」+ JSON-LD `dateModified`），它必须与 `sitemap.xml` 里同一条 URL 的 `lastmod` 取同一个值，来源是内容数据文件（`data/tools-data.js` / `data/alternatives.js` / `data/stars.js`）最后一次 Git 提交日（`build-static.ps1` 的 `Get-ContentDate` → `$toolDate`）。不要用文件 mtime：Git 检出会把 mtime 刷成检出当天，页面就会标着没发生过的更新日，还会和 sitemap 自相矛盾（2026-11-30 线上实测过：页面 11-30、sitemap 11-28，已由 `60c95ec` 统一）。`check-build.ps1` 的 3b 断言逐页核对三处一致。
 
 ---
 
