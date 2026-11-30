@@ -10,6 +10,7 @@ on:
       - 'data/tools-data.js'
       - 'data/stars.js'
       - 'data/alternatives.js'
+      - 'data/icons.js'
       - 'assets/repos.js'
       - 'assets/app.js'
       - 'assets/downloads.js'
