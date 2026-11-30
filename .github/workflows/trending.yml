@@ -35,4 +35,8 @@ jobs:
             exit 0
           fi
           git commit -m "chore: refresh trending snapshots [skip ci]"
-          git push
+          # bot 并发推 main 会撞车（build bot 同时提交）：先 rebase 再推，并重试三次
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break
+            sleep 5
+          done
