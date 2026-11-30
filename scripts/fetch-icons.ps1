@@ -112,7 +112,7 @@ foreach ($k in $owners.Keys) {
     $cached = Find-Cached $k
     if ($cached) { $map[$k] = '/assets/icons/' + (Split-Path -Leaf $cached); $skip++; continue }
   }
-  $url = "https://github.com/$o.png?size=64"
+  $url = "https://github.com/$o.png?size=128"
   $bytes = $null
   $lastErr = ''
   for ($try = 1; $try -le 2 -and -not $bytes; $try++) {
