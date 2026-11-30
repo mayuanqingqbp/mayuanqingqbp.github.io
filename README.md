@@ -9,8 +9,9 @@
 - 部署：GitHub Pages（仓库 `mayuanqingqbp/mayuanqingqbp.github.io`，`main` 分支发布，自定义域名 kaibang.net）
 - 线上实测（2026-11-30 22:0x）：工具页 500、分类页 8、指南页 11、`sitemap.xml` 522 条 URL、
   工具图标 390 个 128px WebP（PNG 已全删）、`sw.js` CACHE=`kaibang-v2-9a69a7e9cac5`、仓库跟踪文件 973
-- ⚠ Pages 不支持自定义响应头：线上**没有任何 CSP / Cache-Control 头**（实测 `/_headers` 返回 404、
-  `/_redirects` 只当普通文件返回不执行）。仓库里的 CSP 管线本身还在跑：`build-static.ps1` 把 CSP 写进
+- ⚠ Pages 不支持自定义响应头：线上**没有任何 CSP**（实测 `/_headers` 返回 404、`/_redirects` 只当普通文件返回不执行），
+  缓存头也只有 GitHub 固定的 `Cache-Control: max-age=600`（HTML 与 JS/字体/图标一样，`netlify.toml` 里的分级缓存在 Pages 上不生效）。
+  仓库里的 CSP 管线本身还在跑：`build-static.ps1` 把 CSP 写进
   `netlify.toml`、`check-build.ps1` 校验内联脚本哈希、`scripts/serve.ps1` 本地预览时按它发头
   —— 即**本地预览发的头线上没有**，这是已知缺口（解法见第五节）。
   `netlify/`、`netlify.toml`、`_redirects` 在 Pages 上都不生效，留在仓库里备着。
@@ -146,7 +147,7 @@ kaibang-v2/
 ## 三、本地预览
 
 必须用 HTTP 服务器，不要直接双击 `index.html`：字体用绝对路径 `/fonts/...`，`file://` 下会解析成 `C:/fonts/...` 而 404。
-注意 `scripts/serve.ps1` 会按 `netlify.toml` 发 CSP 头，而线上 GitHub Pages 不发任何头 —— 「本地零 CSP 违规」不等于线上有 CSP。
+注意 `scripts/serve.ps1` 会按 `netlify.toml` 发 CSP 头，而线上 GitHub Pages 不发这些头（它只发自己固定的一套：`Cache-Control: max-age=600`，没有 CSP）—— 「本地零 CSP 违规」不等于线上有 CSP。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\serve.ps1   # 仓库自带，无需 Node/Python，监听 127.0.0.1:8765
@@ -201,7 +202,14 @@ CSP: 0 inline script hashes
 - 改站流程：`git pull --ff-only origin main` → 改源文件 → `scripts\build-static.ps1` + `scripts\check-build.ps1` 全绿 → `git push origin main`。生成物（`tools/`、`categories/`、`guides/`、`all-tools.html`、`sitemap.xml`、`sw.js`、`_redirects`）全部提交进仓库。
 - Actions 三个：`build-static.yml`（`data/`、`assets/`、`fonts/`、`scripts/`、`index.html`、`data/icons.js` 变化时自动重建并提交 `[skip ci]`）、`trending.yml`（cron `23 */4 * * *` 刷 `data/trending-*.json`）、`audit-data.yml`（每月数据体检，异常自动开 issue）。
 - 没有 serverless：`/api/trending`、`/api/releases` 线上 404。热榜读 `data/trending-*.json` 快照，前端另有 GitHub 直连兜底。
-- 要响应头（CSP / 301 / Cache-Control）只有两条路：① 发布方式换成 `actions/configure-pages` + `actions/upload-pages-artifact` + `actions/deploy-pages`（`configure-pages` 支持自定义响应头）；② 换支持头配置的托管。换完必须重验 `Cache-Control`、`sw.js` 版本与 301 行为。
+- 想要响应头（CSP / 301 / 分级 Cache-Control）只能「前面加一层」或换托管：GitHub Pages 不支持自定义响应头，
+  `_headers` / `_redirects` 会被忽略，**把发布方式换成 `actions/configure-pages` + `upload-pages-artifact` + `deploy-pages`
+  也不会多出响应头**（GitHub 社区讨论 #54257 官方答复：不支持，只能靠 `<meta>`；Pages 的缓存固定 `Cache-Control: max-age=600`）。
+  三条可选路：① CDN 在前面 —— 域名 NS 现在在万网（hichina），A 记录 185.199.108~111.153 直连 GitHub，
+  把 DNS 迁到 Cloudflare 后用 Transform Rules 加 CSP / X-Frame-Options 等头（托管不变、站点不变）；
+  ② 换支持 `_headers` 的托管（Cloudflare Pages 或 Netlify，仓库里的 CSP 与 `_headers` 现成可用）；
+  ③ 接受现状（本站 0 内联脚本、0 第三方 JS，风险面本来小，Pages 的 600s 缓存也让 repeat 访客每次要回源验证）。
+  换完必须重验 `sw.js` 版本、缓存行为、301 与收录推送。
 
 ### 以下为 Netlify 期（11-28 之前）的记录，现网不适用
 
@@ -230,6 +238,7 @@ curl -i https://kaibang.net/not-a-real-page | head -5             # 404
 curl -s https://kaibang.net/sitemap.xml | grep -c '<loc>'         # 522
 curl -s https://kaibang.net/sw.js | grep -o "CACHE='[^']*'"       # kaibang-v2-<12 位哈希>
 curl -sI https://kaibang.net/_headers | head -3                   # 404（Pages 不读 _headers）
+curl -sI https://kaibang.net/ | grep -i cache-control         # max-age=600（GitHub Pages 固定值，assets 也只有 600）
 ```
 
 浏览器控制台 Filter 输入 `Content Security` 刷新首页：线上没有 CSP 头，所以必然零违规 —— 这不等于加固已生效。最后在 Google Search Console / Bing 提交 sitemap。
@@ -244,7 +253,7 @@ curl -sI https://kaibang.net/_headers | head -3                   # 404（Pages 
   `all-tools.html`、`data/icons.js` 七个工作副本文件与线上 sha256 逐个一致。
 - 计数：工具页 500、分类页 8、指南 10 篇 + 索引、`sitemap.xml` 522 条 URL、图标 390 个 128px WebP
   （PNG 已全删，合计 1,087,738B）、CJK 用字表 302 字、`fonts/noto-sc-display-900.woff2` 43,856B。
-- 响应头实测：**无 CSP、无 Cache-Control**；`/_headers` 404；`/_redirects` 返回 200 但不执行；`/api/trending` 404。
+- 响应头实测：**无 CSP**（22:2x 复核更正：原来写「无 Cache-Control」是错的 —— GitHub Pages 对所有响应发固定的 `Cache-Control: max-age=600`，缺的是 CSP 和分级缓存）；`/_headers` 404；`/_redirects` 返回 200 但不执行；`/api/trending` 404。
 - `sw.js` CACHE=`kaibang-v2-8e16361601a1`，PRECACHE 53 条，含 `data/trending-day|week|month.json`。
 - `sponsor.html` 四档 `2000.00 / 800.00 / 500.00 / 199.00`，两块 JSON-LD（OfferCatalog + BreadcrumbList）。
 - 收录推送：IndexNow 整站 522 条一次 POST → HTTP 200；百度当日配额用尽（`over quota`）；Bing 月额度 100 已用完。
@@ -301,7 +310,7 @@ curl -sI https://kaibang.net/_headers | head -3                   # 404（Pages 
 
 新建两个可重复运行的脚本 + 一个定时工作流：
 
-- ✅ **`scripts/audit-data.ps1`**：数据体检。解析 447 条数据，检查 ① 许可证合法性（17 个非标准值列出供复核，如 `MIT / Apache-2.0`、`Nmap License`）② stars 快照覆盖率与陈旧天数 ③ `releases.mjs` 的仓库覆盖数 ④（`-Full` 模式）批量 HEAD 校验全部 repo + official 链接。输出 `data/audit-report.json` + 控制台摘要。默认 quick 模式不发网络请求。
+- ✅ **`scripts/audit-data.ps1`**：数据体检。解析 500 条数据，检查 ① 许可证合法性（17 个非标准值列出供复核，如 `MIT / Apache-2.0`、`Nmap License`）② stars 快照覆盖率与陈旧天数 ③ `releases.mjs` 的仓库覆盖数 ④（`-Full` 模式）批量 HEAD 校验全部 repo + official 链接。输出 `data/audit-report.json` + 控制台摘要。默认 quick 模式不发网络请求。
 - ✅ **`scripts/update-stars.ps1`**：更新 stars 快照。用单仓库 REST API 逐个抓取（受 core 限额约束：匿名 60/小时，配 `GITHUB_TOKEN` 5000/小时），限额耗尽时保存进度，`-FillOnly` 下次续抓；404 仓库记入缺失清单。产物 `data/stars.js`，前端精选按星标排序直接读它。改完需重跑 `build-static.ps1` 更新指纹。
 - ✅ **`.github/workflows/audit-data.yml`**：每月 1 号跑全量体检，发现失效链接/陈旧 stars/非标准许可证时自动开 issue 提醒（不直接改数据，更新由人确认后执行）。
 - 版本更新仍由 `netlify/functions/releases.mjs` 在服务端实时抓取（46 个二进制直下仓库），流水线只校验配置覆盖，不重复造轮子。
