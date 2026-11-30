@@ -1,6 +1,8 @@
 # GitHub 开源软件精选热榜 · v2
 
-`kaibang.net` 的优化版站点。在原始发布包（单页 `index.html`）基础上做了功能修复、安全加固、性能优化、SEO 与无障碍改造，仍然是**纯静态站点**——不需要构建工具、不需要 npm，用任意静态服务器打开就能跑（字体和 CSP 需要 HTTP 环境，见第三节）。
+**在线地址：<https://kaibang.net/>** ｜ 全部工具 <https://kaibang.net/all-tools.html> ｜ 选购指南 <https://kaibang.net/guides/> ｜ 赞助与合作 <https://kaibang.net/sponsor.html>
+
+[https://kaibang.net/](https://kaibang.net/) 的优化版站点。在原始发布包（单页 `index.html`）基础上做了功能修复、安全加固、性能优化、SEO 与无障碍改造，仍然是**纯静态站点**——不需要构建工具、不需要 npm，用任意静态服务器打开就能跑（字体和 CSP 需要 HTTP 环境，见第三节）。
 
 - 收录条目：**500**（常用精选 221 + 小众优选 279；编号冻结，后续只做同编号替换）
 - 分类：8 大类（开发 / AI / 设计 / 系统 / 效率 / 网络 / 媒体 / 自托管）
@@ -336,3 +338,18 @@ curl -s https://kaibang.net/sitemap.xml | grep -c '<loc>'         # 468
 - `perf.mjs`：0 FAIL；两视口合计 9 WARN（请求数、JS 解析量、字体族数、两张收款码尺寸 / 缺 width+height），与扩容前同量级，无新增 FAIL。
 
 **维护约定**：新增图标或改图标源 → 重跑 `fetch-icons.ps1` + build/check；改中文文案 → 重跑 `cjk-display.mjs` + `subset-cjk.py`；改 JS/CSS/图片/字体 → 重跑 build/check 更新指纹。所有生成物（`tools/`、`categories/`、`guides/`、`all-tools.html`、`404.html`、`sitemap.xml`、`tools.css`、`sw.js`、`_redirects`）由构建脚本生成，不要手改。
+
+---
+
+## 站点入口
+
+| 入口 | 地址 |
+| --- | --- |
+| 首页（500 条开源软件热榜） | <https://kaibang.net/> |
+| 全部工具索引 | <https://kaibang.net/all-tools.html> |
+| 8 大分类页 | [开发](https://kaibang.net/categories/dev.html) · [AI](https://kaibang.net/categories/ai.html) · [设计](https://kaibang.net/categories/design.html) · [系统](https://kaibang.net/categories/sys.html) · [效率](https://kaibang.net/categories/prod.html) · [网络](https://kaibang.net/categories/net.html) · [媒体](https://kaibang.net/categories/media.html) · [自托管](https://kaibang.net/categories/host.html) |
+| 选购指南（11 篇） | <https://kaibang.net/guides/> |
+| 赞助与合作 | <https://kaibang.net/sponsor.html> |
+| sitemap | <https://kaibang.net/sitemap.xml> |
+
+工具详情页样例：<https://kaibang.net/tools/vs-code.html> · <https://kaibang.net/tools/lobehub.html> · <https://kaibang.net/tools/memos.html>
