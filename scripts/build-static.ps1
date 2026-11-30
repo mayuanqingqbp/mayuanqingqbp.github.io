@@ -1,0 +1,1110 @@
+﻿# 生成静态 SEO 页面：tools/*.html、all-tools.html、sitemap.xml、404.html、manifest.webmanifest
+# 数据源：data/tools-data.js。修改工具数据后运行本脚本：
+#   powershell -ExecutionPolicy Bypass -File scripts\build-static.ps1
+$ErrorActionPreference='Stop'
+$root=Split-Path -Parent $PSScriptRoot
+$index=Join-Path $root 'data\tools-data.js'
+$c=Get-Content -LiteralPath $index -Raw -Encoding UTF8
+
+$dStart=$c.IndexOf('const DATA =')
+$nStart=$c.IndexOf('const NICHE =')
+$tStart=$c.IndexOf('const TAGS=')
+if($dStart -lt 0 -or $nStart -lt 0 -or $tStart -lt 0){throw 'data markers not found'}
+$dText=$c.Substring($dStart,$nStart-$dStart)
+$nText=$c.Substring($nStart,$tStart-$nStart)
+
+function ParseBlocks([string]$text,[string]$pool){
+  $ms=[regex]::Matches($text,'\{\s*name:"([^"]+)"')
+  $out=New-Object System.Collections.ArrayList
+  for($i=0;$i -lt $ms.Count;$i++){
+    $start=$ms[$i].Index
+    $end=if($i+1 -lt $ms.Count){$ms[$i+1].Index}else{$text.Length}
+    $b=$text.Substring($start,$end-$start)
+    $b=$b.Substring(0,$b.LastIndexOf('}')+1)
+    $j=[regex]::Replace($b,'([\{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:','$1"$2":')
+    $j=[regex]::Replace($j,',\s*([\]}])','$1')
+    try{
+      $o=$j|ConvertFrom-Json
+      $o|Add-Member -NotePropertyName _pool -NotePropertyValue $pool -Force
+      $o|Add-Member -NotePropertyName _idx -NotePropertyValue $i -Force
+      [void]$out.Add($o)
+    }catch{ throw "parse failed in $pool at $($ms[$i].Groups[1].Value): $($_.Exception.Message)" }
+  }
+  return $out
+}
+
+$all=New-Object System.Collections.ArrayList
+foreach($o in (ParseBlocks $dText 'DATA')){[void]$all.Add($o)}
+foreach($o in (ParseBlocks $nText 'NICHE')){[void]$all.Add($o)}
+if($all.Count -lt 1){throw "data/tools-data.js 未解析到任何条目"}
+
+# 工具页数据条：星标快照 + REPOS_DL 里的版本号。两者都在构建期读，运行期零请求。
+$starsMap=@{}
+$starsText=[IO.File]::ReadAllText((Join-Path $root 'data\stars.js'),[Text.Encoding]::UTF8)
+foreach($m in [regex]::Matches($starsText,'"([^"]+)"\s*:\s*(\d+)')){ $starsMap[$m.Groups[1].Value]=[int]$m.Groups[2].Value }
+$repoTextAll=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)
+$repoMatchAll=[regex]::Match($repoTextAll,'const REPOS_DL\s*=\s*(\[.*\])\s*;')
+$repoByFullName=@{}
+if($repoMatchAll.Success){
+  foreach($r in ($repoMatchAll.Groups[1].Value | ConvertFrom-Json)){
+    if($r.repo){ $repoByFullName[[string]$r.repo.ToLowerInvariant()]=$r }
+  }
+}
+
+function Slugify([string]$s){
+  $x=$s.ToLowerInvariant()
+  $x=[regex]::Replace($x,'[^a-z0-9\u4e00-\u9fa5]+','-')
+  $x=$x.Trim('-')
+  if($x.Length -gt 64){$x=$x.Substring(0,64)}
+  if(-not $x){$x='tool'}
+  return $x
+}
+$used=@{}
+$i=0
+foreach($d in $all){
+  $i++
+  $d|Add-Member -NotePropertyName _num -NotePropertyValue $i -Force
+  $base=Slugify ([string]$d.name); $s=$base; $n=2
+  while($used.ContainsKey($s)){$s="$base-$n";$n++}
+  $used[$s]=$true
+  $d|Add-Member -NotePropertyName _slug -NotePropertyValue $s -Force
+  $d|Add-Member -NotePropertyName _canon -NotePropertyValue ('https://kaibang.net/tools/'+[uri]::EscapeDataString($s)+'.html') -Force
+}
+
+$CATS=@{
+ dev=@{label='开发工具'; desc='代码编辑器、API 工具、数据库管理…'}
+ ai=@{label='AI 与数据'; desc='大模型客户端、AI 绘画、提示词工具…'}
+ design=@{label='设计与创意'; desc='UI/UX、白板、图标库、开源剪辑…'}
+ sys=@{label='系统工具'; desc='清理、监控、驱动管理、卸载工具…'}
+ prod=@{label='效率与办公'; desc='笔记、待办、PDF 处理、思维导图…'}
+ net=@{label='网络与安全'; desc='代理工具、密码管理、抓包、防火墙…'}
+ media=@{label='媒体与娱乐'; desc='播放器、音乐软件、播客、家庭影音…'}
+ host=@{label='自托管/NAS'; desc='网盘、RSS 阅读器、Docker 面板…'}
+}
+$CAT_ORDER=@('dev','ai','design','sys','prod','net','media','host')
+
+# 闭源 → 开源替代映射（读 data/alternatives.js）
+$altText=[IO.File]::ReadAllText((Join-Path $root 'data\alternatives.js'),[Text.Encoding]::UTF8)
+$ALT=@{}
+foreach($m in [regex]::Matches($altText,'"([^"]+)"\s*:\s*"([^"]+)"')){$ALT[$m.Groups[1].Value]=$m.Groups[2].Value}
+$nameToSlugBuild=@{}
+foreach($d in $all){$nameToSlugBuild[[string]$d.name]=$d._slug}
+
+# repo → 工具页链接：把指南正文里 <a class="gl" data-repo="owner/name"> 换成静态链接
+$repoToSlug=@{}
+foreach($d in $all){ if($d.repo){$repoToSlug[[string]$d.repo]=$d._slug} }
+function LinkGlChips([string]$html){
+  return [regex]::Replace($html,'<a class="gl" data-repo="([^"]+)"( data-name="([^"]+)")?>',{
+    param($m)
+    $slug=$repoToSlug[$m.Groups[1].Value]
+    if(-not $slug -and $m.Groups[3].Value){ $slug=$nameToSlugBuild[$m.Groups[3].Value] }
+    if($slug){ '<a class="gl" href="/tools/'+(Url $slug)+'.html">' }
+    else{ '<span class="gl">' }  # 闭源/无工具页的条目退化为普通文本
+  })
+}
+
+# ---------- 旧地址 301 映射 ----------
+# 重命名工具后旧 slug 会失效（外链、搜索结果、已分享的链接）。在这里登记，脚本会写进 _redirects。
+# 例：'visual-studio-code' = 'vs-code'
+$SLUG_ALIASES=[ordered]@{}
+
+# ---------- 静态资源指纹 ----------
+# ?v=<内容哈希前 10 位>：内容不变 URL 不变（继续吃一年 immutable 缓存）；内容一变 URL 就变，
+# 浏览器与 CDN 自然拿到新版本，不用靠清缓存。
+function Get-ShortHash([string]$path){
+  if(-not (Test-Path -LiteralPath $path)){ return 'dev' }
+  $sha=[Security.Cryptography.SHA256]::Create()
+  try{ $h=$sha.ComputeHash([IO.File]::ReadAllBytes($path)) } finally { $sha.Dispose() }
+  return ([BitConverter]::ToString($h) -replace '-','').ToLowerInvariant().Substring(0,10)
+}
+
+function Esc([object]$s){ return [System.Net.WebUtility]::HtmlEncode([string]$s) }
+function Url([string]$s){ return [uri]::EscapeDataString($s) }
+function J([object]$o){ return ($o|ConvertTo-Json -Compress -Depth 8) }
+
+$enc=New-Object System.Text.UTF8Encoding($false)
+function WriteUtf8([string]$path,[string]$content){
+  $dir=Split-Path -Parent $path
+  if($dir -and -not (Test-Path $dir)){New-Item -ItemType Directory -Path $dir -Force|Out-Null}
+  [IO.File]::WriteAllText($path,$content,$enc)
+}
+
+# ---------- 文案数量：按数据源回填，不再手改 448 / 221 / 222 ----------
+# 每次构建都以 tools-data.js 的实际条目数重写 index.html 里的计数文案（幂等）。
+$totalCount=$all.Count
+$curatedCount=@($all|Where-Object{$_._pool -eq 'DATA'}).Count
+$nicheStart=$curatedCount+1
+$indexTemplate=Join-Path $root 'index.html'
+if(Test-Path -LiteralPath $indexTemplate){
+  $ihBefore=[IO.File]::ReadAllText($indexTemplate,[Text.Encoding]::UTF8)
+  $ih=$ihBefore
+  $ih=[regex]::Replace($ih,'(?<=开源软件精选热榜 · )\d+(?= 个开源工具推荐)',[string]$totalCount)
+  $ih=[regex]::Replace($ih,'(?<=content=")\d+(?= 个人工精选的开源软件目录，覆盖开发)',[string]$totalCount)
+  $ih=[regex]::Replace($ih,'(?<=content="GitHub 开源软件精选热榜 · )\d+(?= 个开源工具")',[string]$totalCount)
+  $ih=[regex]::Replace($ih,'(?<=content=")\d+(?= 个人工精选的开源软件目录，覆盖 8 大类)',[string]$totalCount)
+  $ih=[regex]::Replace($ih,'(?<="description": ")\d+(?= 个人工精选的工具目录)',[string]$totalCount)
+  $ih=[regex]::Replace($ih,'(?<=<div class="num">)\d+(?=<span class="unit">条</span>)',[string]$totalCount)
+  $ih=[regex]::Replace($ih,'编号 001–\d+ 为常用精选，\d+–\d+ 为小众优选',('编号 001–'+$curatedCount+' 为常用精选，'+$nicheStart+'–'+$totalCount+' 为小众优选'))
+  $ih=[regex]::Replace($ih,'编号规则：001–\d+ 是常用精选，\d+–\d+ 是',('编号规则：001–'+$curatedCount+' 是常用精选，'+$nicheStart+'–'+$totalCount+' 是'))
+  $ih=[regex]::Replace($ih,'（001–\d+ / \d+–\d+）',('（001–'+$curatedCount+' / '+$nicheStart+'–'+$totalCount+'）'))
+  if($ih -ne $ihBefore){ WriteUtf8 $indexTemplate $ih }
+}
+
+# ---------- 拼音首字母表：从数据源生成，供首页搜索匹配（无需第三方库） ----------
+# 利用 GB2312 一级汉字按拼音排序的特性，把常用汉字映射到首字母。
+$pyBounds=@(
+  @(0xB0A1,'a'),@(0xB0C5,'b'),@(0xB2C1,'c'),@(0xB4EE,'d'),@(0xB6EA,'e'),@(0xB7A2,'f'),
+  @(0xB8C1,'g'),@(0xB9FE,'h'),@(0xBBF7,'j'),@(0xBFA6,'k'),@(0xC0AC,'l'),@(0xC2E8,'m'),
+  @(0xC4C3,'n'),@(0xC5B6,'o'),@(0xC5BE,'p'),@(0xC6DA,'q'),@(0xC8BB,'r'),@(0xC8F6,'s'),
+  @(0xCBFA,'t'),@(0xCDDA,'w'),@(0xCEF4,'x'),@(0xD1B9,'y'),@(0xD4D1,'z')
+)
+function Get-PyInitial([char]$ch){
+  $b=[Text.Encoding]::GetEncoding(936).GetBytes([string]$ch)
+  if($b.Length -ne 2){return $null}
+  $code=$b[0]*256+$b[1]
+  if($code -lt 0xB0A1 -or $code -gt 0xD7F9){return $null}
+  $r=$null
+  foreach($x in $pyBounds){ if($code -ge $x[0]){$r=$x[1]}else{break} }
+  return $r
+}
+$pyMap=New-Object System.Collections.Specialized.OrderedDictionary
+foreach($m in [regex]::Matches($c,'[\u4e00-\u9fa5]')){
+  $ch=$m.Value
+  if($pyMap.Contains($ch)){continue}
+  $ini=Get-PyInitial $ch
+  if($ini){$pyMap[$ch]=$ini}
+}
+$pyEntries=@($pyMap.Keys | ForEach-Object { '"'+$_+'":"'+$pyMap[$_]+'"' }) -join ','
+$pyJs='/* 由 build-static.ps1 生成：GB2312 常用汉字 → 拼音首字母，供首页搜索匹配 */'+"`n"+'const PINYIN_INITIALS={'+$pyEntries+'};'
+WriteUtf8 (Join-Path $root 'data\pinyin.js') $pyJs
+
+$today=(Get-Date).ToString('yyyy-MM-dd')
+$themeScript='try{var t=localStorage.getItem(''osc-theme'')||(window.matchMedia&&window.matchMedia(''(prefers-color-scheme: dark)'').matches?''dark'':''light'');document.documentElement.setAttribute(''data-theme'',t);}catch(e){}'
+
+# ---------- shared stylesheet ----------
+$css=@'
+/* 自托管字体：与首页同一套（latin 可变字 + 中文展示字子集），生成页标题不再回落系统黑体。
+   CJK 那条刻意不写 unicode-range：子集只含清单里的字，缺字自动回落系统字，不会出豆腐块。 */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;src:url('/fonts/archivo-latin-var.woff2') format('woff2');unicode-range:U+0020-007E,U+00A9,U+00B7,U+00D7,U+2013-2014,U+201C-201D,U+2026,U+2193;}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/jetbrains-mono-latin-var.woff2') format('woff2');unicode-range:U+0020-007E,U+00A9,U+00B7,U+00D7,U+2013-2014,U+201C-201D,U+2026,U+2193;}
+@font-face{font-family:'Kaibang Display SC';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/noto-sc-display-900.woff2') format('woff2');}
+:root{color-scheme:light;--content-w:1386px;--paper:#EDEFE9;--surface:#fff;--surface-2:#F2F3EA;--ink:#1B211C;--ink-2:#41473F;--ink-3:#555C52;--ink-4:#656C62;--dot:rgba(27,33,28,.07);--line:rgba(27,33,28,.16);--line-2:rgba(27,33,28,.07);--ring:rgba(27,33,28,.22);--accent:#1E7A4C;--focus:#1E7A4C;--body:-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;--display:'Archivo','Kaibang Display SC',var(--body);--mono:ui-monospace,'SFMono-Regular',Consolas,'Courier New',monospace}
+[data-theme="dark"]{color-scheme:dark;--paper:#101511;--surface:#1A211B;--surface-2:#1C1F18;--ink:#E7ECE4;--ink-2:#BCC4B6;--ink-3:#98A392;--ink-4:#939D8E;--dot:rgba(231,236,228,.05);--line:rgba(231,236,228,.18);--line-2:rgba(231,236,228,.07);--ring:rgba(231,236,228,.24);--accent:#43C082;--focus:#43C082}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 1px,transparent 1.5px);background-size:24px 24px;color:var(--ink);font-family:var(--body);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+/* 与首页同一条左右边线：居中容器，1920 下 1386px 宽、左右各 267px */
+.wrap{width:min(100%,var(--content-w));margin-inline:auto;padding-inline:clamp(16px,3vw,44px)}
+/* Header —— 与首页同款：sticky 毛玻璃 + logo */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:saturate(140%) blur(8px);-webkit-backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between;min-height:58px;flex-wrap:wrap;padding:8px clamp(16px,3vw,44px);max-width:none;width:min(100%,var(--content-w));margin-inline:auto}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand .mark{width:22px;height:22px;display:block;flex:0 0 auto}
+.top nav{display:flex;gap:4px;font-size:13px;align-items:center}
+.top nav a{color:var(--ink-2);text-decoration:none;padding:6px 11px;border-radius:3px;border:1px solid transparent;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .15s,opacity .15s}
+.top nav a:hover{color:var(--accent);border-color:var(--line)}
+/* 页眉按钮 —— 与首页一致 */
+.sponsor-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-size:13px;font-weight:600;color:var(--paper);background:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s;white-space:nowrap;text-decoration:none}
+[data-theme="dark"] .sponsor-btn{color:#101511}
+.sponsor-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 0 var(--line)}
+.sponsor-wrap>summary{list-style:none;cursor:pointer}
+.sponsor-wrap>summary::-webkit-details-marker{display:none}
+.theme-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--body);font-size:13px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--ring);border-radius:3px;padding:7px 11px;cursor:pointer;transition:border-color .15s;white-space:nowrap}
+.theme-btn:hover{border-color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:8px}
+/* 赞助收款码浮层（纯 CSS details，无 JS 依赖） */
+.sponsor-wrap{position:relative}
+.sponsor-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(92vw,420px);background:var(--surface);border:1px solid var(--ink);border-radius:5px;box-shadow:6px 6px 0 rgba(0,0,0,.18);padding:20px 22px}
+.sponsor-pop::before{content:"";position:absolute;right:24px;top:-7px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--ink);border-top:1px solid var(--ink);transform:rotate(45deg)}
+.sponsor-pop .sp-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
+.sponsor-pop h3{margin:6px 0 4px;font-size:16px}
+.sponsor-pop p{margin:0 0 12px;font-size:12px;color:var(--ink-3);line-height:1.6}
+.qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qr-cell{display:flex;flex-direction:column;gap:6px;align-items:center}
+.qr-cell img{width:100%;height:auto;display:block;border:1px solid var(--ink);border-radius:2px;background:#fff;padding:6px}
+.qr-cell span{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+@media(max-width:600px){.qr-grid{grid-template-columns:1fr}.sponsor-pop{width:min(92vw,340px)}}
+.crumbs{font-size:13px;color:var(--ink-3);margin:26px 0 14px}
+.crumbs a{color:var(--ink-3);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+article{background:transparent;border:0;border-radius:0;padding:34px 0 38px;box-shadow:none;margin-bottom:34px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:12px;font-family:Consolas,monospace;color:var(--ink-3);margin-bottom:8px}
+.badge{border:1px solid var(--line);border-radius:2px;padding:2px 8px}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.02em}
+.lede{font-size:17px;color:var(--ink-2);margin:0 0 22px}
+h2{font-size:17px;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+/* 工具页档案化：数据条 / 下载区 / FAQ —— 全部由构建期数据生成 */
+.data-strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0 16px;padding:10px 12px;border:1px solid var(--line);background:var(--surface-2);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.data-strip .stars{color:var(--ink);font-weight:700}
+.dl-zone{margin:24px 0;padding:18px 20px;background:var(--surface);border:1px solid var(--ink);border-radius:3px;box-shadow:4px 4px 0 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+.dl-zone h2{margin:0 0 12px;padding:0;border:0;font-size:16px}
+.dl-cmd{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:12px}
+.dl-cmd code{flex:1;min-width:0;overflow:auto;font-family:var(--mono);font-size:12px;white-space:nowrap}
+.dl-assets{display:grid;gap:8px;margin-bottom:12px}
+.dl-asset{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--ink-3)}
+.dl-asset span{flex:1 1 180px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-links{display:flex;gap:8px;flex-wrap:wrap}
+.faq{margin:24px 0}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+.faq p{margin:6px 0 12px;font-size:14px;color:var(--ink-2)}
+.copy-btn{min-height:44px;padding:4px 12px;font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--surface);border:1px solid var(--ink);border-radius:3px;cursor:pointer;white-space:nowrap}
+p{margin:0 0 12px}
+ul.features{margin:0;padding-left:22px}
+ul.features li{margin:0 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:2px;padding:3px 9px;color:var(--ink-2)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.links--center{justify-content:center}
+.idx-count{font-weight:400;color:var(--ink-3);font-size:13px}
+.btn{display:inline-block;padding:9px 18px;border:1px solid var(--ring);border-radius:4px;text-decoration:none;color:var(--ink);background:var(--surface);font-size:14px;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .15s,opacity .15s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary:hover{background:color-mix(in srgb,var(--accent) 85%,#000);color:#fff}
+.note{font-size:13px;color:var(--ink-3);margin-top:18px;border-left:3px solid var(--accent);padding-left:12px}
+.related{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px}
+.related a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:2px;text-decoration:none;color:var(--ink);background:var(--surface);font-size:14px}
+.related a:hover{border-color:var(--ink)}
+.related small{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
+/* 站点页面导航条 —— 与首页一致 */
+.site-nav{border-bottom:1px solid var(--line);background:var(--surface)}
+.site-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:9px clamp(16px,3vw,44px);max-width:none;width:min(100%,var(--content-w));margin-inline:auto;font-size:12px}
+/* 首个链接直接贴统一边线，不再被装饰标签推开 */
+.site-nav-label{display:none}
+.site-nav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding:2px 0;transition:color .12s,border-color .12s}
+.site-nav a:hover,.site-nav a[aria-current=page]{color:var(--accent);border-bottom-color:var(--accent)}
+.site-nav-sep{color:var(--ink-4)}
+/* 页尾 —— 与首页一致 */
+footer{border-top:1px solid var(--ink);padding:28px 0 44px;font-size:13px;color:var(--ink-3)}
+.foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+.foot-in a{color:var(--ink-2)}
+.foot-in a:hover{color:var(--accent)}
+footer .note{font-family:var(--mono);font-size:11px;color:var(--ink-4);margin-top:12px;max-width:none;line-height:1.7;border:0;padding:0 clamp(16px,3vw,44px)}
+.idx-head{margin:34px 0 16px}
+.idx-head h1{font-size:32px}
+.idx-group{margin:0 0 20px;background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px 0}
+.idx-group h2{font-size:18px;margin:0 0 14px}
+.list-card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:24px 0}
+.idx-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:8px 24px}
+.idx-list li{font-size:14px;border-bottom:1px dotted var(--line);padding:8px 0}
+.idx-list a{text-decoration:none;font-weight:600}
+.idx-list span{color:var(--ink-3);font-size:12px}
+.idx-list small{display:block;color:var(--ink-3);font-size:12px;line-height:1.45}
+.error{text-align:center;padding:80px 0}
+.error .code{font-size:80px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.search404{display:flex;gap:0;max-width:none;margin:26px 0 0}
+.search404 input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--ink);border-right:0;border-radius:2px 0 0 2px}
+.search404 input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.search404 button{font:inherit;font-size:14px;padding:10px 18px;border:1px solid var(--ink);border-radius:0 2px 2px 0;background:var(--ink);color:var(--paper);cursor:pointer}
+.search404 button:hover{background:var(--accent);border-color:var(--accent)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* 兜底隐藏 Netlify 注入的 HUD 浮层；真正的关闭需在 Netlify 后台关 Post processing HUD */
+#nl-badge-frame{display:none!important;position:static!important;width:0!important;height:0!important;pointer-events:none!important}
+@media(max-width:640px){.wrap{padding:0 16px}.top .wrap{padding:8px 16px}article{padding:22px 18px 26px}.related,.idx-list{grid-template-columns:1fr}.brand{font-size:13px}.brand .mark{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---- 指南页 / 分类页（与首页同款纸面风格，静态页无脚本依赖） ---- */
+.doc-head{margin:10px 0 26px}
+.doc-head .kicker,.guide .kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4)}
+.doc-head h1{margin:8px 0 6px;font-size:clamp(24px,3.4vw,32px);color:var(--ink)}
+.doc-head .doc-sub{font-size:16px;line-height:1.8;color:var(--ink-2);margin:0;max-width:none}
+.guide{background:transparent;border:0;border-radius:0;box-shadow:none;padding:30px 0;margin-bottom:22px}
+.guide h2{font-size:22px;letter-spacing:-.01em;margin:12px 0 20px;color:var(--ink)}
+.guide p{font-size:15px;line-height:1.95;color:var(--ink-2);margin:0 0 18px;max-width:none}
+.guide p:last-child{margin-bottom:0}
+.guide strong{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--accent) 20%,transparent);border-radius:2px;padding:1px 5px}
+.guide ul{margin:0 0 20px;padding:0;list-style:none}
+.guide ul li{position:relative;padding-left:18px;font-size:15px;line-height:1.95;color:var(--ink-2);margin:0 0 12px;max-width:none}
+.guide ul li::before{content:"";position:absolute;left:3px;top:.78em;width:6px;height:6px;background:var(--accent);border-radius:1px;transform:rotate(45deg)}
+.guide code{font-family:var(--mono);font-size:.88em;background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line);border-radius:2px;padding:1px 5px}
+a.gl{font-family:var(--mono);font-size:.92em;color:var(--accent);text-decoration:none;border-bottom:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);padding:0 1px}
+a.gl:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);border-bottom-style:solid}
+.guide.faq details{border:1px solid var(--line);border-radius:3px;margin:0 0 14px;background:color-mix(in srgb,var(--ink) 3%,transparent);max-width:none}
+.guide.faq details:last-child{margin-bottom:0}
+.guide.faq summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:14px;font-weight:600;color:var(--ink)}
+.guide.faq summary::-webkit-details-marker{display:none}
+.guide.faq summary::before{content:"+";font-family:var(--mono);color:var(--ink-3);margin-right:10px}
+.guide.faq details[open] summary::before{content:"–"}
+.guide.faq details p{padding:0 16px 16px;margin:0;font-size:14px;line-height:1.9;color:var(--ink-2)}
+.guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.guide-nav a,.cat-nav a{font-size:13px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:6px 11px;background:var(--surface)}
+.guide-nav a:hover,.cat-nav a:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:600px){.guide{padding:20px 18px}.guide h2{font-size:19px}}
+/* 开源替代建议 */
+.alt-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);border-radius:3px;background:color-mix(in srgb,var(--accent) 5%,transparent);font-size:13px}
+.alt-note .alt-kicker{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.alt-note a{font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+.alt-note .alt-hint{color:var(--ink-4);font-size:11px}
+/* ---- Web Interface Guidelines：触控/排版细节（与首页一致） ---- */
+button,a,input,select,summary{touch-action:manipulation}
+h1,h2,h3,h4{text-wrap:balance}
+.data-strip,.stars,.cmp-table td,.cmp-table th{font-variant-numeric:tabular-nums}
+'@
+# 生成页共享样式里的字体 URL 也带指纹（与 site.css 同一套字体，避免浏览器缓存旧版）
+foreach($u in @('/fonts/archivo-latin-var.woff2','/fonts/jetbrains-mono-latin-var.woff2','/fonts/noto-sc-display-900.woff2')){
+  $v=Get-ShortHash (Join-Path $root ($u.TrimStart('/') -replace '/','\'))
+  $css=[regex]::Replace($css,[regex]::Escape($u)+'(\?v=[0-9a-z]+)?',($u+'?v='+$v))
+}
+WriteUtf8 (Join-Path $root 'assets\tools.css') $css
+$cssVer=Get-ShortHash (Join-Path $root 'assets\tools.css')
+$themeVer=Get-ShortHash (Join-Path $root 'assets\theme.js')
+$staticVer=Get-ShortHash (Join-Path $root 'assets\static.js')
+
+# 统一的站点页面导航条（与首页一致）；$cur 标记当前页
+function SiteNav([string]$cur){
+  $a=''; $names=[ordered]@{'all'='全部工具索引';'cat'='分类浏览';'guide'='使用指南'}
+  $href=@{'all'='/all-tools.html';'cat'='/categories/dev.html';'guide'='/guides/index.html'}
+  foreach($k in $names.Keys){
+    $curAttr=if($k -eq $cur){' aria-current="page"'}else{''}
+    $a+='<a href="'+$href[$k]+'"'+$curAttr+'>'+$names[$k]+'</a>'+"`n    "
+  }
+  return @"
+<nav class="site-nav" aria-label="站点页面">
+  <div class="wrap">
+    <span class="site-nav-label">站点页面</span>
+    $a<span class="site-nav-sep" aria-hidden="true">·</span>
+    <a href="/tools/vs-code.html">工具页示例</a>
+  </div>
+</nav>
+"@
+}
+# 统一页尾（与首页一致）
+$COMMON_FOOTER=@"
+<footer>
+  <div class="wrap foot-in">
+    <div>GitHub 开源软件精选热榜 · 精选为人工整理，热榜为 GitHub 实时数据。<br>想收录某个软件？<a href="mailto:myq13263221790@qq.com">写邮件告诉我</a>，我帮你加进去。</div>
+    <div><a href="/all-tools.html">全部工具索引</a> &nbsp;·&nbsp; <a href="/guides/">使用指南</a> &nbsp;·&nbsp; <a href="/categories/dev.html">分类浏览</a> &nbsp;·&nbsp; <a href="/sponsor.html">赞助与合作</a> &nbsp;·&nbsp; <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ↗</a> &nbsp;·&nbsp; <a href="#top">回到顶部</a></div>
+  </div>
+  <div class="wrap note">说明：「精选」条目的主语言 / 许可证取自各项目仓库，仅供参考；「实时热榜」星标数为抓取时刻的实时数据，分类由关键词自动推断，个别可能不准。本站仅做数据整理与介绍，所有软件版权归原仓库作者所有。© 2026 GitHub 开源软件精选热榜</div>
+</footer>
+<script src="/data/sponsors.js"></script>
+<script src="/data/affiliates.js"></script>
+<script src="/assets/monetize.js"></script>
+"@
+
+# ---------- tool pages ----------
+foreach($d in $all){
+  $cat=$CATS[$d.cat]; if(-not $cat){$cat=@{label='其他'}}
+  $closed=([string]$d.lic -eq 'Proprietary')
+  $hasRepo=-not [string]::IsNullOrWhiteSpace([string]$d.repo)
+  $gh=if($hasRepo){'https://github.com/'+$d.repo}else{''}
+  $starCount=0
+  if($hasRepo -and $starsMap.ContainsKey([string]$d.repo)){$starCount=[int]$starsMap[[string]$d.repo]}
+  $starText=if($starCount -ge 1000){[math]::Round($starCount/1000,1).ToString('0.0')+'k'}else{[string]$starCount}
+  $rel=$null
+  if($hasRepo -and $repoByFullName.ContainsKey([string]$d.repo.ToLowerInvariant())){$rel=$repoByFullName[[string]$d.repo.ToLowerInvariant()]}
+  $version=if($rel -and $rel.tag){[string]$rel.tag}else{''}
+  $dataDate=(Get-Item -LiteralPath $index).LastWriteTime.ToString('yyyy-MM-dd')
+  $canon=$d._canon
+  $desc=[string]$d.desc
+  if(-not $desc){$desc=[string]$d.intro}
+  $metaDesc=$desc
+  if($metaDesc.Length -gt 150){$metaDesc=$metaDesc.Substring(0,148)+'…'}
+  $title="$($d.name) · $($cat.label) · GitHub 开源软件精选热榜"
+
+  $featureLis=''
+  if($d.features){foreach($f in $d.features){$featureLis+='<li>'+ (Esc $f) +'</li>'}}
+  $tagHtml=''
+  if($d.tags){foreach($t in $d.tags){$tagHtml+='<span class="tag">'+(Esc $t)+'</span>'}}
+
+  $sameAs=New-Object System.Collections.ArrayList
+  if(-not $closed -and $hasRepo){[void]$sameAs.Add($gh)}
+  if($d.official){[void]$sameAs.Add([string]$d.official)}
+  $ld=@{'@context'='https://schema.org';'@type'='SoftwareApplication';name=$d.name;description=$metaDesc;applicationCategory=$cat.label;operatingSystem='Windows, macOS, Linux, Web';url=$canon;sameAs=$sameAs.ToArray()}
+  if($d.lang){$ld['programmingLanguage']=$d.lang}
+  if($d.lic -and -not $closed -and $d.lic -match '^[A-Za-z][A-Za-z0-9.-]+$'){$ld['license']='https://spdx.org/licenses/'+$d.lic+'.html'}
+  # 只加可核验的版本与日期；不编造评分，因此不加 aggregateRating
+  if($version){$ld['softwareVersion']=$version}
+  $ld['dateModified']=$dataDate
+  $crumb=@{'@context'='https://schema.org';'@type'='BreadcrumbList';itemListElement=@(
+    @{'@type'='ListItem';position=1;name='首页';item='https://kaibang.net/'},
+    @{'@type'='ListItem';position=2;name='全部工具';item='https://kaibang.net/all-tools.html'},
+    @{'@type'='ListItem';position=3;name=$cat.label;item='https://kaibang.net/categories/'+$d.cat+'.html'},
+    @{'@type'='ListItem';position=4;name=$d.name;item=$canon}
+  )}
+
+  $actions=''
+  if($closed -or -not $hasRepo){
+    if($d.official){$actions+='<a class="btn primary" href="'+(Esc $d.official)+'" target="_blank" rel="noopener noreferrer">访问官方网站 ↗</a>'}
+  }else{
+    $actions+='<a class="btn primary" href="'+(Esc $gh)+'" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>'
+    if($d.official -and ([string]$d.official -ne $gh)){$actions+='<a class="btn" href="'+(Esc $d.official)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a>'}
+  }
+  $actions+='<a class="btn" href="/#tool='+(Url $d._slug)+'">在首页查看详情</a>'
+
+  # 数据条：构建期已有星标快照、版本、许可证与数据日期，运行期零请求
+  # 先取值再转义：直接写 (Esc [string]$d.lang) 会被 PowerShell 当成 "[string]$d" 再拼 ".lang"，
+  # 把整个条目对象渲染进页面（实测 500 页全中招）
+  $langText=[string]$d.lang
+  $strip='<div class="data-strip"><span class="stars">★ '+(Esc $starText)+'</span><span>'+(Esc $langText)+'</span><span>'+(Esc $(if($closed){'闭源对照'}else{$d.lic}))+'</span>'
+  if($version){$strip+='<span>版本 '+(Esc $version)+'</span>'}
+  $strip+='<span>更新 '+$dataDate+'</span></div>'
+
+  # 下载区：镜像取自 REPOS_DL（与首页卡片同源），git clone 行可一键复制
+  $dlZone=''
+  if($hasRepo){
+    $clone='git clone https://github.com/'+$d.repo+'.git'
+    $dlZone='<section class="dl-zone"><h2>下载与安装</h2>'
+    $dlZone+='<div class="dl-cmd"><code translate="no">'+(Esc $clone)+'</code><button class="copy-btn" type="button" data-copy="'+(Esc $clone)+'">复制</button></div>'
+    if($rel -and $rel.assets -and @($rel.assets).Count -gt 0){
+      $dlZone+='<div class="dl-assets">'
+      foreach($a in (@($rel.assets)|Select-Object -First 3)){
+        $au=[string]$a.u
+        $assetName=[string]$a.n
+        $dlZone+='<div class="dl-asset"><span>'+(Esc $assetName)+'</span>'
+        $dlZone+='<a class="btn" href="https://gh-proxy.com/'+(Esc $au)+'" target="_blank" rel="noopener noreferrer">镜像线路1</a>'
+        $dlZone+='<a class="btn" href="https://ghfast.top/'+(Esc $au)+'" target="_blank" rel="noopener noreferrer">镜像线路2</a></div>'
+      }
+      $dlZone+='</div>'
+    }
+    $dlZone+='<div class="dl-links"><a class="btn primary" href="'+(Esc $gh)+'/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div></section>'
+  }
+
+  # 每类 4 条常见问题：事实取自本条目数据，不编造
+  # 注意：PowerShell 里 $name+' 是什么？',$desc 会先做数组拼接再当字符串，
+  # 结果是问题+答案挤进 summary、<p> 为空。必须把拼接项各自括起来。
+  $a2=[string]$d.intro; if(-not $a2){$a2=$desc}; if($a2.Length -gt 180){$a2=$a2.Substring(0,178)+'…'}
+  $a3=if($closed){'这是闭源商业软件，收录用于和开源方案对照，版权归原作者所有。'}else{'是，采用 '+$d.lic+' 许可证，源码在 GitHub 仓库。'}
+  $hasMirror=$hasRepo -and $rel -and $rel.assets -and @($rel.assets).Count -gt 0
+  $installTip=if($hasMirror){
+    '从下方「下载与安装」区选择镜像线路，或前往 GitHub Releases 获取对应平台的安装包；命令行工具可复制 git clone 地址。'
+  }elseif($hasRepo){
+    '前往 GitHub Releases 获取对应平台的安装包；命令行工具可复制下方的 git clone 地址。'
+  }else{
+    '访问项目官方网站获取安装包与使用文档。'
+  }
+  $faq='<section class="faq"><h2>常见问题</h2>'
+  foreach($pair in @(
+    @(($d.name+' 是什么？'),$desc),
+    @(('谁适合用 '+$d.name+'？'),$a2),
+    @(($d.name+' 是开源的吗？'),$a3),
+    @(('怎么安装 '+$d.name+'？'),$installTip)
+  )){
+    $faq+='<details><summary>'+(Esc $pair[0])+'</summary><p>'+(Esc $pair[1])+'</p></details>'
+  }
+  $faq+='</section>'
+
+  $closedNote=''
+  if($closed){$closedNote='<p class="note">这是闭源商业软件，收录用于和开源方案对照；GitHub 仓库字段只作分类索引，不代表源代码公开。版权归原作者所有。</p>'}
+  $altNote=''
+  $altName=$ALT[[string]$d.name]
+  if($closed -and $altName -and $nameToSlugBuild.ContainsKey($altName)){
+    $altSlug=$nameToSlugBuild[$altName]
+    $altNote='<div class="alt-note"><span class="alt-kicker">开源替代建议</span><a href="/tools/'+(Url $altSlug)+'.html">'+(Esc $altName)+' ↗</a><span class="alt-hint">人工整理的主观建议，不一定一一对应</span></div>'
+  }
+
+  $related=''
+  $same=@($all|Where-Object{$_.cat -eq $d.cat -and $_.name -ne $d.name}|Select-Object -First 6)
+  foreach($r in $same){
+    $related+='<li><a href="/tools/'+(Url $r._slug)+'.html">'+(Esc $r.name)+'<small>'+(Esc $r.desc)+'</small></a></li>'
+  }
+
+  $html=@"
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/assets/theme.js?v=$themeVer"></script>
+<link rel="stylesheet" href="/assets/monetize.css">
+<script src="/assets/static.js?v=$staticVer"></script>
+<title>$(Esc $title)</title>
+<meta name="description" content="$(Esc $metaDesc)">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="$(Esc $canon)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/tools.css?v=$cssVer">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="GitHub 开源软件精选热榜">
+<meta property="og:url" content="$(Esc $canon)">
+<meta property="og:title" content="$(Esc $title)">
+<meta property="og:description" content="$(Esc $metaDesc)">
+<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDEFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101511" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">$(J $ld)</script>
+<script type="application/ld+json">$(J $crumb)</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=8257e3a363"><img src="/assets/qr-wechat.webp?v=774bfaf3f0" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=d345f242cb"><img src="/assets/qr-alipay.webp?v=726d1cba10" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+$(SiteNav '')
+<main class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <a href="/all-tools.html">全部工具</a> / <a href="/categories/$(Esc $d.cat).html">$(Esc $cat.label)</a> / <span>$(Esc $d.name)</span></nav>
+<article>
+  <div class="meta"><span>NO. $($d._num.ToString('000'))</span><span class="badge">$(Esc $cat.label)</span><span>$(Esc $d.lang)</span><span>$(Esc $(if($closed){'闭源对照'}else{$d.lic}))</span></div>
+  <h1>$(Esc $d.name)</h1>
+  $strip
+  <p class="lede">$(Esc $desc)</p>
+  <section><h2>介绍</h2><p>$(Esc $(if($d.intro){$d.intro}else{$desc}))</p></section>
+  <section><h2>功能特点</h2><ul class="features">$featureLis</ul></section>
+  $dlZone
+  <section><h2>标签</h2><div class="tags">$tagHtml</div></section>
+  <div class="links">$actions</div>
+  $faq
+  $altNote
+  $closedNote
+</article>
+<section><h2>同类工具</h2><ul class="related">$related</ul></section>
+</main>
+$COMMON_FOOTER
+</body>
+</html>
+"@
+  WriteUtf8 (Join-Path $root ('tools\'+$d._slug+'.html')) $html
+}
+
+# ---------- all tools index ----------
+$groups=''
+foreach($k in $CAT_ORDER){
+  $items=@($all|Where-Object{$_.cat -eq $k})
+  if(-not $items.Count){continue}
+  $lis=''
+  foreach($d in $items){
+    $lis+='<li><a href="/tools/'+(Url $d._slug)+'.html">'+(Esc $d.name)+'</a> <span>'+$d._num.ToString('000')+'</span><small>'+(Esc $d.desc)+'</small></li>'
+  }
+  $groups+="<section class=`"idx-group`" id=`"$k`"><h2>$($CATS[$k].label) <span class=`"idx-count`">$($items.Count)</span></h2><ul class=`"idx-list`">$lis</ul></section>"
+}
+$allDesc="GitHub 开源软件精选热榜的完整索引：$($all.Count) 个人工精选工具，按开发、AI、设计、系统、效率、网络、媒体、自托管 8 大类整理，每个工具都有独立介绍页。"
+$listItems=New-Object System.Collections.ArrayList
+$n=0
+foreach($d in $all){$n++;[void]$listItems.Add(@{'@type'='ListItem';position=$n;name=$d.name;url=$d._canon})}
+$itemList=@{'@context'='https://schema.org';'@type'='CollectionPage';name='全部开源工具索引';description=$allDesc;url='https://kaibang.net/all-tools.html';isPartOf=@{'@type'='WebSite';name='GitHub 开源软件精选热榜';url='https://kaibang.net/'};mainEntity=@{'@type'='ItemList';numberOfItems=$all.Count;itemListElement=$listItems.ToArray()}}
+$allHtml=@"
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/assets/theme.js?v=$themeVer"></script>
+<link rel="stylesheet" href="/assets/monetize.css">
+<script src="/assets/static.js?v=$staticVer"></script>
+<title>全部开源工具索引 · $($all.Count) 个精选 | GitHub 开源软件精选热榜</title>
+<meta name="description" content="$(Esc $allDesc)">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://kaibang.net/all-tools.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/tools.css?v=$cssVer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="GitHub 开源软件精选热榜">
+<meta property="og:url" content="https://kaibang.net/all-tools.html">
+<meta property="og:title" content="全部开源工具索引 · $($all.Count) 个精选">
+<meta property="og:description" content="$(Esc $allDesc)">
+<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">$(J $itemList)</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=8257e3a363"><img src="/assets/qr-wechat.webp?v=774bfaf3f0" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=d345f242cb"><img src="/assets/qr-alipay.webp?v=726d1cba10" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+$(SiteNav '')
+<main class="wrap">
+<div class="idx-head">
+<nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <span>全部工具</span></nav>
+<h1>全部开源工具索引</h1>
+<p class="lede">$($all.Count) 个人工精选工具，按 8 大类整理。每个名称都链接到独立介绍页，包含详细介绍、功能特点、许可证与官方入口。</p>
+</div>
+$groups
+</main>
+$COMMON_FOOTER
+</body>
+</html>
+"@
+WriteUtf8 (Join-Path $root 'all-tools.html') $allHtml
+
+# ---------- 分类页 /categories/<key>.html ----------
+New-Item -ItemType Directory -Path (Join-Path $root 'categories') -Force | Out-Null
+foreach($k in $CAT_ORDER){
+  $items=@($all|Where-Object{$_.cat -eq $k})
+  if(-not $items.Count){continue}
+  $cat=$CATS[$k]
+  $lis=''
+  foreach($d in $items){
+    $lis+='<li><a href="/tools/'+(Url $d._slug)+'.html">'+(Esc $d.name)+'</a> <span>'+$d._num.ToString('000')+'</span><small>'+(Esc $d.desc)+'</small></li>'
+  }
+  $nav=''
+  foreach($k2 in $CAT_ORDER){$nav+='<a href="/categories/'+$k2+'.html"' + $(if($k2 -eq $k){' aria-current="page" class="on"'}else{''}) + '>'+(Esc $CATS[$k2].label)+'</a>'}
+  $canon='https://kaibang.net/categories/'+$k+'.html'
+  $title=$cat.label+' · 开源工具（'+$items.Count+' 个） | GitHub 开源软件精选热榜'
+  $metaDesc=$cat.label+'：'+$items.Count+' 个人工精选工具。'+$cat.desc+'每个工具都有独立介绍页，含功能特点、许可证与官方入口。'
+  $listItems=New-Object System.Collections.ArrayList
+  $n=0
+  foreach($d in $items){$n++;[void]$listItems.Add(@{'@type'='ListItem';position=$n;name=$d.name;url=$d._canon})}
+  $ld=@{'@context'='https://schema.org';'@type'='CollectionPage';name=$cat.label;description=$metaDesc;url=$canon;isPartOf=@{'@type'='WebSite';name='GitHub 开源软件精选热榜';url='https://kaibang.net/'};mainEntity=@{'@type'='ItemList';numberOfItems=$items.Count;itemListElement=$listItems.ToArray()}}
+  $crumb=@{'@context'='https://schema.org';'@type'='BreadcrumbList';itemListElement=@(
+    @{'@type'='ListItem';position=1;name='首页';item='https://kaibang.net/'},
+    @{'@type'='ListItem';position=2;name='全部工具';item='https://kaibang.net/all-tools.html'},
+    @{'@type'='ListItem';position=3;name=$cat.label;item=$canon}
+  )}
+  $html=@"
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/assets/theme.js?v=$themeVer"></script>
+<link rel="stylesheet" href="/assets/monetize.css">
+<script src="/assets/static.js?v=$staticVer"></script>
+<title>$(Esc $title)</title>
+<meta name="description" content="$(Esc $metaDesc)">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="$(Esc $canon)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/tools.css?v=$cssVer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="GitHub 开源软件精选热榜">
+<meta property="og:url" content="$(Esc $canon)">
+<meta property="og:title" content="$(Esc $title)">
+<meta property="og:description" content="$(Esc $metaDesc)">
+<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">$(J $ld)</script>
+<script type="application/ld+json">$(J $crumb)</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=8257e3a363"><img src="/assets/qr-wechat.webp?v=774bfaf3f0" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=d345f242cb"><img src="/assets/qr-alipay.webp?v=726d1cba10" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+$(SiteNav '')
+<main class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <a href="/all-tools.html">全部工具</a> / <span>$(Esc $cat.label)</span></nav>
+<div class="doc-head"><div class="kicker">分类 · $(Esc $k)</div><h1>$(Esc $cat.label)</h1><p class="doc-sub">$($items.Count) 个人工精选工具。$($cat.desc)每个名称都链接到独立介绍页。</p></div>
+<nav class="cat-nav" aria-label="全部分类">$nav</nav>
+<div class="list-card"><ul class="idx-list">$lis</ul></div>
+</main>
+$COMMON_FOOTER
+</body>
+</html>
+"@
+  WriteUtf8 (Join-Path $root ('categories\'+$k+'.html')) $html
+}
+
+# ---------- 指南页 /guides/<id>.html ----------
+New-Item -ItemType Directory -Path (Join-Path $root 'guides') -Force | Out-Null
+$indexHtml=[IO.File]::ReadAllText((Join-Path $root 'index.html'),[Text.Encoding]::UTF8)
+$gStart=$indexHtml.IndexOf('<section class="guides"')
+$gEnd=$indexHtml.IndexOf('</section>',$gStart)
+if($gStart -lt 0 -or $gEnd -lt 0){throw 'guides section not found in index.html'}
+$guidesBody=$indexHtml.Substring($gStart,$gEnd-$gStart)
+$articles=[regex]::Matches($guidesBody,'(?s)<article class="guide([^"]*)" id="(g\d+)">(.*?)</article>')
+# 先构建全站指南导航（单篇页与索引页共用）
+$guidesNav='<a href="/guides/">全部指南</a>'
+foreach($a in $articles){
+  $gid=$a.Groups[2].Value
+  $gt=[regex]::Match($a.Groups[3].Value,'<h2>(.*?)</h2>').Groups[1].Value
+  $guidesNav+='<a href="/guides/'+$gid+'.html">'+(Esc $gt)+'</a>'
+}
+$guidesList=''
+foreach($a in $articles){
+  $gid=$a.Groups[2].Value
+  $titleM=[regex]::Match($a.Groups[3].Value,'<h2>(.*?)</h2>')
+  $gTitle=$titleM.Groups[1].Value
+  $articleHtml=(LinkGlChips $a.Value) -replace '\sid="g\d+"',''
+  $canon='https://kaibang.net/guides/'+$gid+'.html'
+  $metaDesc='GitHub 开源软件精选热榜使用指南：'+$gTitle+'。'+$articles.Count+' 篇选型与使用指南之一，帮你在开源工具里做出选择。'
+  $ld=@{'@context'='https://schema.org';'@type'='Article';headline=$gTitle;description=$metaDesc;url=$canon;inLanguage='zh-CN';isPartOf=@{'@type'='WebSite';name='GitHub 开源软件精选热榜';url='https://kaibang.net/'}}
+  $crumb=@{'@context'='https://schema.org';'@type'='BreadcrumbList';itemListElement=@(
+    @{'@type'='ListItem';position=1;name='首页';item='https://kaibang.net/'},
+    @{'@type'='ListItem';position=2;name='指南';item='https://kaibang.net/guides/'},
+    @{'@type'='ListItem';position=3;name=$gTitle;item=$canon}
+  )}
+  $html=@"
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/assets/theme.js?v=$themeVer"></script>
+<link rel="stylesheet" href="/assets/monetize.css">
+<script src="/assets/static.js?v=$staticVer"></script>
+<title>$(Esc $gTitle) · 指南 | GitHub 开源软件精选热榜</title>
+<meta name="description" content="$(Esc $metaDesc)">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="$(Esc $canon)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/tools.css?v=$cssVer">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="GitHub 开源软件精选热榜">
+<meta property="og:url" content="$(Esc $canon)">
+<meta property="og:title" content="$(Esc $gTitle) · 指南">
+<meta property="og:description" content="$(Esc $metaDesc)">
+<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">$(J $ld)</script>
+<script type="application/ld+json">$(J $crumb)</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=8257e3a363"><img src="/assets/qr-wechat.webp?v=774bfaf3f0" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=d345f242cb"><img src="/assets/qr-alipay.webp?v=726d1cba10" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+$(SiteNav '')
+<main class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <a href="/guides/">指南</a> / <span>$(Esc $gTitle)</span></nav>
+<nav class="guide-nav" aria-label="全部指南">$guidesNav</nav>
+$articleHtml
+</main>
+$COMMON_FOOTER
+</body>
+</html>
+"@
+  WriteUtf8 (Join-Path $root ('guides\'+$gid+'.html')) $html
+  $guidesList+='<li><a href="/guides/'+$gid+'.html">'+(Esc $gTitle)+'</a></li>'
+}
+# 指南索引页 /guides/index.html
+$gIndexDesc='从怎么用这份目录，到编辑器、AI、设计、终端、效率、网络、媒体和自托管怎么选，共 '+$articles.Count+' 篇开源软件使用与选型指南。'
+$gIndexItems=New-Object System.Collections.ArrayList
+$n=0
+foreach($a in $articles){
+  $n++
+  $gt=[regex]::Match($a.Groups[3].Value,'<h2>(.*?)</h2>').Groups[1].Value
+  [void]$gIndexItems.Add(@{'@type'='ListItem';position=$n;name=$gt;url='https://kaibang.net/guides/'+$a.Groups[2].Value+'.html'})
+}
+$gIndexLd=@{'@context'='https://schema.org';'@type'='CollectionPage';name='使用与选型指南';description=$gIndexDesc;url='https://kaibang.net/guides/';isPartOf=@{'@type'='WebSite';name='GitHub 开源软件精选热榜';url='https://kaibang.net/'};mainEntity=@{'@type'='ItemList';numberOfItems=$articles.Count;itemListElement=$gIndexItems.ToArray()}}
+$gIndexCrumb=@{'@context'='https://schema.org';'@type'='BreadcrumbList';itemListElement=@(
+  @{'@type'='ListItem';position=1;name='首页';item='https://kaibang.net/'},
+  @{'@type'='ListItem';position=2;name='指南';item='https://kaibang.net/guides/'}
+)}
+$gindex=@"
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/assets/theme.js?v=$themeVer"></script>
+<link rel="stylesheet" href="/assets/monetize.css">
+<script src="/assets/static.js?v=$staticVer"></script>
+<title>使用与选型指南 · $($articles.Count) 篇 | GitHub 开源软件精选热榜</title>
+<meta name="description" content="$gIndexDesc">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://kaibang.net/guides/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/tools.css?v=$cssVer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="GitHub 开源软件精选热榜">
+<meta property="og:url" content="https://kaibang.net/guides/">
+<meta property="og:title" content="使用与选型指南 · $($articles.Count) 篇 | GitHub 开源软件精选热榜">
+<meta property="og:description" content="$gIndexDesc">
+<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">$(J $gIndexLd)</script>
+<script type="application/ld+json">$(J $gIndexCrumb)</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=8257e3a363"><img src="/assets/qr-wechat.webp?v=774bfaf3f0" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=d345f242cb"><img src="/assets/qr-alipay.webp?v=726d1cba10" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+$(SiteNav '')
+<main class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <span>指南</span></nav>
+<div class="doc-head"><div class="kicker">文档 · 使用与选型指南</div><h1>指南</h1><p class="doc-sub">$($articles.Count) 篇，从「怎么用这份目录」到「常见问题」。每篇都可独立阅读，正文里的芯片链接直达对应工具的完整档案。</p></div>
+<div class="guide"><ul>$guidesList</ul></div>
+</main>
+$COMMON_FOOTER
+</body>
+</html>
+"@
+WriteUtf8 (Join-Path $root 'guides\index.html') $gindex
+
+# ---------- sitemap ----------
+# lastmod 取内容来源的修改时间，而不是构建当天：只改了 JS/CSS 时不会把 465 条 URL 全标成"今天更新"。
+# 但 Git 检出后文件 mtime 会变成检出时间，CI 每次构建都会把日期刷成当天并产生无意义提交，
+# 所以优先用文件最后一次 Git 提交的日期（需完整历史，见 build-static.yml 的 fetch-depth: 0）。
+$gitExe=$null
+$gitCmd=Get-Command git -ErrorAction SilentlyContinue
+if($gitCmd){ $gitExe=$gitCmd.Source }
+elseif(Test-Path 'C:\Program Files\Git\cmd\git.exe'){ $gitExe='C:\Program Files\Git\cmd\git.exe' }
+function Get-ContentDate([string]$rel){
+  if($gitExe){
+    $d=& $gitExe -C $root log -1 --format=%cs -- $rel 2>$null
+    if($LASTEXITCODE -eq 0 -and "$d" -match '^\d{4}-\d{2}-\d{2}$'){ return "$d" }
+  }
+  return (Get-Item (Join-Path $root $rel)).LastWriteTimeUtc.ToString('yyyy-MM-dd')
+}
+$dataDate=Get-ContentDate 'data/tools-data.js'
+$altDate=Get-ContentDate 'data/alternatives.js'
+$indexDate=Get-ContentDate 'index.html'
+$toolDate=if($altDate -gt $dataDate){$altDate}else{$dataDate}
+$sb=New-Object System.Text.StringBuilder
+[void]$sb.Append('<?xml version="1.0" encoding="UTF-8"?>'+"`n")
+[void]$sb.Append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"`n")
+[void]$sb.Append("  <url><loc>https://kaibang.net/</loc><lastmod>$indexDate</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`n")
+[void]$sb.Append("  <url><loc>https://kaibang.net/all-tools.html</loc><lastmod>$dataDate</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`n")
+[void]$sb.Append("  <url><loc>https://kaibang.net/guides/</loc><lastmod>$indexDate</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`n")
+[void]$sb.Append("  <url><loc>https://kaibang.net/sponsor.html</loc><lastmod>$indexDate</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>`n")
+foreach($k in $CAT_ORDER){
+  [void]$sb.Append("  <url><loc>https://kaibang.net/categories/$k.html</loc><lastmod>$dataDate</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`n")
+}
+foreach($a in $articles){
+  [void]$sb.Append("  <url><loc>https://kaibang.net/guides/$($a.Groups[2].Value).html</loc><lastmod>$indexDate</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`n")
+}
+foreach($d in $all){
+  [void]$sb.Append("  <url><loc>$($d._canon)</loc><lastmod>$toolDate</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`n")
+}
+[void]$sb.Append('</urlset>'+"`n")
+WriteUtf8 (Join-Path $root 'sitemap.xml') $sb.ToString()
+
+# ---------- 404 ----------
+$notFound=@"
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/assets/theme.js?v=$themeVer"></script>
+<link rel="stylesheet" href="/assets/monetize.css">
+<script src="/assets/static.js?v=$staticVer"></script>
+<title>页面不存在 · GitHub 开源软件精选热榜</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/tools.css?v=$cssVer">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=8257e3a363"><img src="/assets/qr-wechat.webp?v=774bfaf3f0" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=d345f242cb"><img src="/assets/qr-alipay.webp?v=726d1cba10" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+$(SiteNav '')
+<main class="wrap">
+<div class="error">
+  <div class="code">404</div>
+  <h1>这个页面不存在</h1>
+  <p>链接可能已经更新，或者地址输错了。直接搜一下你要的工具：</p>
+  <form class="search404" action="/" method="get" role="search">
+    <label class="sr-only" for="q404">搜索工具</label>
+    <input id="q404" type="search" name="q" placeholder="搜索工具名、用途或标签…" autocomplete="off">
+    <button type="submit">搜索</button>
+  </form>
+  <div class="links links--center">
+    <a class="btn primary" href="/">回到首页</a>
+    <a class="btn" href="/all-tools.html">浏览全部 $($all.Count) 个工具</a>
+  </div>
+</div>
+</main>
+$COMMON_FOOTER
+</body>
+</html>
+"@
+WriteUtf8 (Join-Path $root '404.html') $notFound
+
+# ---------- manifest ----------
+$manifest=@"
+{
+  "name": "GitHub 开源软件精选热榜",
+  "short_name": "开源热榜",
+  "description": "$($all.Count) 个人工精选的开源软件目录与 GitHub 实时热榜，覆盖 8 大类开源工具。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#EDEFE9",
+  "theme_color": "#EDEFE9",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
+"@
+WriteUtf8 (Join-Path $root 'manifest.webmanifest') $manifest
+
+# ---------- robots ----------
+$robots=@"
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://kaibang.net/sitemap.xml
+"@
+WriteUtf8 (Join-Path $root 'robots.txt') $robots
+
+# ---------- _redirects（旧域名 / 旧 slug 301） ----------
+$rd=New-Object System.Collections.Generic.List[string]
+$rd.Add('# 本文件由 scripts/build-static.ps1 生成，请勿直接手改。')
+$rd.Add('# 旧域名 → 新域名 301 兜底：旧子域若仍路由到本部署，自动跳到 kaibang.net')
+$rd.Add('https://sparkling-sawine-213ab3.netlify.app/*  https://kaibang.net/:splat  301!')
+$rd.Add('https://kaibang.netlify.app/*  https://kaibang.net/:splat  301!')
+$rd.Add('')
+$rd.Add('# 指南目录 pretty URL → index.html（本地静态服务器不自动映射目录）')
+$rd.Add('/guides/  /guides/index.html  200')
+if($SLUG_ALIASES.Count){
+  $rd.Add('')
+  $rd.Add('# 旧工具页地址 → 新地址（重命名工具时登记在 build-static.ps1 的 $SLUG_ALIASES）')
+  foreach($k in $SLUG_ALIASES.Keys){
+    $rd.Add('/tools/'+$k+'.html  /tools/'+$SLUG_ALIASES[$k]+'.html  301')
+  }
+}
+WriteUtf8 (Join-Path $root '_redirects') (($rd -join "`n")+"`n")
+
+# ---------- 首页资源指纹 ----------
+$indexFile=Join-Path $root 'index.html'
+if(Test-Path $indexFile){
+  $hBefore=[IO.File]::ReadAllText($indexFile,[Text.Encoding]::UTF8)
+  $h=$hBefore
+
+  # 站点外链样式里的字体 URL 先带指纹，再计算 site.css 自身的指纹
+  $siteCssFile=Join-Path $root 'assets\site.css'
+  if(Test-Path $siteCssFile){
+    $scBefore=[IO.File]::ReadAllText($siteCssFile,[Text.Encoding]::UTF8)
+    $sc=$scBefore
+    foreach($u in @('/fonts/archivo-latin-var.woff2','/fonts/jetbrains-mono-latin-var.woff2','/fonts/noto-sc-display-900.woff2')){
+      $v=Get-ShortHash (Join-Path $root ($u.TrimStart('/') -replace '/','\'))
+      $sc=[regex]::Replace($sc,[regex]::Escape($u)+'(\?v=[0-9a-z]+)?',($u+'?v='+$v))
+    }
+    if($sc -ne $scBefore){ WriteUtf8 $siteCssFile $sc }
+  }
+
+  $assetMap=[ordered]@{
+    '/data/tools-data.js'                   = 'data\tools-data.js'
+    '/data/stars.js'                        = 'data\stars.js'
+    '/data/alternatives.js'                 = 'data\alternatives.js'
+    '/data/pinyin.js'                       = 'data\pinyin.js'
+    '/data/icons.js'                        = 'data\icons.js'
+    '/data/sponsors.js'                     = 'data\sponsors.js'
+    '/data/affiliates.js'                   = 'data\affiliates.js'
+    '/assets/monetize.js'                   = 'assets\monetize.js'
+    '/assets/monetize.css'                  = 'assets\monetize.css'
+    '/assets/repos.js'                      = 'assets\repos.js'
+    '/assets/theme.js'                      = 'assets\theme.js'
+    '/assets/app.js'                        = 'assets\app.js'
+    '/assets/downloads.js'                  = 'assets\downloads.js'
+    '/assets/site.css'                      = 'assets\site.css'
+    '/assets/qr-wechat.avif'                = 'assets\qr-wechat.avif'
+    '/assets/qr-alipay.avif'                = 'assets\qr-alipay.avif'
+    '/assets/qr-wechat.webp'                = 'assets\qr-wechat.webp'
+    '/assets/qr-alipay.webp'                = 'assets\qr-alipay.webp'
+    '/fonts/archivo-latin-var.woff2'        = 'fonts\archivo-latin-var.woff2'
+    '/fonts/jetbrains-mono-latin-var.woff2' = 'fonts\jetbrains-mono-latin-var.woff2'
+    '/fonts/noto-sc-display-900.woff2'      = 'fonts\noto-sc-display-900.woff2'
+  }
+  foreach($url in $assetMap.Keys){
+    $v=Get-ShortHash (Join-Path $root $assetMap[$url])
+    $h=[regex]::Replace($h,[regex]::Escape($url)+'(\?v=[0-9a-z]+)?',($url+'?v='+$v))
+  }
+  if($h -ne $hBefore){ WriteUtf8 $indexFile $h }
+}
+
+# ---------- CSP：脚本全部外置，去掉 script-src / style-src 的 'unsafe-inline' ----------
+# 首页与静态页的 JS 都在 /assets/，只剩 JSON-LD 数据块（非执行脚本，CSP 不约束）。
+# 卡片圆点 / 语言色块 / 分类强调色已改为类名，运行时不再写 style 属性。
+function Get-InlineScriptHashes([string]$html){
+  $out=New-Object System.Collections.Generic.List[string]
+  foreach($m in [regex]::Matches($html,'(?s)<script([^>]*)>(.*?)</script>')){
+    $attrs=$m.Groups[1].Value
+    if($attrs -match '(?i)\bsrc\s*='){ continue }
+    if($attrs -match '(?i)type\s*=\s*["''](application/ld\+json|application/json|text/plain)'){ continue }
+    $body=$m.Groups[2].Value
+    if([string]::IsNullOrWhiteSpace($body)){ continue }
+    # HTML 解析会把 CRLF / 单独 CR 规范成 LF，浏览器是按规范化后的文本算哈希的
+    $body=$body.Replace("`r`n","`n").Replace("`r","`n")
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try{ $hb=$sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($body)) } finally { $sha.Dispose() }
+    $b=[Convert]::ToBase64String($hb)
+    if(-not $out.Contains($b)){ $out.Add($b) }
+  }
+  return $out
+}
+
+$htmlFiles=@((Join-Path $root 'index.html'),(Join-Path $root 'all-tools.html'),(Join-Path $root '404.html'),(Join-Path $root 'sponsor.html'))
+$htmlFiles+=(Get-ChildItem (Join-Path $root 'tools') -Filter *.html | ForEach-Object { $_.FullName })
+$htmlFiles+=(Get-ChildItem (Join-Path $root 'categories') -Filter *.html -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+$htmlFiles+=(Get-ChildItem (Join-Path $root 'guides') -Filter *.html -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+$scriptHashes=New-Object System.Collections.Generic.List[string]
+foreach($f in $htmlFiles){
+  if(-not (Test-Path -LiteralPath $f)){ continue }
+  foreach($b in (Get-InlineScriptHashes ([IO.File]::ReadAllText($f,[Text.Encoding]::UTF8)))){
+    if(-not $scriptHashes.Contains($b)){ $scriptHashes.Add($b) }
+  }
+}
+$scriptSrc="script-src 'self'"
+foreach($b in $scriptHashes){ $scriptSrc+=" 'sha256-$b'" }
+$csp="default-src 'self'; $scriptSrc; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+$tomlFile=Join-Path $root 'netlify.toml'
+$t=[IO.File]::ReadAllText($tomlFile,[Text.Encoding]::UTF8)
+$cm=[regex]::Match($t,'(?m)^(\s*Content-Security-Policy\s*=\s*)"[^"]*"')
+if(-not $cm.Success){ throw 'netlify.toml 里找不到 Content-Security-Policy 行' }
+$t=$t.Substring(0,$cm.Index)+$cm.Groups[1].Value+'"'+$csp+'"'+$t.Substring($cm.Index+$cm.Length)
+WriteUtf8 $tomlFile $t
+
+# ---------- Service Worker（PWA 离线）----------
+# 预缓存首页 + 带指纹的静态资源；版本号由这些 URL 拼接得出，资源一变 SW 自动更新。
+$indexNow=[IO.File]::ReadAllText($indexFile,[Text.Encoding]::UTF8)
+# 首页 + 带指纹资源 + 静态页共享样式/脚本 + 分类/指南页（这些页只用 tools.css/static.js，不依赖 app.js）
+$precache=@('/','/index.html','/all-tools.html','/404.html','/sponsor.html','/manifest.webmanifest','/favicon.svg','/apple-touch-icon.png',
+  ('/assets/tools.css?v='+$cssVer),('/assets/static.js?v='+$staticVer))
+foreach($f in (Get-ChildItem (Join-Path $root 'categories') -Filter *.html -ErrorAction SilentlyContinue)){ $precache+='/categories/'+$f.Name }
+foreach($f in (Get-ChildItem (Join-Path $root 'guides') -Filter *.html -ErrorAction SilentlyContinue)){ $precache+='/guides/'+$f.Name }
+# 抽取 index.html 里所有带 ?v= 的同源静态资源（去重）
+$urls=@([regex]::Matches($indexNow,'/(?:assets|data|fonts)/[A-Za-z0-9._-]+\?v=[0-9a-z]+') | ForEach-Object{$_.Value} | Select-Object -Unique)
+$precache+= $urls
+$precache=@($precache | Select-Object -Unique)
+$precacheJson=($precache | ForEach-Object{'  '+(ConvertTo-Json $_ -Compress)}) -join ",`n"
+# SW 逻辑模板（版本号用占位符，最后替换）。版本哈希包含逻辑本身，
+# 这样改了 SW 代码即使资源 URL 不变，版本号也会变，浏览器才会更新 SW。
+$swLogic=@'
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRECACHE)).then(()=>self.skipWaiting()).catch(()=>{}));
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('fetch',e=>{
+  const req=e.request;
+  if(req.method!=='GET')return;
+  const url=new URL(req.url);
+  if(url.origin!==self.location.origin)return;       // 第三方资源不缓存
+  if(url.pathname.startsWith('/api/'))return;          // API 不走缓存
+  // 导航请求：网络优先。成功时按 URL 缓存该页；离线先回落该页自身，再回落首页。
+  // 版本升级时 activate 会删除旧缓存，因此按需缓存不会堆积过期副本。
+  if(req.mode==='navigate'){
+    e.respondWith(fetch(req).then(r=>{
+      if(r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put(req,cp)).catch(()=>{});}
+      return r;
+    }).catch(()=>caches.match(req).then(hit=>hit||caches.match('/index.html').then(r=>r||Response.error()))));
+    return;
+  }
+  // 静态资源：缓存优先
+  e.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(r=>{if(r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put(req,cp)).catch(()=>{});}return r;})));
+});
+'@
+$verSrc=($precache -join '|')+'###'+$swLogic
+$sha=[Security.Cryptography.SHA256]::Create()
+try{$vh=$sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($verSrc))}finally{$sha.Dispose()}
+$swVer=([BitConverter]::ToString($vh) -replace '-','').ToLowerInvariant().Substring(0,12)
+$sw=@"
+/* 由 scripts/build-static.ps1 生成，请勿手改。PWA 离线缓存。 */
+const CACHE='kaibang-v2-$swVer';
+const PRECACHE=[
+$precacheJson
+];
+$swLogic
+"@
+WriteUtf8 (Join-Path $root 'sw.js') $sw
+"SW: version $swVer, precache $($precache.Count) URLs"
+
+# ---------- releases.mjs 仓库清单：从 REPOS_DL 的 type=A 自动生成 ----------
+# 避免函数里的 46 个仓库和下载数据手工同步时漂移。
+$repoText=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)
+$repoMatch=[regex]::Match($repoText,'const REPOS_DL\s*=\s*(\[.*\])\s*;')
+if(-not $repoMatch.Success){ throw 'assets/repos.js 里找不到 REPOS_DL 数组' }
+$parsedRepos=$repoMatch.Groups[1].Value | ConvertFrom-Json
+$aRepos=@($parsedRepos | Where-Object { $_.type -eq 'A' -and $_.repo } | ForEach-Object { [string]$_.repo } | Select-Object -Unique)
+$repoList=($aRepos | ForEach-Object { "'"+($_ -replace "'","''")+"'" }) -join ', '
+$fnFile=Join-Path $root 'netlify\functions\releases.mjs'
+$fnText=[IO.File]::ReadAllText($fnFile,[Text.Encoding]::UTF8)
+$fnPattern='(?m)^[ \t]*const A_REPOS = \[.*\];$'
+$fnComment='/* 由 build-static.ps1 从 REPOS_DL(type=A) 生成，请勿手改。 */'
+# 幂等：先清掉历史构建留下的同名注释。旧写法只替换 A_REPOS 行、不吃掉上方注释，
+# 导致每构建一次就多一行（曾累积到 24 行），并让每次构建都产生一次无意义提交。
+$fnText=[regex]::Replace($fnText,'(?m)^[ \t]*'+[regex]::Escape($fnComment)+'\r?\n?','')
+if(-not [regex]::IsMatch($fnText,$fnPattern)){ throw 'netlify/functions/releases.mjs 里找不到 A_REPOS 声明' }
+$fnNl=if($fnText.Contains("`r`n")){"`r`n"}else{"`n"}
+$fnText=[regex]::Replace($fnText,$fnPattern,($fnComment+$fnNl+'const A_REPOS = ['+$repoList+'];'))
+WriteUtf8 $fnFile $fnText
+"releases function repos: $($aRepos.Count) (synced from REPOS_DL)"
+
+"generated: $($all.Count) tool pages, all-tools.html, sitemap, 404, manifest"
+"sample slug: $($all[0]._slug) -> $($all[0]._canon)"
+"unique slugs: $($used.Count)"
+"asset versions: tools.css=$cssVer"
+"redirects: $($rd.Count) lines / slug aliases: $($SLUG_ALIASES.Count)"
+"CSP: $($scriptHashes.Count) inline script hashes"

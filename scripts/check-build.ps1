@@ -1,0 +1,284 @@
+﻿# 部署前自检：确认 netlify.toml 的 CSP 哈希与 HTML 内联脚本一致、index.html 的资源指纹是最新的。
+#   powershell -ExecutionPolicy Bypass -File scripts\check-build.ps1
+# 退出码 0 = 全部通过；1 = 有需要重跑 build-static.ps1 的地方。
+$ErrorActionPreference='Stop'
+$root=Split-Path -Parent $PSScriptRoot
+$fail=New-Object System.Collections.Generic.List[string]
+
+# 期望数量来自数据源，不再写死 448/465
+$dataSrc=[IO.File]::ReadAllText((Join-Path $root 'data\tools-data.js'),[Text.Encoding]::UTF8)
+$expectedTools=[regex]::Matches($dataSrc,'\{\s*name:"([^"]+)"').Count
+$dsIdx=$dataSrc.IndexOf('const DATA ='); $nsIdx=$dataSrc.IndexOf('const NICHE =')
+$expectedCurated=if($dsIdx -ge 0 -and $nsIdx -gt $dsIdx){[regex]::Matches($dataSrc.Substring($dsIdx,$nsIdx-$dsIdx),'\{\s*name:"([^"]+)"').Count}else{0}
+
+function Get-ShortHash([string]$path){
+  if(-not (Test-Path -LiteralPath $path)){ return 'missing' }
+  $sha=[Security.Cryptography.SHA256]::Create()
+  try{ $h=$sha.ComputeHash([IO.File]::ReadAllBytes($path)) } finally { $sha.Dispose() }
+  return ([BitConverter]::ToString($h) -replace '-','').ToLowerInvariant().Substring(0,10)
+}
+
+function Get-InlineScriptHashes([string]$html){
+  $out=New-Object System.Collections.Generic.List[string]
+  foreach($m in [regex]::Matches($html,'(?s)<script([^>]*)>(.*?)</script>')){
+    $attrs=$m.Groups[1].Value
+    if($attrs -match '(?i)\bsrc\s*='){ continue }
+    if($attrs -match '(?i)type\s*=\s*["''](application/ld\+json|application/json|text/plain)'){ continue }
+    $body=$m.Groups[2].Value
+    if([string]::IsNullOrWhiteSpace($body)){ continue }
+    # 浏览器按 LF 规范化后的文本算哈希
+    $body=$body.Replace("`r`n","`n").Replace("`r","`n")
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try{ $hb=$sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($body)) } finally { $sha.Dispose() }
+    $b=[Convert]::ToBase64String($hb)
+    if(-not $out.Contains($b)){ $out.Add($b) }
+  }
+  return $out
+}
+
+# ---------- 1. CSP 哈希 ----------
+$toml=Join-Path $root 'netlify.toml'
+$tm=[IO.File]::ReadAllText($toml,[Text.Encoding]::UTF8)
+$cm=[regex]::Match($tm,'(?m)^\s*Content-Security-Policy\s*=\s*"([^"]*)"')
+if(-not $cm.Success){ $fail.Add('netlify.toml 里找不到 Content-Security-Policy') }
+else{
+  $cspHashes=[regex]::Matches($cm.Groups[1].Value,"'sha256-([^']+)'") | ForEach-Object { $_.Groups[1].Value }
+  $htmlFiles=@((Join-Path $root 'index.html'),(Join-Path $root 'all-tools.html'),(Join-Path $root '404.html'),(Join-Path $root 'sponsor.html'))
+  $htmlFiles+=(Get-ChildItem (Join-Path $root 'tools') -Filter *.html | ForEach-Object { $_.FullName })
+  $htmlFiles+=(Get-ChildItem (Join-Path $root 'categories') -Filter *.html -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+  $htmlFiles+=(Get-ChildItem (Join-Path $root 'guides') -Filter *.html -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+  $need=New-Object System.Collections.Generic.List[string]
+  foreach($f in $htmlFiles){
+    if(-not (Test-Path -LiteralPath $f)){ continue }
+    foreach($b in (Get-InlineScriptHashes ([IO.File]::ReadAllText($f,[Text.Encoding]::UTF8)))){
+      if(-not $need.Contains($b)){ $need.Add($b) }
+    }
+  }
+  foreach($b in $need){
+    if(-not ($cspHashes -contains $b)){ $fail.Add("CSP 缺少内联脚本哈希 sha256-$b（有内联脚本改过，需重跑 build-static.ps1）") }
+  }
+  foreach($b in $cspHashes){
+    if(-not $need.Contains($b)){ $fail.Add("CSP 里的 sha256-$b 已不对应任何内联脚本（过期哈希，重跑 build-static.ps1 清理）") }
+  }
+  if(-not $fail.Count){ "CSP: $($need.Count) 个内联脚本哈希全部匹配" }
+}
+
+# ---------- 2. 首页资源指纹 ----------
+$indexFile=Join-Path $root 'index.html'
+$html=[IO.File]::ReadAllText($indexFile,[Text.Encoding]::UTF8)
+$assetMap=[ordered]@{
+  '/data/tools-data.js'                   = 'data\tools-data.js'
+  '/data/stars.js'                        = 'data\stars.js'
+  '/data/alternatives.js'                 = 'data\alternatives.js'
+  '/data/pinyin.js'                       = 'data\pinyin.js'
+  '/data/icons.js'                        = 'data\icons.js'
+  '/data/sponsors.js'                     = 'data\sponsors.js'
+  '/data/affiliates.js'                   = 'data\affiliates.js'
+  '/assets/monetize.js'                   = 'assets\monetize.js'
+  '/assets/monetize.css'                  = 'assets\monetize.css'
+  '/assets/repos.js'                      = 'assets\repos.js'
+  '/assets/theme.js'                      = 'assets\theme.js'
+  '/assets/app.js'                        = 'assets\app.js'
+  '/assets/downloads.js'                  = 'assets\downloads.js'
+  '/assets/site.css'                      = 'assets\site.css'
+  '/assets/qr-wechat.avif'                = 'assets\qr-wechat.avif'
+  '/assets/qr-alipay.avif'                = 'assets\qr-alipay.avif'
+  '/assets/qr-wechat.webp'                = 'assets\qr-wechat.webp'
+  '/assets/qr-alipay.webp'                = 'assets\qr-alipay.webp'
+  '/fonts/archivo-latin-var.woff2'        = 'fonts\archivo-latin-var.woff2'
+  '/fonts/jetbrains-mono-latin-var.woff2' = 'fonts\jetbrains-mono-latin-var.woff2'
+  '/fonts/noto-sc-display-900.woff2'      = 'fonts\noto-sc-display-900.woff2'
+}
+$stampOk=0
+foreach($url in $assetMap.Keys){
+  $want=Get-ShortHash (Join-Path $root $assetMap[$url])
+  $ms=[regex]::Matches($html,[regex]::Escape($url)+'(\?v=([0-9a-z]+))?')
+  if(-not $ms.Count){ $fail.Add("index.html 里没有引用 $url"); continue }
+  foreach($m in $ms){
+    $got=$m.Groups[2].Value
+    if($got -ne $want){ $fail.Add("$url 指纹是 '$got'，当前内容应为 '$want'（重跑 build-static.ps1）") }
+    else { $stampOk++ }
+  }
+}
+if($stampOk){ "指纹: $stampOk 处引用与文件内容一致" }
+
+# 仓库头像清单：data/icons.js 里每个路径都必须真的有文件（手删过图标就会指向空）
+$iconsJs=Join-Path $root 'data\icons.js'
+if(Test-Path -LiteralPath $iconsJs){
+  $ij=[IO.File]::ReadAllText($iconsJs,[Text.Encoding]::UTF8)
+  $paths=@([regex]::Matches($ij,'"/assets/icons/[^"]+"'))
+  $missing=0
+  foreach($m in $paths){
+    $f=$m.Value.Trim('"')
+    if(-not (Test-Path -LiteralPath (Join-Path $root ($f.TrimStart('/') -replace '/','\')))){ $missing++ }
+  }
+  if($missing){ $fail.Add("data/icons.js 有 $missing 条指向不存在的图标文件（重跑 scripts/fetch-icons.ps1）") }
+  else { "图标: $($paths.Count) 个仓库头像全部存在" }
+} else {
+  $fail.Add('缺少 data/icons.js：跑 scripts/fetch-icons.ps1 生成卡片图标清单')
+}
+
+# 生成页共享样式（tools.css）必须与首页同一套字体，避免 500 个工具页中文标题回落系统字
+$toolsCss=Join-Path $root 'assets\tools.css'
+if(Test-Path -LiteralPath $toolsCss){
+  $tc=[IO.File]::ReadAllText($toolsCss,[Text.Encoding]::UTF8)
+  foreach($u in @('/fonts/archivo-latin-var.woff2','/fonts/jetbrains-mono-latin-var.woff2','/fonts/noto-sc-display-900.woff2')){
+    $want=Get-ShortHash (Join-Path $root ($u.TrimStart('/') -replace '/','\'))
+    foreach($m in [regex]::Matches($tc,[regex]::Escape($u)+'(\?v=([0-9a-z]+))?')){
+      if($m.Groups[2].Value -ne $want){ $fail.Add("tools.css 里 $u 指纹过期，应为 '$want'（重跑 build-static.ps1）") }
+    }
+  }
+  $tf=[regex]::Match($tc,"@font-face\{[^}]*noto-sc-display-900\.woff2[^}]*\}")
+  if(-not $tf.Success){ $fail.Add('tools.css 缺少中文展示字的 @font-face（生成页中文标题会回落系统字）') }
+  else{
+    if($tf.Value -match 'unicode-range'){ $fail.Add('tools.css 的中文展示字 @font-face 写了 unicode-range：子集外汉字会出豆腐块') }
+    $tfam=[regex]::Match($tf.Value,"font-family:'([^']+)'").Groups[1].Value
+    if($tc -notmatch "--display:'Archivo','$tfam'"){ $fail.Add("tools.css 的 --display 未接入 '$tfam'") }
+  }
+}
+
+# 站点样式里的字体 URL 指纹
+$siteCss=Join-Path $root 'assets\site.css'
+if(Test-Path -LiteralPath $siteCss){
+  $sc=[IO.File]::ReadAllText($siteCss,[Text.Encoding]::UTF8)
+  foreach($u in @('/fonts/archivo-latin-var.woff2','/fonts/jetbrains-mono-latin-var.woff2','/fonts/noto-sc-display-900.woff2')){
+    $want=Get-ShortHash (Join-Path $root ($u.TrimStart('/') -replace '/','\'))
+    foreach($m in [regex]::Matches($sc,[regex]::Escape($u)+'(\?v=([0-9a-z]+))?')){
+      if($m.Groups[2].Value -ne $want){ $fail.Add("site.css 里 $u 指纹过期，应为 '$want'") }
+    }
+  }
+  # 中文展示字：派生字体必须改名（OFL 保留字体名），必须随包带许可证，且不能写 unicode-range
+  $ff=[regex]::Match($sc,"@font-face\{[^}]*noto-sc-display-900\.woff2[^}]*\}")
+  if(-not $ff.Success){
+    $fail.Add('site.css 缺少中文展示字的 @font-face')
+  } else {
+    if($ff.Value -match 'unicode-range'){ $fail.Add('中文展示字 @font-face 写了 unicode-range：子集外的汉字会出豆腐块，删掉它让它自动回落系统字') }
+    $fam=[regex]::Match($ff.Value,"font-family:'([^']+)'").Groups[1].Value
+    if(-not $fam){ $fail.Add('中文展示字 @font-face 没有 font-family') }
+    elseif($sc -notmatch "--display:'Archivo','$fam'"){ $fail.Add("中文展示字已声明但未接入 --display（应为 'Archivo','$fam',…）") }
+  }
+  if(-not (Test-Path -LiteralPath (Join-Path $root 'fonts\OFL-NotoSansSC.txt'))){
+    $fail.Add('fonts/OFL-NotoSansSC.txt 缺失：改过的字体必须随包带 OFL 许可证副本')
+  }
+  # 展示文案里的汉字必须都在子集清单里，否则那些字会静默回落系统字
+  $nodeCmd=Get-Command node -ErrorAction SilentlyContinue
+  if(-not $nodeCmd){
+    # 工具链恢复后 node 可能在原路径但不在 PATH，按已知安装位置兜底
+    foreach($cand in @(
+      (Join-Path $env:USERPROFILE '.local\tools\node\node.exe'),
+      'C:\Program Files\nodejs\node.exe',
+      (Join-Path $env:LOCALAPPDATA 'Programs\nodejs\node.exe')
+    )){
+      if(Test-Path -LiteralPath $cand){ $nodeCmd=@{Source=$cand}; break }
+    }
+  }
+  if($nodeCmd){
+    & $nodeCmd.Source (Join-Path $root 'scripts\cjk-display.mjs') --check 2>&1 | ForEach-Object { "$_" }
+    if($LASTEXITCODE -ne 0){ $fail.Add('中文展示字覆盖不足：展示文案里有字不在 scripts/cjk-title-charset.txt（重跑 cjk-display.mjs + subset-cjk.py）') }
+  } else {
+    "提示: 未找到 node，跳过中文展示字用字覆盖校验"
+  }
+}
+
+# CSP 不应再含 unsafe-inline；静态页不应有 style 属性
+if($cm.Success -and $cm.Groups[1].Value -match "unsafe-inline"){ $fail.Add("CSP 仍含 'unsafe-inline'（脚本或样式未完全外置）") }
+foreach($f in @($indexFile,(Join-Path $root 'all-tools.html'),(Join-Path $root '404.html'),(Join-Path $root 'sponsor.html'))){
+  if(Test-Path -LiteralPath $f){
+    $fc=[IO.File]::ReadAllText($f,[Text.Encoding]::UTF8)
+    if([regex]::Matches($fc,'\sstyle=').Count){ $fail.Add("$([IO.Path]::GetFileName($f)) 仍有内联 style 属性") }
+  }
+}
+
+# ---------- 3. 生成物是否齐全（数量与数据源对齐） ----------
+# PowerShell 的 (Esc [string]$d.lang) 会把整个条目对象拼进 HTML；这类字面量一旦出现就是视觉事故
+$badLiteral=@(Get-ChildItem (Join-Path $root 'tools') -Filter *.html | Where-Object {
+  [IO.File]::ReadAllText($_.FullName,[Text.Encoding]::UTF8) -match '\[string\]@|\[string\][A-Za-z_]+'
+})
+if($badLiteral.Count){ $fail.Add("$($badLiteral.Count) 个工具页含未解析的 PowerShell 类型字面量（检查 build-static.ps1 里的 Esc [string]$x 写法）") }
+$tools=(Get-ChildItem (Join-Path $root 'tools') -Filter *.html).Count
+if($tools -ne $expectedTools){ $fail.Add("tools/ 下是 $tools 个页面，数据源里是 $expectedTools 条（重跑 build-static.ps1）") }
+$cats=(Get-ChildItem (Join-Path $root 'categories') -Filter *.html -ErrorAction SilentlyContinue).Count
+if($cats -ne 8){ $fail.Add("categories/ 下是 $cats 个页面，预期 8") }
+$guides=(Get-ChildItem (Join-Path $root 'guides') -Filter *.html -ErrorAction SilentlyContinue).Count
+$expectedGuides=([regex]::Matches($html,'<article class="guide([^"]*)" id="g\d+"')).Count+1
+if($guides -ne $expectedGuides){ $fail.Add("guides/ 下是 $guides 个页面，按 index.html 应为 $expectedGuides（文章数 + 索引）") }
+# 首页 + 全部工具索引 + 赞助页 + 分类页 + 指南页（含索引）+ 工具页
+$expectedLocs=3+$cats+$guides+$expectedTools
+$locs=([regex]::Matches([IO.File]::ReadAllText((Join-Path $root 'sitemap.xml')),'<loc>')).Count
+if($locs -ne $expectedLocs){ $fail.Add("sitemap 里有 $locs 条 URL，按数据源应为 $expectedLocs") }
+foreach($f in @('all-tools.html','404.html','sponsor.html','manifest.webmanifest','_redirects','robots.txt')){
+  if(-not (Test-Path (Join-Path $root $f))){ $fail.Add("缺少生成物 $f") }
+}
+# index.html 文案里的数量必须与数据源一致
+$numCount=[regex]::Match($html,'<div class="num">(\d+)<span class="unit">条</span>').Groups[1].Value
+if($numCount -and [int]$numCount -ne $expectedTools){ $fail.Add("index.html 统计写 $numCount，数据源是 $expectedTools（重跑 build-static.ps1）") }
+$curCount=[regex]::Match($html,'编号 001–(\d+) 为常用精选').Groups[1].Value
+if($curCount -and [int]$curCount -ne $expectedCurated){ $fail.Add("index.html 精选编号写 $curCount，数据源是 $expectedCurated（重跑 build-static.ps1）") }
+
+# ---------- 4. 热榜分类规则：前端与 Netlify 函数必须一致 ----------
+$appJs=[IO.File]::ReadAllText((Join-Path $root 'assets\app.js'),[Text.Encoding]::UTF8)
+$fnJs=[IO.File]::ReadAllText((Join-Path $root 'netlify\functions\trending.mjs'),[Text.Encoding]::UTF8)
+$rx='(?ms)^const CATEGORIZE_RULES=.*?^\];\r?\nfunction categorize.*?^\}'
+$ra=[regex]::Match($appJs,$rx); $rf=[regex]::Match($fnJs,$rx)
+if(-not $ra.Success -or -not $rf.Success){ $fail.Add('热榜分类规则块未找到（app.js / trending.mjs），检查标记是否完整') }
+else{
+  $na=[regex]::Replace($ra.Value,'\s+','')
+  $nf=[regex]::Replace($rf.Value,'\s+','')
+  if($na -ne $nf){ $fail.Add('app.js 与 trending.mjs 的热榜分类规则不一致') }
+  foreach($k in @('dev','ai','design','sys','prod','net','media','host')){
+    if($ra.Value -notmatch "\['$k',"){ $fail.Add("热榜分类规则缺少分类 $k") }
+  }
+}
+
+# ---------- 4b. 热榜时间窗口：app.js TREND_RANGES / trending.mjs RANGES / 首页按钮必须一致 ----------
+$ta=[regex]::Match($appJs,'const TREND_RANGES\s*=\s*(\{.*?\});')
+$tf=[regex]::Match($fnJs,'const RANGES\s*=\s*(\{.*?\});')
+if(-not $ta.Success -or -not $tf.Success){ $fail.Add('热榜时间窗口块未找到（app.js 的 TREND_RANGES / trending.mjs 的 RANGES）') }
+else{
+  $bodyA=$ta.Groups[1].Value; $bodyF=$tf.Groups[1].Value
+  $keysA=@([regex]::Matches($bodyA,'(?<=\{|,)\s*(\w+)\s*:\s*\{') | ForEach-Object { $_.Groups[1].Value })
+  $keysF=@([regex]::Matches($bodyF,'(?<=\{|,)\s*(\w+)\s*:\s*\{') | ForEach-Object { $_.Groups[1].Value })
+  if(($keysA | Sort-Object) -notcontains 'month'){ $fail.Add('热榜时间窗口缺少默认窗口 month') }
+  if(($keysA -join '|') -ne ($keysF -join '|')){ $fail.Add("热榜时间窗口的档位不一致：app.js 是 $($keysA -join '/')，trending.mjs 是 $($keysF -join '/')") }
+  foreach($k in $keysA){
+    if(-not ($keysF -contains $k)){ continue }
+    $ka=[regex]::Match($bodyA,"$k\s*:\s*\{\s*days:\s*(\d+)\s*,\s*stars:\s*(\d+)")
+    $kf=[regex]::Match($bodyF,"$k\s*:\s*\{\s*days:\s*(\d+)\s*,\s*stars:\s*(\d+)")
+    if(-not $ka.Success -or -not $kf.Success){ $fail.Add("热榜窗口 $k 的 days/stars 写法无法解析（app.js / trending.mjs）") }
+    elseif($ka.Groups[1].Value -ne $kf.Groups[1].Value -or $ka.Groups[2].Value -ne $kf.Groups[2].Value){
+      $fail.Add("热榜窗口 $k 不一致：app.js $($ka.Groups[1].Value) 天 / $($ka.Groups[2].Value)★，trending.mjs $($kf.Groups[1].Value) 天 / $($kf.Groups[2].Value)★")
+    }
+  }
+  $btns=@([regex]::Matches($html,'data-range="([a-z]+)"') | ForEach-Object { $_.Groups[1].Value })
+  if(-not $btns.Count){ $fail.Add('index.html 里没有热榜时间窗口按钮（data-range）') }
+  elseif((($btns | Sort-Object) -join '|') -ne (($keysA | Sort-Object) -join '|')){
+    $miss=@($keysA | Where-Object { $btns -notcontains $_ })
+    $extra=@($btns | Where-Object { $keysA -notcontains $_ })
+    $fail.Add("index.html 的时间窗口按钮与 TREND_RANGES 不对应（缺：$($miss -join '/')；多：$($extra -join '/')）")
+  }
+  if($appJs -notmatch "TREND_RANGES\[r\]\?r:'month'"){ $fail.Add("app.js 的默认时间窗口不是 month（savedTrendRange）") }
+  if(-not $fail.Count){ "热榜时间窗口: $($keysA -join '/') 前端与函数一致" }
+}
+
+# ---------- 5. releases.mjs 的仓库清单须与 REPOS_DL(type=A) 一致 ----------
+$rTxt=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)
+$rm=[regex]::Match($rTxt,'const REPOS_DL\s*=\s*(\[.*\])\s*;')
+$fnTxt=[IO.File]::ReadAllText((Join-Path $root 'netlify\functions\releases.mjs'),[Text.Encoding]::UTF8)
+$fm=[regex]::Match($fnTxt,'(?m)^[ \t]*const A_REPOS = \[(.*)\];$')
+if(-not $rm.Success -or -not $fm.Success){ $fail.Add('repos.js / releases.mjs 的 A_REPOS 清单未找到') }
+else{
+  $parsedRepos=$rm.Groups[1].Value | ConvertFrom-Json
+  $want=@($parsedRepos | Where-Object { $_.type -eq 'A' -and $_.repo } | ForEach-Object { [string]$_.repo } | Select-Object -Unique | Sort-Object)
+  $got=@([regex]::Matches($fm.Groups[1].Value,"'([^']+)'") | ForEach-Object { $_.Groups[1].Value } | Sort-Object)
+  if(($want -join '|') -ne ($got -join '|')){ $fail.Add('releases.mjs 的 A_REPOS 与 REPOS_DL(type=A) 不一致（重跑 build-static.ps1）') }
+}
+
+if($fail.Count){
+  ''
+  '❌ 自检未通过：'
+  $fail | ForEach-Object { '  - ' + $_ }
+  exit 1
+}
+''
+'✅ 自检通过'
+exit 0

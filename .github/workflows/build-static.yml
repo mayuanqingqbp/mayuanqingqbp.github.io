@@ -1,0 +1,58 @@
+name: Regenerate static assets
+
+# 数据源或脚本变化时自动重建工具页 / sitemap / 指纹 / CSP，避免忘记手跑。
+# Netlify 保持空构建命令、发布目录为仓库根；本工作流把生成物提交回仓库，触发部署。
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'index.html'
+      - 'data/tools-data.js'
+      - 'data/stars.js'
+      - 'data/alternatives.js'
+      - 'assets/repos.js'
+      - 'assets/app.js'
+      - 'assets/downloads.js'
+      - 'assets/theme.js'
+      - 'assets/site.css'
+      - 'assets/qr-*.webp'
+      - 'assets/qr-*.avif'
+      - 'fonts/*.woff2'
+      - 'scripts/build-static.ps1'
+      - 'scripts/check-build.ps1'
+      - 'netlify.toml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 需要完整历史：sitemap 的 lastmod 取「文件最后一次提交日期」，
+          # 浅克隆会让所有文件都算成当天，从而每次构建都产生无意义提交。
+          fetch-depth: 0
+
+      - name: Regenerate
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File scripts\build-static.ps1
+
+      - name: Verify
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File scripts\check-build.ps1
+
+      - name: Commit generated files
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if (git diff --cached --quiet) {
+            Write-Host "No generated changes"
+            exit 0
+          }
+          git commit -m "chore: regenerate static assets [skip ci]"
+          git push

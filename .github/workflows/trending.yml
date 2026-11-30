@@ -1,0 +1,38 @@
+name: Refresh trending snapshots
+
+# 每 4 小时抓一次 GitHub 热榜快照，写成 data/trending-{day,week,month}.json 提交回仓库。
+# 前端优先读这些同源静态文件（大陆用户直连 api.github.com 不稳），失败再回退 GitHub API 直连。
+on:
+  schedule:
+    - cron: '23 */4 * * *'   # 每 4 小时，错开整点高峰
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate snapshots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/gen-trending.mjs
+
+      - name: Commit snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trending-day.json data/trending-week.json data/trending-month.json
+          if git diff --cached --quiet; then
+            echo "No snapshot changes"
+            exit 0
+          fi
+          git commit -m "chore: refresh trending snapshots [skip ci]"
+          git push

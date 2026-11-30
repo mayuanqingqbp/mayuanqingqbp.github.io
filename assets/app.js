@@ -117,12 +117,12 @@ function refreshTrending(force,range){
   if(trendInflight[range]) return trendInflight[range];
   trendInflight[range]=(async()=>{
     let res=null;
-    // 只有 Netlify 域名才存在 /api 函数。Pages / 本地预览没有函数，
-    // 直接跳过该请求，避免控制台出现无意义的 404。
-    var hasFn=/(?:^|\.)netlify\.app$/i.test(location.hostname);
-    if(window.USE_NETLIFY_API===true) hasFn=true;
-    if(hasFn){
+    // Pages 架构：热榜数据由 Actions 定时生成为同源静态 JSON（data/trending-<range>.json），
+    // 同源读取对大陆用户比直连 api.github.com 稳；USE_NETLIFY_API=true 保留为函数时代逃生口。
+    if(window.USE_NETLIFY_API===true){
       try { res = await fetch('/api/trending?range='+range+(force?'&refresh=1':'')); } catch(e) { res = null; }
+    } else {
+      try { res = await fetch('/data/trending-'+range+'.json',{cache:force?'no-store':'default'}); } catch(e) { res = null; }
     }
     // 服务端函数未部署时重定向会返回 200+HTML；content-type 不是 JSON 就按失败处理，走 GitHub 直连兜底
     if(res && res.ok && !/json/i.test(res.headers.get('content-type')||'')) res = null;
