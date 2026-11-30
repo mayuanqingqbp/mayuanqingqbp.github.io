@@ -1,5 +1,5 @@
 /* 由 scripts/build-static.ps1 生成，请勿手改。PWA 离线缓存。 */
-const CACHE='kaibang-v2-8d119c819165';
+const CACHE='kaibang-v2-dbf558e2aed3';
 const PRECACHE=[
   "/",
   "/index.html",
@@ -50,7 +50,10 @@ const PRECACHE=[
   "/data/icons.js?v=2c4dd0bc8b",
   "/data/sponsors.js?v=dee67b95bb",
   "/data/affiliates.js?v=7b836a72a4",
-  "/assets/monetize.js?v=b0a6d0ab7a"
+  "/assets/monetize.js?v=b0a6d0ab7a",
+  "/data/trending-day.json",
+  "/data/trending-month.json",
+  "/data/trending-week.json"
 ];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRECACHE)).then(()=>self.skipWaiting()).catch(()=>{}));

@@ -102,6 +102,36 @@ foreach($url in $assetMap.Keys){
 }
 if($stampOk){ "指纹: $stampOk 处引用与文件内容一致" }
 
+# ---------- 2b. 生成页里的 ?v= 指纹 ----------
+# 页头收款码那类引用在 build-static.ps1 的页模板里，首页查不到它们；图片一换、
+# 500 多个生成页就会一起引用旧 URL（SW 静态资源是缓存优先，老访客会一直看到旧图）。
+$genFiles=@((Join-Path $root 'all-tools.html'),(Join-Path $root '404.html'))
+$genFiles+=(Get-ChildItem (Join-Path $root 'tools') -Filter *.html -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+$genFiles+=(Get-ChildItem (Join-Path $root 'categories') -Filter *.html -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+$genFiles+=(Get-ChildItem (Join-Path $root 'guides') -Filter *.html -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+$wantMap=@{}
+$genRefs=0
+$genBad=New-Object System.Collections.Generic.List[string]
+foreach($f in $genFiles){
+  if(-not (Test-Path -LiteralPath $f)){ continue }
+  $gh=[IO.File]::ReadAllText($f,[Text.Encoding]::UTF8)
+  foreach($m in [regex]::Matches($gh,'/(?:assets|data|fonts)/[A-Za-z0-9._-]+\?v=([0-9a-z]+)')){
+    $u=$m.Value.Substring(0,$m.Value.IndexOf('?'))
+    $got=$m.Groups[1].Value
+    if(-not $wantMap.ContainsKey($u)){
+      $p=Join-Path $root ($u.TrimStart('/') -replace '/','\')
+      if(Test-Path -LiteralPath $p){ $wantMap[$u]=Get-ShortHash $p } else { $wantMap[$u]='MISSING' }
+    }
+    $genRefs++
+    if($wantMap[$u] -eq 'MISSING'){ if($genBad.Count -lt 8){ $genBad.Add($u+' 指向不存在的文件') } }
+    elseif($wantMap[$u] -ne $got){ if($genBad.Count -lt 8){ $genBad.Add((Split-Path $f -Leaf)+' -> '+$u+' 指纹是 '+$got+'，当前内容应为 '+$wantMap[$u]) } }
+  }
+}
+if($genBad.Count){
+  foreach($b in $genBad){ $fail.Add("生成页指纹过期：$b（重跑 build-static.ps1）") }
+  if($genRefs -gt $genBad.Count){ $fail.Add("生成页指纹共扫 $genRefs 处，上面只列前 $($genBad.Count) 条") }
+} else { "生成页指纹: $genRefs 处引用与文件内容一致" }
+
 # 仓库头像清单：data/icons.js 里每个路径都必须真的有文件（手删过图标就会指向空）
 $iconsJs=Join-Path $root 'data\icons.js'
 if(Test-Path -LiteralPath $iconsJs){
