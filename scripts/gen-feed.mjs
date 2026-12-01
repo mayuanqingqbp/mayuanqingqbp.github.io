@@ -59,6 +59,28 @@ if (!iso) {
 }
 const pubDate = new Date(iso).toUTCString();
 
+// 编辑手工条目（周报等）：data/feed-extra.json = [{title, link, description, pubDate(ISO)}]
+// 置顶于工具条目之前；guid = link。缺文件 = 静默跳过。
+let extra = [];
+const EXTRA_FILE = path.join(ROOT, 'data', 'feed-extra.json');
+if (fs.existsSync(EXTRA_FILE)) {
+  try {
+    extra = JSON.parse(fs.readFileSync(EXTRA_FILE, 'utf8'));
+    if (!Array.isArray(extra)) throw new Error('not an array');
+  } catch (e) {
+    console.warn('[gen-feed] data/feed-extra.json 解析失败，忽略手工条目：', e.message);
+    extra = [];
+  }
+}
+const extraItems = extra.map(x => `    <item>
+      <title>${esc(x.title)}</title>
+      <link>${esc(x.link)}</link>
+      <guid isPermaLink="true">${esc(x.link)}</guid>
+      <category>周报</category>
+      <description>${esc(x.description)}</description>
+      <pubDate>${new Date(x.pubDate).toUTCString()}</pubDate>
+    </item>`).join('\n');
+
 const items = all.map(d => `    <item>
       <title>${esc(d.name)}</title>
       <link>https://kaibang.net/tools/${encodeURIComponent(d._slug)}.html</link>
@@ -80,7 +102,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
     <pubDate>${pubDate}</pubDate>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <generator>kaibang gen-feed.mjs</generator>
-${items}
+${extraItems ? extraItems + '\n' : ''}${items}
   </channel>
 </rss>
 `;
