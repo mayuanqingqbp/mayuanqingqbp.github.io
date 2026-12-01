@@ -42,6 +42,10 @@ if($all.Count -lt 1){throw "data/tools-data.js 未解析到任何条目"}
 $starsMap=@{}
 $starsText=[IO.File]::ReadAllText((Join-Path $root 'data\stars.js'),[Text.Encoding]::UTF8)
 foreach($m in [regex]::Matches($starsText,'"([^"]+)"\s*:\s*(\d+)')){ $starsMap[$m.Groups[1].Value]=[int]$m.Groups[2].Value }
+# 分类页卡片：构建期读头像映射，运行期零请求
+$iconMap=@{}
+$iconsText=[IO.File]::ReadAllText((Join-Path $root 'data\icons.js'),[Text.Encoding]::UTF8)
+foreach($m in [regex]::Matches($iconsText,'"([^"]+)"\s*:\s*"([^"]+)"')){ $iconMap[$m.Groups[1].Value]=$m.Groups[2].Value }
 $repoTextAll=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)
 $repoMatchAll=[regex]::Match($repoTextAll,'const REPOS_DL\s*=\s*(\[.*\])\s*;')
 $repoByFullName=@{}
@@ -188,58 +192,63 @@ $css=@'
 @font-face{font-family:'Archivo';font-style:normal;font-weight:500 800;font-stretch:100%;font-display:swap;src:url('/fonts/archivo-latin-var.woff2') format('woff2');unicode-range:U+0020-007E,U+00A9,U+00B7,U+00D7,U+2013-2014,U+201C-201D,U+2026,U+2193;}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/jetbrains-mono-latin-var.woff2') format('woff2');unicode-range:U+0020-007E,U+00A9,U+00B7,U+00D7,U+2013-2014,U+201C-201D,U+2026,U+2193;}
 @font-face{font-family:'Kaibang Display SC';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/noto-sc-display-900.woff2') format('woff2');}
-:root{color-scheme:light;--content-w:1386px;--paper:#EDEFE9;--surface:#fff;--surface-2:#F2F3EA;--ink:#1B211C;--ink-2:#41473F;--ink-3:#555C52;--ink-4:#656C62;--dot:rgba(27,33,28,.07);--line:rgba(27,33,28,.16);--line-2:rgba(27,33,28,.07);--ring:rgba(27,33,28,.22);--accent:#1E7A4C;--focus:#1E7A4C;--body:-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;--display:'Archivo','Kaibang Display SC',var(--body);--mono:ui-monospace,'SFMono-Regular',Consolas,'Courier New',monospace}
-[data-theme="dark"]{color-scheme:dark;--paper:#101511;--surface:#1A211B;--surface-2:#1C1F18;--ink:#E7ECE4;--ink-2:#BCC4B6;--ink-3:#98A392;--ink-4:#939D8E;--dot:rgba(231,236,228,.05);--line:rgba(231,236,228,.18);--line-2:rgba(231,236,228,.07);--ring:rgba(231,236,228,.24);--accent:#43C082;--focus:#43C082}
+:root{color-scheme:light;--content-w:1386px;--gap-grid:18px;--gap-grid-sm:14px;--paper:#EDEFE9;--surface:#fff;--surface-2:#F2F3EA;--ink:#1B211C;--ink-2:#41473F;--ink-3:#555C52;--ink-4:#656C62;--dot:rgba(27,33,28,.05);--line:rgba(27,33,28,.16);--line-2:rgba(27,33,28,.07);--ring:rgba(27,33,28,.22);--accent:#1E7A4C;--focus:#1E7A4C;--on-accent:#FFFFFF;--r-card:2px;--r-control:3px;--r-pill:99px;--shadow-card:5px 5px 0 0 var(--ink);--shadow-pop:10px 10px 0 0 color-mix(in srgb, var(--ink) 18%, transparent);--shadow-soft:0 4px 20px color-mix(in srgb, var(--ink) 3%, transparent);--header-h:58px;--fs-1:clamp(32px,4.4vw,44px);--fs-2:clamp(24px,3.2vw,32px);--fs-3:21px;--fs-4:19px;--fs-5:16px;--ctl-h:38px;--body:-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;--display:'Archivo','Kaibang Display SC',var(--body);--mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Monaco,Consolas,'Courier New',monospace;--cat-dev:#2B59C3;--cat-ai:#6D4AE0;--cat-des:#C2255C;--cat-sys:#D97706;--cat-prod:#16A34A;--cat-net:#0891B2;--cat-media:#E11D48;--cat-host:#CA8A04;--star-text:#9A5B04}
+[data-theme="dark"]{color-scheme:dark;--paper:#101511;--surface:#1A211B;--surface-2:#1C1F18;--ink:#E7ECE4;--ink-2:#BCC4B6;--ink-3:#98A392;--ink-4:#939D8E;--dot:rgba(231,236,228,.045);--line:rgba(231,236,228,.16);--line-2:rgba(231,236,228,.07);--ring:rgba(231,236,228,.24);--accent:#43C082;--focus:#43C082;--on-accent:#101511;--cat-dev:#7AA0F0;--cat-ai:#A28BF5;--cat-des:#F07CA8;--cat-sys:#F0A454;--cat-prod:#4ADE80;--cat-net:#22D3EE;--cat-media:#FB7185;--cat-host:#FACC15;--star-text:#F0A454}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 1px,transparent 1.5px);background-size:24px 24px;color:var(--ink);font-family:var(--body);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--ink)}
+/* 键盘焦点：与首页同一套。:where() 保持 0 优先级，组件需要时就近改 outline-offset */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cat-card:focus-visible,.btn:focus-visible,.copy-btn:focus-visible,.related a:focus-visible,.theme-btn:focus-visible,.sponsor-btn:focus-visible,.qr-cell img:focus-visible{outline-offset:3px}
+:where(a,button,select,input,textarea,summary,[tabindex]):focus-visible{scroll-margin-top:calc(var(--header-h) + 16px)}
 /* 与首页同一条左右边线：居中容器，1920 下 1386px 宽、左右各 267px */
 .wrap{width:min(100%,var(--content-w));margin-inline:auto;padding-inline:clamp(16px,3vw,44px)}
 /* Header —— 与首页同款：sticky 毛玻璃 + logo */
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:saturate(140%) blur(8px);-webkit-backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--ink)}
 .top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between;min-height:58px;flex-wrap:wrap;padding:8px clamp(16px,3vw,44px);max-width:none;width:min(100%,var(--content-w));margin-inline:auto}
-.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:1.2;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand .mark{width:22px;height:22px;display:block;flex:0 0 auto}
 .top nav{display:flex;gap:4px;font-size:13px;align-items:center}
-.top nav a{color:var(--ink-2);text-decoration:none;padding:6px 11px;border-radius:3px;border:1px solid transparent;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .15s,opacity .15s}
+.top nav a{color:var(--ink-2);text-decoration:none;padding:6px 11px;min-height:var(--ctl-h);display:inline-flex;align-items:center;line-height:1.4;border-radius:var(--r-control);border:1px solid transparent;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .15s,opacity .15s}
 .top nav a:hover{color:var(--accent);border-color:var(--line)}
 /* 页眉按钮 —— 与首页一致 */
-.sponsor-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-size:13px;font-weight:600;color:var(--paper);background:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s;white-space:nowrap;text-decoration:none}
+.sponsor-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--body);font-size:13px;font-weight:600;line-height:1.4;min-height:var(--ctl-h);color:var(--paper);background:var(--ink);border:1px solid var(--ink);border-radius:var(--r-control);padding:8px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s;white-space:nowrap;text-decoration:none}
 [data-theme="dark"] .sponsor-btn{color:#101511}
-.sponsor-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 0 var(--line)}
+.sponsor-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 0 color-mix(in srgb,var(--ink) 30%,transparent)}
 .sponsor-wrap>summary{list-style:none;cursor:pointer}
 .sponsor-wrap>summary::-webkit-details-marker{display:none}
-.theme-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--body);font-size:13px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--ring);border-radius:3px;padding:7px 11px;cursor:pointer;transition:border-color .15s;white-space:nowrap}
-.theme-btn:hover{border-color:var(--ink)}
+.theme-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--body);font-size:13px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-control);padding:7px 11px;min-height:var(--ctl-h);cursor:pointer;transition:box-shadow .15s;white-space:nowrap}
+.theme-btn:hover{box-shadow:2px 2px 0 0 color-mix(in srgb,var(--ink) 30%,transparent)}
 .top-actions{display:flex;align-items:center;gap:8px}
 /* 赞助收款码浮层（纯 CSS details，无 JS 依赖） */
 .sponsor-wrap{position:relative}
-.sponsor-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(92vw,420px);background:var(--surface);border:1px solid var(--ink);border-radius:5px;box-shadow:6px 6px 0 rgba(0,0,0,.18);padding:20px 22px}
+.sponsor-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(92vw,420px);background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-control);box-shadow:var(--shadow-pop);padding:20px 22px}
 .sponsor-pop::before{content:"";position:absolute;right:24px;top:-7px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--ink);border-top:1px solid var(--ink);transform:rotate(45deg)}
 .sponsor-pop .sp-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
 .sponsor-pop h3{margin:6px 0 4px;font-size:16px}
 .sponsor-pop p{margin:0 0 12px;font-size:12px;color:var(--ink-3);line-height:1.6}
 .qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .qr-cell{display:flex;flex-direction:column;gap:6px;align-items:center}
-.qr-cell img{width:100%;height:auto;display:block;border:1px solid var(--ink);border-radius:2px;background:#fff;padding:6px}
+.qr-cell img{width:100%;height:auto;display:block;border:1px solid var(--ink);border-radius:var(--r-card);background:#fff;padding:6px}
 .qr-cell span{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
 @media(max-width:600px){.qr-grid{grid-template-columns:1fr}.sponsor-pop{width:min(92vw,340px)}}
 .crumbs{font-size:13px;color:var(--ink-3);margin:26px 0 14px}
 .crumbs a{color:var(--ink-3);text-decoration:none}
 .crumbs a:hover{color:var(--accent)}
 article{background:transparent;border:0;border-radius:0;padding:34px 0 38px;box-shadow:none;margin-bottom:34px}
-.meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:12px;font-family:Consolas,monospace;color:var(--ink-3);margin-bottom:8px}
-.badge{border:1px solid var(--line);border-radius:2px;padding:2px 8px}
-h1{font-family:var(--display);font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.02em}
-.lede{font-size:17px;color:var(--ink-2);margin:0 0 22px}
-h2{font-size:17px;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:12px;font-family:var(--mono);color:var(--ink-3);margin-bottom:8px}
+.badge{border:1px solid var(--line);border-radius:var(--r-card);padding:2px 8px}
+h1{font-family:var(--display);font-size:var(--fs-1);font-weight:800;line-height:1.15;margin:.2em 0 .3em;letter-spacing:-.02em}
+.lede{font-size:17px;color:var(--ink-2);margin:0 0 22px;max-width:68ch;max-width:40ic}
+/* 标题阶梯：h1 42 / h2 21 / 卡内标题 19 —— 与首页同一档，正文 15px 之下不再出现 17px 的"像正文的标题" */
+h2{font-size:var(--fs-3);margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 /* 工具页档案化：数据条 / 下载区 / FAQ —— 全部由构建期数据生成 */
 .data-strip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0 16px;padding:10px 12px;border:1px solid var(--line);background:var(--surface-2);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
 .data-strip .stars{color:var(--ink);font-weight:700}
-.dl-zone{margin:24px 0;padding:18px 20px;background:var(--surface);border:1px solid var(--ink);border-radius:3px;box-shadow:4px 4px 0 0 color-mix(in srgb,var(--ink) 8%,transparent)}
-.dl-zone h2{margin:0 0 12px;padding:0;border:0;font-size:16px}
+.dl-zone{margin:24px 0;padding:18px 20px;background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-control);box-shadow:4px 4px 0 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+.dl-zone h2{margin:0 0 12px;padding:0;border:0;font-size:var(--fs-4)}
 .dl-cmd{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:12px}
 .dl-cmd code{flex:1;min-width:0;overflow:auto;font-family:var(--mono);font-size:12px;white-space:nowrap}
 .dl-assets{display:grid;gap:8px;margin-bottom:12px}
@@ -250,22 +259,26 @@ h2{font-size:17px;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid 
 .faq details{border-bottom:1px solid var(--line);padding:4px 0}
 .faq summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
 .faq p{margin:6px 0 12px;font-size:14px;color:var(--ink-2)}
-.copy-btn{min-height:44px;padding:4px 12px;font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--surface);border:1px solid var(--ink);border-radius:3px;cursor:pointer;white-space:nowrap}
+.copy-btn{min-height:44px;padding:4px 12px;font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-control);cursor:pointer;white-space:nowrap}
 p{margin:0 0 12px}
-ul.features{margin:0;padding-left:22px}
-ul.features li{margin:0 0 8px}
+/* 连续正文用中文 40 字宽（≈68ch）约束，标题/数据条/下载区仍全宽 */
+.lede,article>p,ul.features li,.doc-sub,.guide p,.guide ul li{max-width:62ch;max-width:36ic}
+ul.features{margin:0;padding-left:0;list-style:none}
+ul.features li{position:relative;padding-left:18px;margin:0 0 8px}
+ul.features li::before{content:"";position:absolute;left:0;top:.78em;width:6px;height:6px;background:var(--accent);border-radius:1px;transform:rotate(45deg)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{font-size:12px;border:1px solid var(--line);border-radius:2px;padding:3px 9px;color:var(--ink-2)}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:var(--r-card);padding:3px 9px;color:var(--ink-2)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .links--center{justify-content:center}
 .idx-count{font-weight:400;color:var(--ink-3);font-size:13px}
-.btn{display:inline-block;padding:9px 18px;border:1px solid var(--ring);border-radius:4px;text-decoration:none;color:var(--ink);background:var(--surface);font-size:14px;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .15s,opacity .15s}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.primary:hover{background:color-mix(in srgb,var(--accent) 85%,#000);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;min-height:var(--ctl-h);border:1px solid var(--ink);border-radius:var(--r-control);text-decoration:none;color:var(--ink);background:var(--surface);font-size:13px;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .15s,opacity .15s}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn:hover{border-color:var(--ink);box-shadow:3px 3px 0 0 color-mix(in srgb,var(--ink) 16%,transparent)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+@media(max-width:600px){.btn,.copy-btn{min-height:44px}}
 .note{font-size:13px;color:var(--ink-3);margin-top:18px;border-left:3px solid var(--accent);padding-left:12px}
 .related{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px}
-.related a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:2px;text-decoration:none;color:var(--ink);background:var(--surface);font-size:14px}
+.related a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-card);text-decoration:none;color:var(--ink);background:var(--surface);font-size:14px}
 .related a:hover{border-color:var(--ink)}
 .related small{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
 /* 站点页面导航条 —— 与首页一致 */
@@ -283,44 +296,67 @@ footer{border-top:1px solid var(--ink);padding:28px 0 44px;font-size:13px;color:
 .foot-in a:hover{color:var(--accent)}
 footer .note{font-family:var(--mono);font-size:11px;color:var(--ink-4);margin-top:12px;max-width:none;line-height:1.7;border:0;padding:0 clamp(16px,3vw,44px)}
 .idx-head{margin:34px 0 16px}
-.idx-head h1{font-size:32px}
+.idx-head h1{font-size:var(--fs-2)}
 .idx-group{margin:0 0 20px;background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px 0}
-.idx-group h2{font-size:18px;margin:0 0 14px}
+.idx-group h2{font-size:var(--fs-3);margin:0 0 14px}
 .list-card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:24px 0}
 .idx-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:8px 24px}
 .idx-list li{font-size:14px;border-bottom:1px dotted var(--line);padding:8px 0}
 .idx-list a{text-decoration:none;font-weight:600}
 .idx-list span{color:var(--ink-3);font-size:12px}
 .idx-list small{display:block;color:var(--ink-3);font-size:12px;line-height:1.45}
+/* 分类页标本卡：与首页同一套色脊 / 编号 / 头像 / 星标语言 */
+.cat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));grid-auto-rows:1fr;align-items:stretch;gap:var(--gap-grid);margin:16px 0 34px}
+.cat-card{position:relative;display:flex;gap:12px;align-items:flex-start;min-width:0;padding:14px 16px 14px 20px;background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-card);text-decoration:none;color:var(--ink);transition:transform .16s,box-shadow .16s}
+.cat-card::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:5px;background:var(--accent);border-radius:1px 0 0 1px}
+.cat-card[data-cat="dev"]::before{background:var(--cat-dev)}.cat-card[data-cat="ai"]::before{background:var(--cat-ai)}.cat-card[data-cat="design"]::before{background:var(--cat-des)}.cat-card[data-cat="sys"]::before{background:var(--cat-sys)}.cat-card[data-cat="prod"]::before{background:var(--cat-prod)}.cat-card[data-cat="net"]::before{background:var(--cat-net)}.cat-card[data-cat="media"]::before{background:var(--cat-media)}.cat-card[data-cat="host"]::before{background:var(--cat-host)}
+.cat-card:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-card)}
+.cat-ico{width:34px;height:34px;flex:0 0 auto;object-fit:contain;border:1px solid var(--line);border-radius:var(--r-control);background:var(--surface-2)}
+span.cat-ico{display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent)}
+.cat-card-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cat-card-head{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:nowrap}
+.cat-card-num{font-family:var(--mono);font-size:11.5px;color:var(--ink-4)}
+.cat-card-head strong{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-card-star{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-left:auto;white-space:nowrap;flex:0 0 auto}
+.cat-card-desc{font-size:13px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(1.55em * 2)}
+@media(max-width:640px){.cat-cards{grid-template-columns:1fr;gap:var(--gap-grid-sm)}}
+/* 320 一类极窄屏：名称不再省略号截断（「Jupyter Notebo…」丢内容、也会被检查器判为碰撞），
+   改成允许换行；卡片高度仍由 grid-auto-rows:1fr 统一 */
+@media(max-width:400px){.cat-card-head{flex-wrap:wrap;row-gap:2px}.cat-card-head strong{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}}
 .error{text-align:center;padding:80px 0}
 .error .code{font-size:80px;font-weight:800;letter-spacing:-.04em;line-height:1}
 .search404{display:flex;gap:0;max-width:none;margin:26px 0 0}
-.search404 input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--ink);border-right:0;border-radius:2px 0 0 2px}
+.search404 input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--ink);border-right:0;border-radius:var(--r-card) 0 0 0}
 .search404 input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.search404 button{font:inherit;font-size:14px;padding:10px 18px;border:1px solid var(--ink);border-radius:0 2px 2px 0;background:var(--ink);color:var(--paper);cursor:pointer}
+.search404 button{font:inherit;font-size:14px;padding:10px 18px;border:1px solid var(--ink);border-radius:0 var(--r-card) var(--r-card) 0;background:var(--ink);color:var(--paper);cursor:pointer}
 .search404 button:hover{background:var(--accent);border-color:var(--accent)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* 兜底隐藏 Netlify 注入的 HUD 浮层；真正的关闭需在 Netlify 后台关 Post processing HUD */
 #nl-badge-frame{display:none!important;position:static!important;width:0!important;height:0!important;pointer-events:none!important}
 @media(max-width:640px){.wrap{padding:0 16px}.top .wrap{padding:8px 16px}article{padding:22px 18px 26px}.related,.idx-list{grid-template-columns:1fr}.brand{font-size:13px}.brand .mark{width:20px;height:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 手机统一：与首页同为「品牌 + 动作 / 导航」两行，不再叠一条站点页面条 */
+@media(max-width:600px){.site-nav{display:none}.top .wrap{min-height:0;padding:9px 0;gap:8px 10px}.top nav{order:3;flex:1 1 100%;justify-content:flex-start;gap:0;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{padding:7px 8px;font-size:12.5px;white-space:nowrap}.top .top-actions{margin-left:auto;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.001s!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-transparency:reduce){.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}.sponsor-pop{backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--line:rgba(27,33,28,.34);--line-2:rgba(27,33,28,.2);--ring:rgba(27,33,28,.42);--ink-2:#252B24;--ink-3:#333A32;--ink-4:#3E453D}[data-theme="dark"]{--line:rgba(231,236,228,.34);--line-2:rgba(231,236,228,.2);--ring:rgba(231,236,228,.42);--ink-2:#F1F4EE;--ink-3:#DCE2D7;--ink-4:#CFD6C9}}
+@media(forced-colors:active){.cat-card,.related a,.btn,.copy-btn,.badge,.data-strip{border:1px solid CanvasText}:where(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid Highlight;outline-offset:2px}}
 /* ---- 指南页 / 分类页（与首页同款纸面风格，静态页无脚本依赖） ---- */
-.doc-head{margin:10px 0 26px}
+.doc-head{margin:8px 0 18px}
 .doc-head .kicker,.guide .kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4)}
-.doc-head h1{margin:8px 0 6px;font-size:clamp(24px,3.4vw,32px);color:var(--ink)}
-.doc-head .doc-sub{font-size:16px;line-height:1.8;color:var(--ink-2);margin:0;max-width:none}
-.guide{background:transparent;border:0;border-radius:0;box-shadow:none;padding:30px 0;margin-bottom:22px}
-.guide h2{font-size:22px;letter-spacing:-.01em;margin:12px 0 20px;color:var(--ink)}
-.guide p{font-size:15px;line-height:1.95;color:var(--ink-2);margin:0 0 18px;max-width:none}
+.doc-head h1{margin:8px 0 6px;font-size:var(--fs-2);color:var(--ink)}
+.doc-head .doc-sub{font-size:16px;line-height:1.8;color:var(--ink-2);margin:0;max-width:68ch;max-width:40ic}
+.guide{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-control);box-shadow:var(--shadow-soft);padding:30px 34px;margin-bottom:22px}
+.guide h2{font-size:var(--fs-3);letter-spacing:-.01em;margin:12px 0 20px;color:var(--ink)}
+.guide p{font-size:15px;line-height:1.95;color:var(--ink-2);margin:0 0 18px;max-width:68ch;max-width:40ic}
 .guide p:last-child{margin-bottom:0}
-.guide strong{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--accent) 20%,transparent);border-radius:2px;padding:1px 5px}
+.guide strong{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--accent) 20%,transparent);border-radius:var(--r-card);padding:1px 5px}
 .guide ul{margin:0 0 20px;padding:0;list-style:none}
-.guide ul li{position:relative;padding-left:18px;font-size:15px;line-height:1.95;color:var(--ink-2);margin:0 0 12px;max-width:none}
+.guide ul li{position:relative;padding-left:18px;font-size:15px;line-height:1.95;color:var(--ink-2);margin:0 0 12px;max-width:68ch;max-width:40ic}
 .guide ul li::before{content:"";position:absolute;left:3px;top:.78em;width:6px;height:6px;background:var(--accent);border-radius:1px;transform:rotate(45deg)}
-.guide code{font-family:var(--mono);font-size:.88em;background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line);border-radius:2px;padding:1px 5px}
+.guide code{font-family:var(--mono);font-size:.88em;background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line);border-radius:var(--r-card);padding:1px 5px}
 a.gl{font-family:var(--mono);font-size:.92em;color:var(--accent);text-decoration:none;border-bottom:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);padding:0 1px}
 a.gl:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);border-bottom-style:solid}
-.guide.faq details{border:1px solid var(--line);border-radius:3px;margin:0 0 14px;background:color-mix(in srgb,var(--ink) 3%,transparent);max-width:none}
+.guide.faq details{border:1px solid var(--line);border-radius:var(--r-control);margin:0 0 14px;background:color-mix(in srgb,var(--ink) 3%,transparent);max-width:none}
 .guide.faq details:last-child{margin-bottom:0}
 .guide.faq summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:14px;font-weight:600;color:var(--ink)}
 .guide.faq summary::-webkit-details-marker{display:none}
@@ -328,11 +364,15 @@ a.gl:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);border-bo
 .guide.faq details[open] summary::before{content:"–"}
 .guide.faq details p{padding:0 16px 16px;margin:0;font-size:14px;line-height:1.9;color:var(--ink-2)}
 .guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
-.guide-nav a,.cat-nav a{font-size:13px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:6px 11px;background:var(--surface)}
+.guide-nav a,.cat-nav a{font-size:13px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:var(--r-control);padding:6px 11px;min-height:var(--ctl-h);display:inline-flex;align-items:center;background:var(--surface);white-space:nowrap}
 .guide-nav a:hover,.cat-nav a:hover{border-color:var(--accent);color:var(--accent)}
+/* 分类切换条：与首页筛选带同一族。窄屏保持换行（一行横滑会把后半截分类藏起来，
+   页头高度由 .doc-head/.cat-cards 的外边距控制，不靠压缩这里） */
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}
+@media(max-width:640px){.cat-nav{gap:6px}.cat-nav a{padding:5px 9px}}
 @media(max-width:600px){.guide{padding:20px 18px}.guide h2{font-size:19px}}
 /* 开源替代建议 */
-.alt-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);border-radius:3px;background:color-mix(in srgb,var(--accent) 5%,transparent);font-size:13px}
+.alt-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);border-radius:var(--r-control);background:color-mix(in srgb,var(--accent) 5%,transparent);font-size:13px}
 .alt-note .alt-kicker{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
 .alt-note a{font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
 .alt-note .alt-hint{color:var(--ink-4);font-size:11px}
@@ -340,6 +380,12 @@ a.gl:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);border-bo
 button,a,input,select,summary{touch-action:manipulation}
 h1,h2,h3,h4{text-wrap:balance}
 .data-strip,.stars,.cmp-table td,.cmp-table th{font-variant-numeric:tabular-nums}
+/* 按压反馈：与首页同一套，按下时落回纸面 */
+.cat-card:active,.related a:active{transform:translate(0,0);box-shadow:none}
+.btn:active,.copy-btn:active,.theme-btn:active,.sponsor-btn:active,.guide-nav a:active,.cat-nav a:active,.dl-btn:active{transform:translate(1px,1px);box-shadow:none}
+/* 正文行长：与首页同一口径 —— CJK 一行 36 个汉字最好读（1ic = 一个汉字宽），拉丁环境退到 62ch。
+   放在样式表末尾，前面的 max-width:none 压不掉它；列表型网格（同类工具、索引）不套行长。 */
+.lede,.doc-sub,article section>p,article .features,article .guide.faq details p{max-width:62ch;max-width:36ic}
 '@
 # 生成页共享样式里的字体 URL 也带指纹（与 site.css 同一套字体，避免浏览器缓存旧版）
 foreach($u in @('/fonts/archivo-latin-var.woff2','/fonts/jetbrains-mono-latin-var.woff2','/fonts/noto-sc-display-900.woff2')){
@@ -355,6 +401,11 @@ $qrWAvifVer=Get-ShortHash (Join-Path $root 'assets\qr-wechat.avif')
 $qrWWebpVer=Get-ShortHash (Join-Path $root 'assets\qr-wechat.webp')
 $qrAAvifVer=Get-ShortHash (Join-Path $root 'assets\qr-alipay.avif')
 $qrAWebpVer=Get-ShortHash (Join-Path $root 'assets\qr-alipay.webp')
+# 变现模块的指纹：生成页也必须带 ?v=，否则 sw.js 预缓存（带指纹 URL）命不中，还会存两份
+$mzCssVer=Get-ShortHash (Join-Path $root 'assets\monetize.css')
+$mzJsVer=Get-ShortHash (Join-Path $root 'assets\monetize.js')
+$sponVer=Get-ShortHash (Join-Path $root 'data\sponsors.js')
+$affVer=Get-ShortHash (Join-Path $root 'data\affiliates.js')
 
 # 统一的站点页面导航条（与首页一致）；$cur 标记当前页
 function SiteNav([string]$cur){
@@ -383,9 +434,9 @@ $COMMON_FOOTER=@"
   </div>
   <div class="wrap note">说明：「精选」条目的主语言 / 许可证取自各项目仓库，仅供参考；「实时热榜」星标数为抓取时刻的实时数据，分类由关键词自动推断，个别可能不准。本站仅做数据整理与介绍，所有软件版权归原仓库作者所有。© 2026 GitHub 开源软件精选热榜</div>
 </footer>
-<script src="/data/sponsors.js"></script>
-<script src="/data/affiliates.js"></script>
-<script src="/assets/monetize.js"></script>
+<script src="/data/sponsors.js?v=$sponVer"></script>
+<script src="/data/affiliates.js?v=$affVer"></script>
+<script src="/assets/monetize.js?v=$mzJsVer"></script>
 "@
 
 # ---------- 内容日期口径（工具页可见「更新」/ JSON-LD dateModified / sitemap lastmod 共用同一个值）----------
@@ -534,7 +585,7 @@ foreach($d in $all){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="/assets/theme.js?v=$themeVer"></script>
-<link rel="stylesheet" href="/assets/monetize.css">
+<link rel="stylesheet" href="/assets/monetize.css?v=$mzCssVer">
 <script src="/assets/static.js?v=$staticVer"></script>
 <title>$(Esc $title)</title>
 <meta name="description" content="$(Esc $metaDesc)">
@@ -557,7 +608,7 @@ foreach($d in $all){
 <script type="application/ld+json">$(J $crumb)</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="1200" height="1271" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="1200" height="1412" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
 $(SiteNav '')
 <main class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <a href="/all-tools.html">全部工具</a> / <a href="/categories/$(Esc $d.cat).html">$(Esc $cat.label)</a> / <span>$(Esc $d.name)</span></nav>
@@ -566,9 +617,9 @@ $(SiteNav '')
   <h1>$(Esc $d.name)</h1>
   $strip
   <p class="lede">$(Esc $desc)</p>
+  $dlZone
   <section><h2>介绍</h2><p>$(Esc $(if($d.intro){$d.intro}else{$desc}))</p></section>
   <section><h2>功能特点</h2><ul class="features">$featureLis</ul></section>
-  $dlZone
   <section><h2>标签</h2><div class="tags">$tagHtml</div></section>
   <div class="links">$actions</div>
   $faq
@@ -607,7 +658,7 @@ $allHtml=@"
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="/assets/theme.js?v=$themeVer"></script>
-<link rel="stylesheet" href="/assets/monetize.css">
+<link rel="stylesheet" href="/assets/monetize.css?v=$mzCssVer">
 <script src="/assets/static.js?v=$staticVer"></script>
 <title>全部开源工具索引 · $($all.Count) 个精选 | GitHub 开源软件精选热榜</title>
 <meta name="description" content="$(Esc $allDesc)">
@@ -627,7 +678,7 @@ $allHtml=@"
 <script type="application/ld+json">$(J $itemList)</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="1200" height="1271" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="1200" height="1412" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
 $(SiteNav '')
 <main class="wrap">
 <div class="idx-head">
@@ -649,9 +700,23 @@ foreach($k in $CAT_ORDER){
   $items=@($all|Where-Object{$_.cat -eq $k})
   if(-not $items.Count){continue}
   $cat=$CATS[$k]
-  $lis=''
+  $cards=''
   foreach($d in $items){
-    $lis+='<li><a href="/tools/'+(Url $d._slug)+'.html">'+(Esc $d.name)+'</a> <span>'+$d._num.ToString('000')+'</span><small>'+(Esc $d.desc)+'</small></li>'
+    $owner=($d.repo -split '/')[0]
+    $icoPath=if($iconMap.ContainsKey($owner)){$iconMap[$owner]}else{''}
+    if($icoPath){
+      $ico='<img class="cat-ico" src="'+(Esc $icoPath)+'" alt="" width="34" height="34" loading="lazy" decoding="async">'
+    }else{
+      $initial=if($d.name){$d.name.Substring(0,1).ToUpperInvariant()}else{'?'}
+      $ico='<span class="cat-ico">'+(Esc $initial)+'</span>'
+    }
+    $star=''
+    if($starsMap.ContainsKey([string]$d.repo)){
+      $sc=[int]$starsMap[[string]$d.repo]
+      $sf=if($sc -ge 1000){[math]::Round($sc/1000,1).ToString('0.0',[Globalization.CultureInfo]::InvariantCulture)+'k'}else{$sc.ToString()}
+      $star='<span class="cat-card-star">★ '+$sf+'</span>'
+    }
+    $cards+='<a class="cat-card" href="/tools/'+(Url $d._slug)+'.html" data-cat="'+$k+'">'+$ico+'<span class="cat-card-body"><span class="cat-card-head"><span class="cat-card-num">'+$d._num.ToString('000')+'</span><strong>'+(Esc $d.name)+'</strong>'+$star+'</span><span class="cat-card-desc">'+(Esc $d.desc)+'</span></span></a>'
   }
   $nav=''
   foreach($k2 in $CAT_ORDER){$nav+='<a href="/categories/'+$k2+'.html"' + $(if($k2 -eq $k){' aria-current="page" class="on"'}else{''}) + '>'+(Esc $CATS[$k2].label)+'</a>'}
@@ -674,7 +739,7 @@ foreach($k in $CAT_ORDER){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="/assets/theme.js?v=$themeVer"></script>
-<link rel="stylesheet" href="/assets/monetize.css">
+<link rel="stylesheet" href="/assets/monetize.css?v=$mzCssVer">
 <script src="/assets/static.js?v=$staticVer"></script>
 <title>$(Esc $title)</title>
 <meta name="description" content="$(Esc $metaDesc)">
@@ -695,13 +760,13 @@ foreach($k in $CAT_ORDER){
 <script type="application/ld+json">$(J $crumb)</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="1200" height="1271" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="1200" height="1412" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
 $(SiteNav '')
 <main class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <a href="/all-tools.html">全部工具</a> / <span>$(Esc $cat.label)</span></nav>
 <div class="doc-head"><div class="kicker">分类 · $(Esc $k)</div><h1>$(Esc $cat.label)</h1><p class="doc-sub">$($items.Count) 个人工精选工具。$($cat.desc)每个名称都链接到独立介绍页。</p></div>
 <nav class="cat-nav" aria-label="全部分类">$nav</nav>
-<div class="list-card"><ul class="idx-list">$lis</ul></div>
+<div class="cat-cards">$cards</div>
 </main>
 $COMMON_FOOTER
 </body>
@@ -746,7 +811,7 @@ foreach($a in $articles){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="/assets/theme.js?v=$themeVer"></script>
-<link rel="stylesheet" href="/assets/monetize.css">
+<link rel="stylesheet" href="/assets/monetize.css?v=$mzCssVer">
 <script src="/assets/static.js?v=$staticVer"></script>
 <title>$(Esc $gTitle) · 指南 | GitHub 开源软件精选热榜</title>
 <meta name="description" content="$(Esc $metaDesc)">
@@ -767,7 +832,7 @@ foreach($a in $articles){
 <script type="application/ld+json">$(J $crumb)</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="1200" height="1271" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="1200" height="1412" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
 $(SiteNav '')
 <main class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <a href="/guides/">指南</a> / <span>$(Esc $gTitle)</span></nav>
@@ -802,7 +867,7 @@ $gindex=@"
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="/assets/theme.js?v=$themeVer"></script>
-<link rel="stylesheet" href="/assets/monetize.css">
+<link rel="stylesheet" href="/assets/monetize.css?v=$mzCssVer">
 <script src="/assets/static.js?v=$staticVer"></script>
 <title>使用与选型指南 · $($articles.Count) 篇 | GitHub 开源软件精选热榜</title>
 <meta name="description" content="$gIndexDesc">
@@ -823,7 +888,7 @@ $gindex=@"
 <script type="application/ld+json">$(J $gIndexCrumb)</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="1200" height="1271" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="1200" height="1412" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
 $(SiteNav '')
 <main class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <span>指南</span></nav>
@@ -867,15 +932,24 @@ $notFound=@"
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="/assets/theme.js?v=$themeVer"></script>
-<link rel="stylesheet" href="/assets/monetize.css">
+<link rel="stylesheet" href="/assets/monetize.css?v=$mzCssVer">
 <script src="/assets/static.js?v=$staticVer"></script>
 <title>页面不存在 · GitHub 开源软件精选热榜</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="这个地址在 kaibang.net 上没有对应页面：可能是链接失效或工具已下架。可用站内搜索或回到分类总览。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="GitHub 开源软件精选热榜">
+<meta property="og:title" content="页面不存在 · GitHub 开源软件精选热榜">
+<meta property="og:description" content="链接失效或工具已下架；可站内搜索，或按分类浏览 500 个人工精选的开源软件。">
+<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kaibang.net/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/tools.css?v=$cssVer">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/" translate="no"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>GitHub 开源软件精选热榜</a><nav><a href="/">首页</a><a href="/all-tools.html">全部工具</a><a href="/guides/">指南</a></nav><div class="top-actions"><details class="sponsor-wrap"><summary class="sponsor-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>赞助支持</summary><div class="sponsor-pop"><div class="sp-kicker">SPONSOR · 赞助支持</div><h3>扫码请我喝杯咖啡</h3><p>金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。扫码直接支付，不经过任何平台。</p><div class="qr-grid"><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=$qrWAvifVer"><img src="/assets/qr-wechat.webp?v=$qrWWebpVer" alt="微信支付收款码" width="1200" height="1271" loading="lazy" decoding="async"></picture><span>微信支付</span></div><div class="qr-cell"><picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=$qrAAvifVer"><img src="/assets/qr-alipay.webp?v=$qrAWebpVer" alt="支付宝收款码" width="1200" height="1412" loading="lazy" decoding="async"></picture><span>支付宝</span></div></div></div></details><button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题"><svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="themeLabel">主题</span></button></div></div></header>
 $(SiteNav '')
 <main class="wrap">
 <div class="error">
@@ -980,6 +1054,8 @@ if(Test-Path $indexFile){
     '/assets/app.js'                        = 'assets\app.js'
     '/assets/downloads.js'                  = 'assets\downloads.js'
     '/assets/site.css'                      = 'assets\site.css'
+    '/assets/tools.css'                     = 'assets\tools.css'
+    '/assets/static.js'                     = 'assets\static.js'
     '/assets/qr-wechat.avif'                = 'assets\qr-wechat.avif'
     '/assets/qr-alipay.avif'                = 'assets\qr-alipay.avif'
     '/assets/qr-wechat.webp'                = 'assets\qr-wechat.webp'
@@ -987,6 +1063,18 @@ if(Test-Path $indexFile){
     '/fonts/archivo-latin-var.woff2'        = 'fonts\archivo-latin-var.woff2'
     '/fonts/jetbrains-mono-latin-var.woff2' = 'fonts\jetbrains-mono-latin-var.woff2'
     '/fonts/noto-sc-display-900.woff2'      = 'fonts\noto-sc-display-900.woff2'
+  }
+  # 手写静态页也要带指纹：不带 ?v= 的引用会绕过 sw.js 的预缓存（预缓存里是带指纹 URL），
+  # 结果既命不中缓存又存下第二份（自查 P2-12）。
+  foreach($pg in (@($indexFile,(Join-Path $root 'sponsor.html')) + (Get-ChildItem (Join-Path $root 'guides') -Filter *.html -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }))){
+    if(-not (Test-Path $pg)){ continue }
+    $pBefore=[IO.File]::ReadAllText($pg,[Text.Encoding]::UTF8)
+    $p=$pBefore
+    foreach($url in $assetMap.Keys){
+      $v=Get-ShortHash (Join-Path $root $assetMap[$url])
+      $p=[regex]::Replace($p,[regex]::Escape($url)+'(\?v=[0-9a-z]+)?',($url+'?v='+$v))
+    }
+    if($p -ne $pBefore){ WriteUtf8 $pg $p }
   }
   foreach($url in $assetMap.Keys){
     $v=Get-ShortHash (Join-Path $root $assetMap[$url])

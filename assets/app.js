@@ -13,7 +13,7 @@ CATS = {
   media:  { label:"媒体与娱乐", icon:"🎬", desc:"播放器、音乐软件、播客、家庭影音…" },
   host:   { label:"自托管/NAS", icon:"🗄️", desc:"网盘、RSS阅读器、Docker面板…" }
 };
-const LANG_COLOR = { TypeScript:"#3178c6", Rust:"#dea584", Go:"#00add8", Python:"#3572A5", C:"#555555", "C++":"#f34b7d", Clojure:"#db5855", Ruby:"#cc342d", Zig:"#ec915c", Swift:"#f05138", JavaScript:"#f1e05a", "C#":"#178600", PHP:"#4F5D95", Java:"#b07219", Kotlin:"#A97BFF", Haskell:"#5e5086", "Objective-C":"#438eff", Erlang:"#B83998", Shell:"#89e051", Perl:"#0298c3" };
+/* 语言色标改由 CSS 类 .swatch--* 提供（自查 P2-16：原 LANG_COLOR 常量已无引用，删除） */
 /* 工具数据已拆到 /data/tools-data.js（独立缓存；?v= 指纹由 build-static.ps1 维护） */
 const TAG_GROUPS=[
   {key:'plat',label:'平台',tokens:[['win','Windows'],['mac','macOS'],['linux','Linux'],['android','Android'],['ios','iOS'],['web','Web']]},
@@ -157,6 +157,7 @@ function fetchTrending(force){
    渲染与交互
    ============================================================ */
 const grid=document.getElementById('grid');
+const mainEl=document.getElementById('main');
 const pillsEl=document.getElementById('pills');
 const qEl=document.getElementById('q');
 const sortEl=document.getElementById('sort');
@@ -311,7 +312,8 @@ function cardHTML(d){
   // 精选 / 小众：整卡可点打开详情；下载入口（REPOS_DL）直接内嵌在卡上
   const dl=(typeof REPOS_DL!=='undefined')?REPOS_DL.find(x=>x.repo===d.repo):null;
   const dlBadge=dl?`<span class="dl-type t${esc(dl.type)}" data-tag>${esc((window.__TYPE_LABEL&&window.__TYPE_LABEL[dl.type])||'')} ${esc(dl.tag||'')}</span>`:'';
-  let dlAct='';
+  // 每张卡都保留同一条动作轨：没有下载数据的条目也给一个可用入口，保证卡片等高
+  let dlAct='<div class="dl-actions"><span class="dl-hint">获取方式</span><a class="dl-btn primary" href="/tools/'+esc(d._slug)+'.html">打开工具页 →</a></div>';
   if(dl&&window.__bestAssetDL){
     if(dl.type==='A'){
       const live=(window.__dlLive||{})[d.repo];
@@ -324,24 +326,26 @@ function cardHTML(d){
       const tipFor=(h)=>'第三方镜像 '+h[1]+'，失效时可换另一条线路或点 GitHub Releases'+(bn?('。文件：'+bn):'');
       dlAct='<div class="dl-actions"><span class="dl-hint">获取方式</span>'
         // 卡片动作统一为一行：主线路 + 「更多线路」进工具页，不再 4 按钮排 3 行撑高卡片
-        +(()=>{const h=MIRROR_HOSTS[0];const url=best?(h[0]+esc(best.u)):esc(DL_GHM(d.repo));const label=best?(`⬇ ${esc(osLabel)} 下载`):'镜像下载页';return `<a class="dl-btn primary" href="${url}" target="_blank" rel="noopener noreferrer" title="${esc(tipFor(h))}">${label}</a>`;})()
-        +`<a class="dl-btn" href="/tools/${esc(d._slug)}.html">更多线路</a></div>`;
+        +(()=>{const h=MIRROR_HOSTS[0];const url=best?(h[0]+esc(best.u)):esc(DL_GHM(d.repo));const label=best?(`下载 ${esc(osLabel)}`):'镜像下载页';return `<a class="dl-btn primary" href="${url}" target="_blank" rel="noopener noreferrer" title="${esc(tipFor(h))}">${label}</a>`;})()
+        +`<a class="dl-btn" href="/tools/${esc(d._slug)}.html">查看其他线路</a></div>`;
     }else if(dl.type==='B'){
       const cmd=dl.install||('git clone https://github.com/'+d.repo+'.git');
-      dlAct='<div class="dl-install"><span title="'+esc(cmd)+'">'+esc(cmd)+'</span><button type="button" data-cmd="'+esc(cmd)+'">复制</button></div>';
+      // 卡片上只显示短命令，完整命令留在 title 与复制按钮里，动作轨才能保持一行等高
+      const shown=d.repo?d.repo:((dl.install||'').length>22?(dl.install||'').slice(0,22)+'…':(dl.install||''));
+      dlAct='<div class="dl-install"><span title="'+esc(cmd)+'">'+esc(shown)+'</span><button type="button" data-cmd="'+esc(cmd)+'">复制</button></div>';
     }else if(dl.type==='C'){
       const url=dl.official||d.official||('https://github.com/'+d.repo);
       dlAct='<div class="dl-actions"><span class="dl-hint">获取方式</span><a class="dl-btn primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">官网下载</a>'
-        +(closed?'':`<a class="dl-btn" href="https://github.com/${esc(d.repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>`)+'</div>';
+        +(closed?'':`<a class="dl-btn" href="https://github.com/${esc(d.repo)}" target="_blank" rel="noopener noreferrer">看源码 ↗</a>`)+'</div>';
     }else{
       const url=dl.web||d.official||('https://github.com/'+d.repo);
       dlAct='<div class="dl-actions"><span class="dl-hint">获取方式</span><a class="dl-btn primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">打开在线应用</a>'
-        +(closed?'':`<a class="dl-btn" href="https://github.com/${esc(d.repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>`)+'</div>';
+        +(closed?'':`<a class="dl-btn" href="https://github.com/${esc(d.repo)}" target="_blank" rel="noopener noreferrer">看源码 ↗</a>`)+'</div>';
     }
   }
   const favOn=FAVS.has(d._slug);
   const cmpOn=CMP.has(d._slug);
-  return `<div class="card clickable" data-cat="${esc(d.cat)}" data-idx="${d._i}" data-repo="${esc(d.repo)}" data-slug="${esc(d._slug)}">
+  return `<div class="card clickable" tabindex="0" data-cat="${esc(d.cat)}" data-idx="${d._i}" data-repo="${esc(d.repo)}" data-slug="${esc(d._slug)}">
     <div class="card-top">${specimenHTML(d)}<span class="card-num">${num}</span><span class="badge ${esc(d.cat)}"><span class="dot"></span>${esc(c.label)}</span>${dlBadge}<span class="card-actions"><button class="icon-btn fav-btn${favOn?' on':''}" type="button" data-fav="${esc(d._slug)}" aria-label="${favOn?'取消收藏':'收藏'}" title="${favOn?'取消收藏':'收藏'}">${favOn?'♥':'♡'}</button><button class="icon-btn cmp-btn${cmpOn?' on':''}" type="button" data-cmp="${esc(d._slug)}" aria-label="${cmpOn?'移出对比':'加入对比'}" title="${cmpOn?'移出对比':'加入对比'}">⚖</button></span></div>
     <div class="card-name">${esc(d.name)}</div>
     <p class="card-desc">${esc(d.desc)}</p>
@@ -445,7 +449,7 @@ function render(){
       grid.innerHTML=`<div class="empty"><div class="big">近 ${tr.days} 天没有达到 ${tr.stars}★ 的新上榜项目</div>这个窗口暂时空着，切到「周」或「月」看看。</div>`;
       countEl.textContent='共 0 条上榜';
     }else{
-      grid.innerHTML=`<div class="empty"><div class="big">没有匹配的软件</div>换个关键词，或清除分类 / 语言 / 标签筛选试试。</div>`;
+      grid.innerHTML=`<div class="empty"><div class="big">没有匹配的软件</div>换个关键词，或清除分类 / 语言 / 标签筛选试试。<div class="empty-actions"><button class="empty-reset" type="button">清除全部筛选</button></div></div>`;
       countEl.textContent='共 0 个软件';
     }
     loadMoreWrap.hidden=true;
@@ -466,6 +470,7 @@ function render(){
       });
     }
     countEl.textContent=`共 ${total} 个软件`;
+    syncOverviewHeight();
     const more=list.length-shown.length;
     loadMoreWrap.hidden=more<=0;
     if(more>0)loadMoreInfo.textContent=`已显示 ${shown.length} / ${total}`;
@@ -488,11 +493,12 @@ function render(){
 
   // 排序选项随标签变化；重设 innerHTML 后必须把当前值写回，否则下拉框会跳回第一项
   // 精选 / 小众也能按星标排序（快照数据来自 data/stars.js），无星标的闭源条目自然排末尾
-  const wanted=isTrend?(state.sort==='name'?'name':'stars'):(['name','stars'].includes(state.sort)?state.sort:'default');
+  // 精简为两种：默认精选顺序 / 按星标。A–Z 交给搜索，不再多占一个选项
+  const wanted=isTrend?'stars':(state.sort==='stars'?'stars':'default');
   state.sort=wanted;
   sortEl.innerHTML=isTrend
-    ? `<option value="stars">按星标 ↓</option><option value="name">名称 A–Z</option>`
-    : `<option value="default">默认顺序</option><option value="stars">按星标 ↓</option><option value="name">名称 A–Z</option>`;
+    ? `<option value="stars">按星标 ↓</option>`
+    : `<option value="default">默认顺序</option><option value="stars">按星标 ↓</option>`;
   sortEl.value=wanted;
 }
 
@@ -589,8 +595,21 @@ overlay.addEventListener('keydown',e=>{
   if(!overlay.contains(document.activeElement)){e.preventDefault();modalClose.focus();}
 });
 
+/* 空态里的「清除全部筛选」：搜索 / 分类 / 语言 / 标签 / 星标门槛 / 排序 一次复位 */
+function clearFilters(){
+  state.q='';qEl.value='';
+  state.cat='all';state.lang='all';if(langEl)langEl.value='all';
+  state.minStars=0;if(starsEl)starsEl.value='0';
+  state.sort='default';if(sortEl)sortEl.value='default';
+  state.tags.plat.length=0;state.tags.feat.length=0;state.tags.lic.length=0;
+  state.limit=pageSize();
+  buildPills();buildTagRow();render();
+}
+
 // 卡片点击：精选条目 → 打开详情；热榜条目本身是 <a>，不受影响
 grid.addEventListener('click',e=>{
+  const reset=e.target.closest('.empty-reset');
+  if(reset){clearFilters();e.stopPropagation();return;}
   const copyBtn=e.target.closest('.dl-install button');
   if(copyBtn){
     const cmd=copyBtn.dataset.cmd;
@@ -601,7 +620,16 @@ grid.addEventListener('click',e=>{
   }
   if(e.target.closest('a.dl-btn'))return;
   const card=e.target.closest('.card.clickable');
-  if(card) openDetail(+card.dataset.idx,{opener:e.target.closest('.card-detail-btn')});
+  if(card) openDetail(+card.dataset.idx,{opener:e.target.closest('.card-detail-btn')||card});
+});
+
+// 键盘：卡片本身可聚焦（tabindex=0），Enter / 空格打开详情；内部按钮自己处理，不抢
+grid.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const card=e.target.closest('.card.clickable');
+  if(!card||e.target!==card)return;
+  e.preventDefault();
+  openDetail(+card.dataset.idx,{opener:card});
 });
 
 async function loadTrending(force){
@@ -649,10 +677,12 @@ function activateTab(tab,opts){
   opts=opts||{};
   const btn=document.querySelector('.tab[data-tab="'+tab+'"]');
   if(!btn)return;
-  document.querySelectorAll('.tab').forEach(x=>{const on=x===btn;x.classList.toggle('active',on);x.setAttribute('aria-current',on?'page':'false');});
+  document.querySelectorAll('.tab').forEach(x=>{const on=x===btn;x.classList.toggle('active',on);x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;});
+  mainEl.setAttribute('aria-labelledby','tab-'+tab);
   state.tab=tab;
   if(!opts.keepQuery){clearTimeout(qTimer);state.q='';qEl.value='';}
   const isFull=tab==='guides'||tab==='overview';
+  if(isFull)syncOverviewHeight(); // 趁工具卡还可见，把实测高度传给总览卡，保证两边同尺寸
   controlsEl.hidden=isFull;pillsEl.hidden=isFull;metaRowEl.hidden=isFull;
   tagRowEl.hidden=isFull||tab==='trending';
   loadMoreWrap.hidden=isFull;
@@ -668,7 +698,20 @@ function activateTab(tab,opts){
   if(!opts.silent)window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>activateTab(t.dataset.tab)));
-document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.classList.contains('active')?'page':'false'));
+// tablist 键盘：← → Home End 在视图之间移动并即时切换
+document.querySelector('.tabs')?.addEventListener('keydown',e=>{
+  const ts=[...document.querySelectorAll('.tab')];
+  const i=ts.indexOf(document.activeElement);
+  if(i<0)return;
+  let j=null;
+  if(e.key==='ArrowRight')j=(i+1)%ts.length;
+  else if(e.key==='ArrowLeft')j=(i-1+ts.length)%ts.length;
+  else if(e.key==='Home')j=0;
+  else if(e.key==='End')j=ts.length-1;
+  if(j===null)return;
+  e.preventDefault();ts[j].focus();activateTab(ts[j].dataset.tab);
+});
+document.querySelectorAll('.tab').forEach(t=>{const on=t.classList.contains('active');t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
 
 // 分类总览页 —— 8 张主类目大卡片（数量随当前数据实时统计）
 const OV_ORDER=['dev','ai','design','prod','net','media','host','sys'];
@@ -677,14 +720,42 @@ function renderOverview(){
   const n={};DATA.concat(NICHE).forEach(d=>{n[d.cat]=(n[d.cat]||0)+1;});
   box.innerHTML=OV_ORDER.map(k=>{
     const c=CATS[k],cnt=n[k]||0;
+    const pool=DATA.concat(NICHE).filter(d=>d.cat===k);
+    const top=[...pool].sort((a,b)=>(b.stars||0)-(a.stars||0)).slice(0,3);
+    const totalStars=pool.reduce((s,d)=>s+(d.stars||0),0);
+    const thumbs=top.map(d=>{
+      const ic=iconOf(d);
+      return ic
+        ? '<img class="cc-thumb" src="'+esc(ic)+'" alt="" width="28" height="28" loading="lazy" decoding="async">'
+        : '<span class="cc-thumb">'+esc((d.name||'?').trim().charAt(0).toUpperCase())+'</span>';
+    }).join('');
+    const names=top.map(d=>esc(d.name)).join(' · ');
+    const tagCount={};
+    pool.forEach(d=>{(TAGS[d.repo]||TAGS['name:'+d.name]||[]).forEach(t=>{tagCount[t]=(tagCount[t]||0)+1;});});
+    const topTags=Object.keys(tagCount).sort((a,b)=>tagCount[b]-tagCount[a]).slice(0,3)
+      .map(t=>'<span class="tag">'+esc(t)+'</span>').join('');
+    const totalLabel=totalStars>=1e6?(totalStars/1e6).toFixed(1)+'M':(totalStars>=1000?(totalStars/1000).toFixed(1)+'k':String(totalStars));
     return '<a class="cat-card cat-card--'+k+'" href="/categories/'+k+'.html" data-cat="'+k+'">'
       +'<span class="cc-accent"></span>'
       +'<span class="cc-top"><span class="cc-ico">'+c.icon+'</span><span class="cc-name">'+c.label+'</span><span class="cc-count">'+cnt+'</span></span>'
       +'<p class="cc-desc">'+c.desc+'</p>'
-      +'<span class="cc-go">探索此分类 <span class="arrow">→</span></span>'
+      +'<span class="cc-specimens"><span class="cc-thumbs">'+thumbs+'</span><span class="cc-names">'+names+'</span></span>'
+      +'<span class="cc-tags">'+topTags+'</span>'
+      +'<span class="cc-foot"><span class="cc-stat"><span class="star">★</span>'+esc(totalLabel)+'</span>'
+      +'<span class="cc-go">探索此分类 <span class="arrow">→</span></span></span>'
       +'</a>';
   }).join('');
 }
+// 总览卡与主页工具卡同尺寸：网格轨道已由 CSS 对齐，这里把工具卡实测高度传给 .cat-cards
+var ovCardH=0; // var：本函数可能被文件更靠前的 render() 调用，避免 let 的暂时性死区
+function syncOverviewHeight(){
+  const box=document.getElementById('catCards');if(!box)return;
+  let h=grid.hidden?0:Math.round((grid.querySelector('.card')||{getBoundingClientRect:()=>({height:0})}).getBoundingClientRect().height);
+  if(!h)h=ovCardH;
+  if(h){ovCardH=h;box.style.setProperty('--ov-card-h',h+'px');}
+}
+let ovResizeTimer=0;
+window.addEventListener('resize',()=>{clearTimeout(ovResizeTimer);ovResizeTimer=setTimeout(syncOverviewHeight,180);},{passive:true});
 function goOverviewCat(cat){
   activateTab('curated',{silent:true});
   state.cat=cat;state.sort='default';state.limit=pageSize();
@@ -719,7 +790,7 @@ if(randomBtn)randomBtn.addEventListener('click',function(){
   let cur=0;
   items.forEach((_,i)=>{
     const b=document.createElement('button');
-    b.type='button';b.setAttribute('aria-label','标本 '+(i+1));
+    b.type='button';b.setAttribute('aria-label','标本 '+(i+1)+'：'+(items[i].name||''));
     b.setAttribute('aria-pressed',i===0?'true':'false');
     elDots.appendChild(b);
   });
@@ -745,9 +816,9 @@ if(randomBtn)randomBtn.addEventListener('click',function(){
     dots.forEach((b,i)=>b.setAttribute('aria-pressed',i===cur?'true':'false'));
   }
   function go(i){cur=(i+items.length)%items.length;render();}
-  document.getElementById('focusPrev')?.addEventListener('click',()=>go(cur-1));
-  document.getElementById('focusNext')?.addEventListener('click',()=>go(cur+1));
   elDots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(dots.indexOf(b));});
+  // 翻页箭头按钮已撤下（首屏动作只留两个），改用圆点 + 左右方向键翻页
+  elDots.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}});
   render();
 })();
 
@@ -957,23 +1028,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   render();
 });
 
-
-/* ---------- 全屏：常驻切换按钮（手动进出，不自动触发） ---------- */
-(function(){
-  var btn=document.getElementById('fsBtn');
-  if(!btn)return;
-  var label=btn.querySelector('.fs-label');
-  var root=document.documentElement;
-  function isFs(){return !!(document.fullscreenElement||root.fullscreenElement);}
-  function setLabel(){var fs=isFs();btn.setAttribute('aria-pressed',fs?'true':'false');btn.setAttribute('aria-label',fs?'退出全屏':'进入全屏');btn.title=fs?'退出全屏':'进入全屏';label.textContent=fs?'退出全屏':'进入全屏';}
-  document.addEventListener('fullscreenchange',setLabel);
-  btn.addEventListener('click',function(e){
-    e.preventDefault();
-    if(isFs()){if(document.exitFullscreen)document.exitFullscreen();}
-    else{var p=root.requestFullscreen&&root.requestFullscreen();if(p&&p.catch)p.catch(function(){});}
-  });
-  setLabel();
-})();
 
 /* ---------- 赞助弹窗：微信/支付宝收款码（头部 + 底部两个入口共用） ---------- */
 (function(){

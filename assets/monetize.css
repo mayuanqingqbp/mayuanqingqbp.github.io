@@ -17,7 +17,7 @@
 .aff-tag{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:9px;line-height:1;padding:2px 4px;vertical-align:middle;color:var(--ink-3);border:1px solid var(--line);border-radius:2px;white-space:nowrap}
 a:hover .aff-tag{color:var(--accent);border-color:var(--accent)}
 
-.afdian-link{display:block;margin-top:12px;padding:8px 12px;text-align:center;text-decoration:none;font-size:13px;font-weight:600;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:4px}
+.afdian-link{display:block;margin-top:12px;padding:8px 12px;text-align:center;text-decoration:none;font-size:13px;font-weight:600;color:var(--on-accent,#fff);background:var(--accent);border:1px solid var(--accent);border-radius:4px}
 .afdian-link:hover{filter:brightness(.92)}
 
 /* 合作页专用 */

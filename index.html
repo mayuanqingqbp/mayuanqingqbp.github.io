@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-type="software" data-radius="sharp" data-buttons="solid">
 <head>
 <meta charset="UTF-8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <script src="/assets/theme.js?v=6cd6f3c161"></script>
 <meta name="google-site-verification" content="dcm8zWfL1QAHwag7ORm2Z38v7vZZPXMzZVeJl9VwV8o" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -21,8 +23,8 @@
 <!-- 中文展示字（42 KB 子集）：h1 是首屏最大元素，不预载会先看到系统字再跳一次 -->
 <link rel="preload" href="/fonts/noto-sc-display-900.woff2?v=bbcd246c94" as="font" type="font/woff2" crossorigin>
 <!-- 首屏渲染依赖这两份数据，提前发起请求，避免解析到 </body> 附近才被发现 -->
-<link rel="preload" href="/assets/app.js?v=06fd24b9ee" as="script">
-<link rel="preload" href="/assets/downloads.js?v=0aa8ba740a" as="script">
+<link rel="preload" href="/assets/app.js?v=244a001ed9" as="script">
+<link rel="preload" href="/assets/downloads.js?v=0d9d9c40e9" as="script">
 <link rel="preload" href="/data/alternatives.js?v=212ae9a45d" as="script">
 <link rel="preload" href="/data/pinyin.js?v=437acfb801" as="script">
 <link rel="preload" href="/data/stars.js?v=6e386c5366" as="script">
@@ -35,8 +37,8 @@
 <meta property="og:title" content="GitHub 开源软件精选热榜 · 500 个开源工具推荐 · 条条装过 · 镜像直下">
 <meta property="og:description" content="500 个人工精选的开源软件目录，覆盖 8 大类；每个工具附详细介绍与获取方式，热门条目带国内镜像下载线路，并实时抓取 GitHub 热榜。">
 <meta property="og:image" content="https://kaibang.net/og-cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="GitHub 开源软件精选热榜 · 500 个开源工具">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GitHub 开源软件精选热榜 · 500 个开源工具推荐 · 条条装过 · 镜像直下">
@@ -80,8 +82,8 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=7be1484211">
-<link rel="stylesheet" href="/assets/monetize.css?v=a6863e8a6e">
+<link rel="stylesheet" href="/assets/site.css?v=5d9bc00648">
+<link rel="stylesheet" href="/assets/monetize.css?v=f8a4e1d8f9">
 
 <meta name="msvalidate.01" content="B8B350A589AEFA302AE4E5CC4FE7E058" />
 <meta name="baidu-site-verification" content="codeva-NlhjszvzWb" />
@@ -96,13 +98,13 @@
       <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="4" y="5" width="3.5" height="14" fill="var(--accent)"/><path d="M11 10.5h6M11 15h4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>
       <span class="brand-name" translate="no">GitHub 开源软件精选热榜</span>
     </div>
-    <nav class="tabs" aria-label="内容视图">
-      <button class="tab" data-tab="overview">分类总览</button>
-      <button class="tab active" data-tab="curated">常用精选</button>
-      <button class="tab" data-tab="niche">小众优选</button>
-      <button class="tab" data-tab="trending"><span class="live-dot"></span>实时热榜</button>
-      <button class="tab" data-tab="guides">指南</button>
-    </nav>
+    <div class="tabs" role="tablist" aria-label="内容视图">
+      <button class="tab" type="button" data-tab="overview" id="tab-overview" role="tab" aria-selected="false" aria-controls="main" tabindex="-1">分类总览</button>
+      <button class="tab active" type="button" data-tab="curated" id="tab-curated" role="tab" aria-selected="true" aria-controls="main" tabindex="0">常用精选</button>
+      <button class="tab" type="button" data-tab="niche" id="tab-niche" role="tab" aria-selected="false" aria-controls="main" tabindex="-1">小众优选</button>
+      <button class="tab" type="button" data-tab="trending" id="tab-trending" role="tab" aria-selected="false" aria-controls="main" tabindex="-1"><span class="live-dot"></span>实时热榜</button>
+      <button class="tab" type="button" data-tab="guides" id="tab-guides" role="tab" aria-selected="false" aria-controls="main" tabindex="-1">指南</button>
+    </div>
     <div class="spacer"></div>
     <button class="sponsor-btn" id="qrBtnTop" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.5 4.5c2 0 3.3 1.1 4.5 2.7C11.2 5.6 12.5 4.5 14.5 4.5 18 4.5 19.6 8.3 22 11.8 19.5 16.4 12 21 12 21Z"/></svg>
@@ -126,7 +128,7 @@
   </div>
 </nav>
 
-<main class="wrap" id="main">
+<main class="wrap" id="main" role="tabpanel" aria-labelledby="tab-curated">
   <section class="intro">
     <div class="intro-main">
     <div class="intro-left">
@@ -144,24 +146,15 @@
         <div class="focus-actions">
           <a class="hero-btn" id="focusCta" href="/tools/vs-code.html">查看介绍 →</a>
           <button class="hero-btn ghost" id="randomBtn" type="button" title="随机打开一条标本">🎲 随机看一个</button>
+          <div class="focus-dots" id="focusDots" role="group" aria-label="选择焦点标本"></div>
         </div>
-        <div class="focus-dots" id="focusDots" role="group" aria-label="选择焦点标本"></div>
       </div>
       <div class="focus-art">
         <div class="focus-tile" id="focusTile"></div>
         <div class="focus-no" id="focusNo">001</div>
       </div>
-      <button class="focus-nav prev" id="focusPrev" type="button" aria-label="上一张标本">‹</button>
-      <button class="focus-nav next" id="focusNext" type="button" aria-label="下一张标本">›</button>
     </div>
 
-    <div class="field search-field hero-search">
-      <label for="q">搜索</label>
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="q" name="q" type="search" placeholder="搜索软件名、用途或标签，如 “终端” “图像生成”" aria-label="搜索开源软件" autocomplete="off">
-      </div>
-    </div>
     <div class="hero-actions">
       <a class="hero-link" href="/all-tools.html">全部 500 条索引 →</a>
     </div>
@@ -178,6 +171,13 @@
   <section class="browse" aria-label="浏览与筛选">
   <div class="filter-sticky">
   <div class="controls">
+    <div class="field search-field">
+      <label for="q">搜索</label>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" name="q" type="search" placeholder="搜索软件名、用途或标签" aria-label="搜索开源软件" autocomplete="off">
+      </div>
+    </div>
     <div class="field">
       <label for="lang">主语言</label>
       <select class="lang" id="lang" aria-label="按主语言筛选">
@@ -194,8 +194,8 @@
     <div class="field">
       <label for="sort">排序</label>
       <select class="sort" id="sort" aria-label="排序方式">
-        <option value="default">默认（精选顺序）</option>
-        <option value="name">名称 A–Z</option>
+        <option value="default">默认顺序</option>
+        <option value="stars">按星标 ↓</option>
       </select>
     </div>
   </div>
@@ -285,9 +285,9 @@
         <li><strong>分类</strong>：开发、AI、设计、系统、效率、网络、媒体、主机八个大类，按色脊筛。</li>
         <li><strong>标签</strong>：平台、特性、授权三组交叉筛。一组里可以多选，组与组之间取交集。</li>
         <li><strong>语言</strong>：按仓库的主语言筛。</li>
-        <li><strong>排序</strong>：默认走精选顺序，想按名称 A–Z 也可以。</li>
+        <li><strong>排序</strong>：默认走精选顺序，也可以按星标从高到低；想按名字找，直接在搜索框里输就行。</li>
       </ul>
-      <p>热榜页会多出「星标门槛」和「刷新」两个控件。</p>
+      <p>热榜页会多出「时间窗口（天 / 周 / 月）」「星标门槛」和「刷新」三个控件。</p>
       <p>编号这么分：常用精选占 001–221，小众优选 222–500，热榜实时条目一律标 LIVE。星标数是抓取那一刻的 GitHub 读数，本站不维护它；你看到时它早成了「昨天的新闻」，别较真。</p>
       <p>每张标本卡只说清几件事：</p>
       <ul>
@@ -497,9 +497,6 @@
   <div class="wrap note">说明：「精选」条目的主语言 / 许可证取自各项目仓库，仅供参考；「实时热榜」星标数为抓取时刻的实时数据，分类由关键词自动推断，个别可能不准。本站仅做数据整理与介绍，所有软件版权归原仓库作者所有。© 2026 GitHub 开源软件精选热榜</div>
 </footer>
 
-<!-- 全屏：按钮手动进出 -->
-<button class="fs-btn" id="fsBtn" type="button" aria-pressed="false" title="切换全屏"><span class="glyph" aria-hidden="true">⛶</span><span class="fs-label">进入全屏</span></button>
-
 <!-- Detail modal (curated items only) -->
 <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
@@ -543,17 +540,17 @@
 <!-- 赞助弹窗：微信 / 支付宝收款码（直收，无平台抽成） -->
 <div class="modal-overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
   <div class="modal" id="qrBox">
-    <button class="modal-close" id="qrClose" type="button" aria-label="关闭">✕</button>
+    <button class="modal-close" id="qrClose" type="button" aria-label="关闭">×</button>
     <div class="modal-kicker">SPONSOR · 赞助支持</div>
     <div class="modal-title" id="qrTitle">扫码请我喝杯咖啡</div>
     <div class="modal-desc">金额随意，哪怕一块钱，都是鼓励我继续做下去的理由。只要大家喜欢，继续用就好——不会因为没赞助就变慢或消失。</div>
     <div class="qr-grid">
       <div class="qr-cell">
-        <picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=45fa7f0ba3"><img src="/assets/qr-wechat.webp?v=46bc93f692" alt="微信支付收款码" width="680" height="720" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/avif" srcset="/assets/qr-wechat.avif?v=b61ca3b303"><img src="/assets/qr-wechat.webp?v=de9c70e303" alt="微信支付收款码" width="1200" height="1271" loading="lazy" decoding="async"></picture>
         <span class="qr-cap">微信支付</span>
       </div>
       <div class="qr-cell">
-        <picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=7541b99efb"><img src="/assets/qr-alipay.webp?v=819e9af045" alt="支付宝收款码" width="612" height="720" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/avif" srcset="/assets/qr-alipay.avif?v=3523d9bf3e"><img src="/assets/qr-alipay.webp?v=8ce7c96bab" alt="支付宝收款码" width="1200" height="1412" loading="lazy" decoding="async"></picture>
         <span class="qr-cap">支付宝</span>
       </div>
     </div>
@@ -572,10 +569,10 @@
 <script src="/data/sponsors.js?v=dee67b95bb"></script>
 <script src="/data/affiliates.js?v=7b836a72a4"></script>
 <script src="/assets/monetize.js?v=b0a6d0ab7a"></script>
-<script src="/assets/app.js?v=06fd24b9ee"></script>
+<script src="/assets/app.js?v=244a001ed9"></script>
 
 <script src="/assets/repos.js?v=56717ed754"></script>
-<script src="/assets/downloads.js?v=0aa8ba740a"></script>
+<script src="/assets/downloads.js?v=0d9d9c40e9"></script>
 
 </body>
 </html>

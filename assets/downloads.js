@@ -4,7 +4,7 @@
    命名空间 dl- / REPOS_DL / *DL，不污染主目录变量
    ============================================================ */
 /* 下载资产数据已拆到 /assets/repos.js?v=c9cbb0e6f5（独立缓存，减小 HTML 体积） */
-const BUILT_DL="2026-11-17";
+/* 自查 P2-16：原 BUILT_DL 常量已无引用（下载页合并进首页时遗留），删除 */
 const DL_GH =r=>"https://github.com/"+r+"/releases/latest";
 const DL_GHM=r=>"https://gh-proxy.com/https://github.com/"+r+"/releases/latest";
 window.__dlLive=window.__dlLive||{};

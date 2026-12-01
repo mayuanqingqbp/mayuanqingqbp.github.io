@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!text) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        b.textContent = '已复制';
+        b.textContent = '已复制 ✓';
         setTimeout(function () { b.textContent = '复制'; }, 1600);
       }).catch(function () {});
     }
