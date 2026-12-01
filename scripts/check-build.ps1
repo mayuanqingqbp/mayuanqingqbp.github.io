@@ -310,6 +310,27 @@ else{
   if(-not $fail.Count){ "热榜时间窗口: $($keysA -join '/') 前端与函数一致" }
 }
 
+# ---------- 4c. 热榜数据形状：数据源输出必须已是前端对齐好的 item，且 app.js 不得二次 mapRepo ----------
+# 2026-12-01 线上事故：refreshTrending 把快照 JSON 里已对齐的 item 再 map 一遍，url 被丢（href 空、点击不跳转）、stars=0、desc 变「暂无描述」
+$trendShapeOk=$true
+foreach($range in @('day','week','month')){
+  $jf=Join-Path $root "data\trending-$range.json"
+  if(-not (Test-Path $jf)){ $fail.Add("data/trending-$range.json 不存在"); $trendShapeOk=$false; continue }
+  $tj=Get-Content $jf -Raw -Encoding UTF8 | ConvertFrom-Json
+  if(-not $tj.items -or -not $tj.items.Count){ $fail.Add("data/trending-$range.json 没有 items"); $trendShapeOk=$false; continue }
+  $bad=@()
+  foreach($it in $tj.items){
+    if($it.url -notmatch '^https://github\.com/' -or -not $it.full_name -or ($it.PSObject.Properties.Name -contains 'html_url')){
+      $nm=$it.full_name; if(-not $nm){ $nm=$it.name }
+      $bad+=$nm
+    }
+  }
+  if($bad.Count){ $fail.Add("data/trending-$range.json 有 $($bad.Count) 条缺 github url 或混入原始 html_url 字段（例：$($bad[0])）"); $trendShapeOk=$false }
+}
+if($appJs -notmatch 'html_url\?mapRepo'){ $fail.Add('app.js 没有按条区分快照/GitHub 原始 item（缺 it.html_url?mapRepo(it):it 守卫），二次 mapRepo 会丢 url') }
+if($appJs -notmatch 'osc-trending-v3'){ $fail.Add('app.js 热榜缓存键不是 osc-trending-v3（被二次映射污染的旧缓存没有作废）') }
+if($trendShapeOk -and $appJs -match 'html_url\?mapRepo'){ "热榜数据形状: 3 个快照 JSON 的 items 均带 url，app.js 带原始 item 守卫" }
+
 # ---------- 5. releases.mjs 的仓库清单须与 REPOS_DL(type=A) 一致 ----------
 $rTxt=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)
 $rm=[regex]::Match($rTxt,'const REPOS_DL\s*=\s*(\[.*\])\s*;')

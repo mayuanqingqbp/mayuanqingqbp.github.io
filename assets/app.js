@@ -59,7 +59,7 @@ const TREND_RANGES={day:{days:1,stars:200},week:{days:7,stars:500},month:{days:3
 const RANGE_KEY='osc-trend-range';
 function savedTrendRange(){try{const r=localStorage.getItem(RANGE_KEY);return TREND_RANGES[r]?r:'month';}catch(e){return 'month';}}
 function trendQuery(range){const r=TREND_RANGES[range]||TREND_RANGES.month;const d=new Date();d.setDate(d.getDate()-r.days);return `created:>${d.toISOString().slice(0,10)} stars:>${r.stars}`;}
-const CACHE_KEY='osc-trending-v2', CACHE_TTL=10*60*1000;
+const CACHE_KEY='osc-trending-v3', CACHE_TTL=10*60*1000; // v2→v3：v2 里存的是被二次 mapRepo 弄坏的数据（缺 url、stars=0），换 key 让它们直接作废
 // 缓存按时间窗口分开存，切「今日 / 本周 / 本月」互不覆盖
 function cacheKeyOf(range){return CACHE_KEY+':'+(TREND_RANGES[range]?range:'month');}
 
@@ -133,7 +133,10 @@ function refreshTrending(force,range){
     }
     if(!res.ok) throw new Error('Trending fetch '+res.status);
     const data=await res.json();
-    const out={ts:Date.now(), range, items:(data.items||[]).map(mapRepo)};
+    // 两种返回形状要分开：同源快照（data/trending-*.json）和函数返回的已是前端对齐好的 item
+    // （url/desc/stars 现成），只有 GitHub API 直连兜底返回原始 item（html_url/stargazers_count）。
+    // 对已对齐的 item 再 map 一遍会丢 url（href 变空、点击不跳转）、stars=0、desc 变「暂无描述」（2026-12-01 线上事故）。
+    const out={ts:Date.now(), range, items:(data.items||[]).map(it=>it&&it.html_url?mapRepo(it):it)};
     try{localStorage.setItem(cacheKeyOf(range),JSON.stringify(out));}catch(e){}
     return out;
   })().finally(()=>{trendInflight[range]=null;});
@@ -350,7 +353,8 @@ function cardHTML(d){
 /* 实时热榜专用：横排榜单行（序号 | 名称+一句话 | 星标/语言/上榜日期） */
 function rowHTML(d,rank){
   const num=String(rank).padStart(2,'0');
-  return `<a class="row" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" data-cat="${esc(d.cat)}" data-repo="${esc(d.full_name||d.url)}">
+  const href=d.url||(d.full_name?'https://github.com/'+d.full_name:'');
+  return `<a class="row" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-cat="${esc(d.cat)}" data-repo="${esc(d.full_name||d.url)}">
     ${specimenHTML(d)}
     <span class="row-rank">${num}</span>
     <span class="row-main">
