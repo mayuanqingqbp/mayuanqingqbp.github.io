@@ -21,6 +21,7 @@ on:
       - 'fonts/*.woff2'
       - 'scripts/build-static.ps1'
       - 'scripts/check-build.ps1'
+      - 'scripts/gen-feed.mjs'
       - 'netlify.toml'
   workflow_dispatch:
 
@@ -40,6 +41,10 @@ jobs:
       - name: Regenerate
         shell: pwsh
         run: powershell -ExecutionPolicy Bypass -File scripts\build-static.ps1
+
+      - name: Generate RSS
+        shell: pwsh
+        run: node scripts\gen-feed.mjs
 
       - name: Verify
         shell: pwsh
