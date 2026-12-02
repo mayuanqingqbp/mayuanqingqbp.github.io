@@ -36,15 +36,38 @@ if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITH
 
 const OUT_DIR = path.join(import.meta.dirname, '..', 'data');
 
+// Search API 偶发 403/429/5xx（二级限流、CI 出口 IP 抖动）。排班记录里 6 次有 3 次就是这样整批失败的：
+// 一个请求失败 → 三个快照都不更新 → 前端继续显示上次快照（实测最长陈旧 8 小时以上）。
+// 这里对可重试状态按 retry-after 或递增退避重试四次，网络异常同样重试。
+const RETRYABLE = new Set([403, 429, 500, 502, 503, 504]);
+const MAX_ATTEMPTS = 4;
+async function searchWithRetry(api, range, attempt = 1) {
+  let res = null, netErr = '';
+  try {
+    res = await fetch(api, { headers });
+  } catch (e) {
+    netErr = String(e && e.message ? e.message : e);
+  }
+  if (res && res.ok) return res.json();
+  const why = res ? `${range}: github ${res.status}` : `${range}: 网络错误 ${netErr}`;
+  const canRetry = !res || RETRYABLE.has(res.status);
+  if (canRetry && attempt <= MAX_ATTEMPTS) {
+    const hint = res ? Number(res.headers.get('retry-after')) : 0;
+    const wait = Math.min(240000, (hint || 20 * attempt) * 1000);
+    console.log(`  ${why} → ${Math.round(wait / 1000)}s 后重试（第 ${attempt}/${MAX_ATTEMPTS} 次）`);
+    await new Promise(r => setTimeout(r, wait));
+    return searchWithRetry(api, range, attempt + 1);
+  }
+  throw new Error(why + (canRetry ? `（重试 ${MAX_ATTEMPTS} 次仍失败）` : '（状态码不可重试）'));
+}
+
 async function gen(range) {
   const cfg = RANGES[range];
   const d = new Date();
   d.setDate(d.getDate() - cfg.days);
   const q = `created:>${d.toISOString().slice(0, 10)} stars:>${cfg.stars}`;
   const api = 'https://api.github.com/search/repositories?q=' + encodeURIComponent(q) + '&sort=stars&order=desc&per_page=60';
-  const res = await fetch(api, { headers });
-  if (!res.ok) throw new Error(`${range}: github ${res.status}`);
-  const data = await res.json();
+  const data = await searchWithRetry(api, range);
   const items = (data.items || []).map(r => ({
     name: (r.full_name || '').split('/').pop() || '',
     full_name: r.full_name || '',
@@ -63,10 +86,14 @@ async function gen(range) {
   console.log(`trending-${range}.json: ${items.length} items`);
 }
 
-let failed = 0;
+// 只要有一个范围成功就退出 0：Commit 步骤照常提交，成功的那几个快照至少是新的；
+// 三个范围全失败才让工作流变红，排班记录里一眼能看到。
 const only = process.argv.slice(2).filter(r => RANGES[r]); // 可指定范围重试：node scripts/gen-trending.mjs month
-for (const range of (only.length ? only : Object.keys(RANGES))) {
-  try { await gen(range); } catch (e) { console.error(String(e)); failed = 1; }
+const targets = only.length ? only : Object.keys(RANGES);
+let ok = 0, bad = 0;
+for (const range of targets) {
+  try { await gen(range); ok++; } catch (e) { console.error(String(e)); bad++; }
   await new Promise(r => setTimeout(r, 4000)); // 尊重 Search API 匿名 10 次/分钟
 }
-process.exit(failed);
+console.log(`trending 快照: ${ok}/${targets.length} 个范围更新成功${bad ? `，${bad} 个失败` : ''}`);
+process.exit(ok ? 0 : 1);
