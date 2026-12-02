@@ -60,9 +60,11 @@ foreach($m in [regex]::Matches($iconsText,'"([^"]+)"\s*:\s*"([^"]+)"')){ $iconMa
 $repoTextAll=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)
 $repoMatchAll=[regex]::Match($repoTextAll,'const REPOS_DL\s*=\s*(\[.*\])\s*;')
 $repoByFullName=@{}
+$repoByName=@{}   # repo 为空的条目（上游不在 GitHub：net-tools、valgrind、tig…）按名字联接
 if($repoMatchAll.Success){
   foreach($r in ($repoMatchAll.Groups[1].Value | ConvertFrom-Json)){
     if($r.repo){ $repoByFullName[[string]$r.repo.ToLowerInvariant()]=$r }
+    else{ $repoByName[[string]$r.name]=$r }
   }
 }
 
@@ -476,13 +478,25 @@ foreach($d in $all){
   $cat=$CATS[$d.cat]; if(-not $cat){$cat=@{label='其他'}}
   $closed=([string]$d.lic -eq 'Proprietary')
   $hasRepo=-not [string]::IsNullOrWhiteSpace([string]$d.repo)
+  # GitHub 相关 UI（git clone 行 / GitHub Releases / GitHub 仓库按钮 / schema sameAs）的可用性判定：
+  # 有 repo + 不是闭源对照 + 写成 owner/name + 未被核实为 404。
+  # 实测踩过的坑：63 个闭源对照条目带着 adobe/photoshop、figma/figma、canva/canva 这类编造的仓库，
+  # 生成页此前照样输出「git clone https://github.com/adobe/photoshop.git」和 GitHub Releases 死链；
+  # 另有 11 个条目的 repo 是裸名（make、gdb、replicate、openrouter…），拼出来指向 github.com/make 这类用户主页。
+  $repoForm=([string]$d.repo -match '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$')
+  $ghUsable=$hasRepo -and (-not $closed) -and $repoForm
   $gh=if($hasRepo){'https://github.com/'+$d.repo}else{''}
   $starCount=0
-  if($hasRepo -and $starsMap.ContainsKey([string]$d.repo)){$starCount=[int]$starsMap[[string]$d.repo]}
+  # 闭源对照条目不显示星标：它们的 repo 只是标本图标的 owner 线索，即便 GitHub 上真有个同名仓库
+  # （实测 atlassian/jira、linear/linear、loom/loom 都有），那个仓库也不是这个产品，星标是假的。
+  if($hasRepo -and (-not $closed) -and $starsMap.ContainsKey([string]$d.repo)){$starCount=[int]$starsMap[[string]$d.repo]}
   # 口径见 Format-StarCount：与前端 fmtStars 同一整数算法；快照未覆盖则留空，不写「★ 0」
   $starText=Format-StarCount $starCount
   $rel=$null
   if($hasRepo -and $repoByFullName.ContainsKey([string]$d.repo.ToLowerInvariant())){$rel=$repoByFullName[[string]$d.repo.ToLowerInvariant()]}
+  # repo 为空的条目（上游不在 GitHub：nftables、valgrind、ethtool…）按名字联接 REPOS_DL 里的同一行，
+  # 否则它那条核对过的 install 永远进不了页面。按名字联必须两边都空 repo，避免张冠李戴。
+  elseif((-not $hasRepo) -and $repoByName.ContainsKey([string]$d.name)){$rel=$repoByName[[string]$d.name]}
   $version=if($rel -and $rel.tag){[string]$rel.tag}else{''}
   $pageDate=$toolDate   # 与 sitemap 中这条 URL 的 lastmod 同一个来源，不再用文件 mtime
   $canon=$d._canon
@@ -498,7 +512,7 @@ foreach($d in $all){
   if($d.tags){foreach($t in $d.tags){$tagHtml+='<span class="tag">'+(Esc $t)+'</span>'}}
 
   $sameAs=New-Object System.Collections.ArrayList
-  if(-not $closed -and $hasRepo){[void]$sameAs.Add($gh)}
+  if($ghUsable){[void]$sameAs.Add($gh)}
   if($d.official){[void]$sameAs.Add([string]$d.official)}
   $ld=@{'@context'='https://schema.org';'@type'='SoftwareApplication';name=$d.name;description=$metaDesc;applicationCategory=$cat.label;operatingSystem='Windows, macOS, Linux, Web';url=$canon;sameAs=$sameAs.ToArray()}
   if($d.lang){$ld['programmingLanguage']=$d.lang}
@@ -514,7 +528,7 @@ foreach($d in $all){
   )}
 
   $actions=''
-  if($closed -or -not $hasRepo){
+  if(-not $ghUsable){
     if($d.official){$actions+='<a class="btn primary" href="'+(Esc $d.official)+'" target="_blank" rel="noopener noreferrer">访问官方网站 ↗</a>'}
   }else{
     $actions+='<a class="btn primary" href="'+(Esc $gh)+'" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>'
@@ -531,13 +545,20 @@ foreach($d in $all){
   if($version){$strip+='<span>版本 '+(Esc $version)+'</span>'}
   $strip+='<span>更新 '+$pageDate+'</span></div>'
 
-  # 下载区：镜像取自 REPOS_DL（与首页卡片同源），git clone 行可一键复制
+  # 下载区：安装命令优先用 REPOS_DL 里核对过的 install，没有再按 repo 现拼一条。
+  # 闭源对照条目一律不给命令（实测它们带着 adobe/photoshop 这类编造仓库，上一版生成页在发假 clone）。
+  # 镜像线路与 GitHub Releases 只在仓库地址可用时出现：上游不在 GitHub 的（Make 走 savannah、GDB 走 sourceware）
+  # 只留命令本身，不套 gh-proxy，也不链 GitHub Releases。
   $dlZone=''
-  if($hasRepo){
-    $clone='git clone https://github.com/'+$d.repo+'.git'
+  $cmd=''
+  if(-not $closed){
+    if($rel -and -not [string]::IsNullOrWhiteSpace([string]$rel.install)){$cmd=[string]$rel.install}
+    elseif($ghUsable){$cmd='git clone https://github.com/'+$d.repo+'.git'}
+  }
+  if($cmd){
     $dlZone='<section class="dl-zone"><h2>下载与安装</h2>'
-    $dlZone+='<div class="dl-cmd"><code translate="no">'+(Esc $clone)+'</code><button class="copy-btn" type="button" data-copy="'+(Esc $clone)+'">复制</button></div>'
-    if($rel -and $rel.assets -and @($rel.assets).Count -gt 0){
+    $dlZone+='<div class="dl-cmd"><code translate="no">'+(Esc $cmd)+'</code><button class="copy-btn" type="button" data-copy="'+(Esc $cmd)+'">复制</button></div>'
+    if($ghUsable -and $rel -and $rel.assets -and @($rel.assets).Count -gt 0){
       $dlZone+='<div class="dl-assets">'
       foreach($a in (@($rel.assets)|Select-Object -First 3)){
         $au=[string]$a.u
@@ -548,19 +569,22 @@ foreach($d in $all){
       }
       $dlZone+='</div>'
     }
-    $dlZone+='<div class="dl-links"><a class="btn primary" href="'+(Esc $gh)+'/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div></section>'
+    if($ghUsable){$dlZone+='<div class="dl-links"><a class="btn primary" href="'+(Esc $gh)+'/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></div>'}
+    $dlZone+='</section>'
   }
 
   # 每类 4 条常见问题：事实取自本条目数据，不编造
   # 注意：PowerShell 里 $name+' 是什么？',$desc 会先做数组拼接再当字符串，
   # 结果是问题+答案挤进 summary、<p> 为空。必须把拼接项各自括起来。
   $a2=[string]$d.intro; if(-not $a2){$a2=$desc}; if($a2.Length -gt 180){$a2=$a2.Substring(0,178)+'…'}
-  $a3=if($closed){'这是闭源商业软件，收录用于和开源方案对照，版权归原作者所有。'}else{'是，采用 '+$d.lic+' 许可证，源码在 GitHub 仓库。'}
-  $hasMirror=$hasRepo -and $rel -and $rel.assets -and @($rel.assets).Count -gt 0
+  $a3=if($closed){'这是闭源商业软件，收录用于和开源方案对照，版权归原作者所有。'}elseif($ghUsable){'是，采用 '+$d.lic+' 许可证，源码在 GitHub 仓库。'}else{'是，采用 '+$d.lic+' 许可证，源码在项目自己的仓库维护。'}
+  $hasMirror=$ghUsable -and $rel -and $rel.assets -and @($rel.assets).Count -gt 0
   $installTip=if($hasMirror){
     '从下方「下载与安装」区选择镜像线路，或前往 GitHub Releases 获取对应平台的安装包；命令行工具可复制 git clone 地址。'
-  }elseif($hasRepo){
+  }elseif($ghUsable){
     '前往 GitHub Releases 获取对应平台的安装包；命令行工具可复制下方的 git clone 地址。'
+  }elseif($cmd){
+    '可复制下方「下载与安装」里的命令从上游仓库取源码；预编译安装包请到项目官方网站下载。'
   }else{
     '访问项目官方网站获取安装包与使用文档。'
   }
@@ -723,7 +747,8 @@ foreach($k in $CAT_ORDER){
       $ico='<span class="cat-ico">'+(Esc $initial)+'</span>'
     }
     $star=''
-    if($starsMap.ContainsKey([string]$d.repo)){
+    # 闭源对照条目不显示星标，和工具页保持同一口径（同名 GitHub 仓库并不是这个产品）
+    if(-not ([string]$d.lic -eq 'Proprietary') -and $starsMap.ContainsKey([string]$d.repo)){
       $sc=[int]$starsMap[[string]$d.repo]
       $sf=Format-StarCount $sc
       if($sf){$star='<span class="cat-card-star">★ '+$sf+'</span>'}

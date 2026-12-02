@@ -16,9 +16,24 @@ if(Test-Path -LiteralPath $sf){
   }
 }
 
-$repos=@([regex]::Matches($data,'repo:"([^"]+)"') | ForEach-Object{$_.Groups[1].Value} | Where-Object{$_ -match '/'} | Select-Object -Unique)
+# 按条目取 repo：闭源对照条目（lic:"Proprietary"）的 repo 只是给标本图标用的官网 owner 线索，
+# GitHub 上多半没有这个仓库（实测 adobe/photoshop、figma/figma 这类全是 404），抓它们纯属浪费 API 配额。
+# repo 写成裸名的（make、gdb）同理：上游不在 GitHub（savannah / sourceware）。
+$starred=New-Object System.Collections.ArrayList
+$skipped=New-Object System.Collections.ArrayList
+foreach($m in [regex]::Matches($data,'\{[^{}]*name:"([^"]+)"[^{}]*\}')){
+  $b=$m.Value
+  $rm=[regex]::Match($b,'repo:"([^"]+)"')
+  if(-not $rm.Success){continue}
+  $repo=$rm.Groups[1].Value
+  if($repo -notmatch '/'){ [void]$skipped.Add($m.Groups[1].Value+' (repo 不是 owner/name)'); continue }
+  if($b -match 'lic:"Proprietary"'){ [void]$skipped.Add($m.Groups[1].Value+' (闭源对照)'); continue }
+  [void]$starred.Add($repo)
+}
+$repos=@($starred | Select-Object -Unique)
 if($FillOnly){ $repos=@($repos | Where-Object{-not $starMap.Contains($_)}) }
 Write-Output ("target repos: " + $repos.Count)
+Write-Output ("skipped (闭源/裸名 repo): " + $skipped.Count)
 
 $h=@{'User-Agent'='kaibang-data-pipeline';'Accept'='application/vnd.github+json'}
 if($env:GITHUB_TOKEN){$h['Authorization']='Bearer '+$env:GITHUB_TOKEN;Write-Output 'using GITHUB_TOKEN'}
@@ -63,6 +78,7 @@ foreach($repo in $repos){
   }
 }
 Write-Output ("fetched: " + $done + ", missing/unavailable: " + $missing.Count)
+foreach($x in $missing){ Write-Output ("  MISSING " + $x.repo + "  " + $x.reason) }
 
 $lines=@('/* 构建期抓取的 GitHub stars 快照；供精选列表按星标排序。字段：<full_name> = stars */','/* 由 scripts/update-stars.ps1 生成，请勿手改；更新请重跑脚本 */','const STARS = {')
 foreach($k in $starMap.Keys){$lines+=('  "'+$k+'": '+$starMap[$k]+',')}

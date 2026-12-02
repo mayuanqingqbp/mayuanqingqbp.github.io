@@ -4,6 +4,15 @@
 const ALTERNATIVES = {
   /* AI */
   "Gemini": "Ollama",
+  "Replicate": "LocalAI",
+  "OpenRouter": "LiteLLM",
+  "Baseten": "BentoML",
+  "Anyscale": "Ray",
+  "Braintrust": "Langfuse",
+  "Humanloop": "LangSmith",
+  "PromptLayer": "Langfuse",
+  "Galileo": "Phoenix",
+  "Patronus AI": "DeepEval",
   /* 设计 */
   "Figma": "Penpot",
   "Sketch": "Penpot",

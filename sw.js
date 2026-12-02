@@ -1,5 +1,5 @@
 /* 由 scripts/build-static.ps1 生成，请勿手改。PWA 离线缓存。 */
-const CACHE='kaibang-v2-e78e92110ae0';
+const CACHE='kaibang-v2-d33c0d819178';
 const PRECACHE=[
   "/",
   "/index.html",
@@ -34,20 +34,20 @@ const PRECACHE=[
   "/fonts/archivo-latin-var.woff2?v=347eef1c29",
   "/fonts/jetbrains-mono-latin-var.woff2?v=30b3242294",
   "/fonts/noto-sc-display-900.woff2?v=bbcd246c94",
-  "/assets/app.js?v=ccd1cdd200",
+  "/assets/app.js?v=0f7ea9d8ea",
   "/assets/downloads.js?v=0d9d9c40e9",
-  "/data/alternatives.js?v=212ae9a45d",
+  "/data/alternatives.js?v=82a5892db4",
   "/data/pinyin.js?v=437acfb801",
-  "/data/stars.js?v=6e386c5366",
-  "/data/tools-data.js?v=d2afbd5922",
-  "/assets/repos.js?v=56717ed754",
+  "/data/stars.js?v=550c303997",
+  "/data/tools-data.js?v=0fedd55408",
+  "/assets/repos.js?v=923a2e38c2",
   "/assets/site.css?v=5d9bc00648",
   "/assets/monetize.css?v=f8a4e1d8f9",
   "/assets/qr-wechat.avif?v=b61ca3b303",
   "/assets/qr-wechat.webp?v=de9c70e303",
   "/assets/qr-alipay.avif?v=3523d9bf3e",
   "/assets/qr-alipay.webp?v=8ce7c96bab",
-  "/data/icons.js?v=7e6c435552",
+  "/data/icons.js?v=92d64cdfc0",
   "/data/sponsors.js?v=dee67b95bb",
   "/data/affiliates.js?v=7b836a72a4",
   "/assets/monetize.js?v=b0a6d0ab7a",

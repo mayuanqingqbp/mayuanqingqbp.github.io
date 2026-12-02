@@ -45,7 +45,7 @@ const STAR_MAP=(typeof STARS!=='undefined'&&STARS)?STARS:{};
    构建脚本用 PowerShell 哈希表（大小写不敏感）能命中，JS 直查会漏，实测 5 个仓库因此「生成页有 ★、首页卡片没有」，
    还连带影响按星标排序与星标筛选。这里加一张小写表兜底，让两端命中集合完全一致。 */
 const STAR_MAP_LC={};Object.keys(STAR_MAP).forEach(k=>{STAR_MAP_LC[k.toLowerCase()]=STAR_MAP[k];});
-function starOf(d){if(!d||!d.repo)return null;const a=STAR_MAP[d.repo];if(a!=null)return a;const b=STAR_MAP_LC[String(d.repo).toLowerCase()];return b==null?null:b;}
+function starOf(d){if(!d||!d.repo||isClosed(d))return null;const a=STAR_MAP[d.repo];if(a!=null)return a;const b=STAR_MAP_LC[String(d.repo).toLowerCase()];return b==null?null:b;}
 const ALT_MAP=(typeof ALTERNATIVES!=='undefined'&&ALTERNATIVES)?ALTERNATIVES:{};
 DATA.concat(NICHE).forEach(d=>{ if(d.repo&&!d.live){const v=starOf(d);if(v!=null)d.stars=v;} });
 /* 闭源条目的开源替代：按名称找到替代品，返回 {name, slug} 或 null（NAME_TO_SLUG 在下方 SLUGS 循环后建立） */
@@ -258,7 +258,14 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;',
 function pinyinOf(s){return (typeof PINYIN_INITIALS==='undefined')?'':String(s||'').replace(/[\u4e00-\u9fa5]/g,ch=>PINYIN_INITIALS[ch]||'');}
 function licLabel(l){return l==='Proprietary'?'闭源商业授权':(l||'—');}
 function isClosed(d){return d.lic==='Proprietary';}
-function extUrl(d){return d.official||('https://github.com/'+d.repo);}
+/* GitHub 地址能不能用，规则与 build-static.ps1 里的 $ghUsable 一致：有 repo、不是闭源对照、写成 owner/name。
+   实测踩过的坑：63 个闭源对照条目带着 adobe/photoshop、figma/figma、canva/canva 这类编造的仓库，
+   另有 11 个条目的 repo 是裸名（make、gdb、replicate、openrouter…），拼出来指向 github.com/make 这类同名用户主页。
+   上一轮只修了生成页，首页卡片与弹窗还在发这些地址。 */
+function ghUsable(d){return !!(d&&d.repo&&!isClosed(d)&&/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(String(d.repo)));}
+function ghUrl(d){return ghUsable(d)?('https://github.com/'+d.repo):'';}
+function extAttr(u){return /^https?:/i.test(String(u||''))?' target="_blank" rel="noopener noreferrer"':'';}
+function extUrl(d){return d.official||ghUrl(d);}
 function slugify(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g,'-').replace(/^-+|-+$/g,'').slice(0,64)||'tool';}
 const SLUGS=new Set(); DATA.concat(NICHE).forEach(d=>{let s=slugify(d.name),base=s,n=2;while(SLUGS.has(s)){s=base+'-'+n++;}SLUGS.add(s);d._slug=s;});
 const NAME_TO_SLUG={}; DATA.concat(NICHE).forEach(d=>{NAME_TO_SLUG[d.name]=d._slug;});
@@ -317,7 +324,13 @@ function cardHTML(d){
   </a>`;
   }
   // 精选 / 小众：整卡可点打开详情；下载入口（REPOS_DL）直接内嵌在卡上
-  const dl=(typeof REPOS_DL!=='undefined')?REPOS_DL.find(x=>x.repo===d.repo):null;
+  // 联接规则：repo 相同才算同一条目；repo 为空的（上游不在 GitHub，如 net-tools/valgrind）只能按名字对，
+  // 且要求两边都是空 repo。原来直接 find(x=>x.repo===d.repo)，15 个 repo 为空的条目全落到 REPOS_DL 里
+  // 第一个空 repo 的行（Gouache），卡片上就发出「打开在线应用 → https://gouache.art/」这种不相干链接。
+  const dl=(typeof REPOS_DL==='undefined')?null:(()=>{
+    if(d.repo){const h=REPOS_DL.find(x=>x.repo===d.repo);if(h)return h;}
+    return REPOS_DL.find(x=>x.name===d.name&&String(x.repo||'')===String(d.repo||''))||null;
+  })();
   const dlBadge=dl?`<span class="dl-type t${esc(dl.type)}" data-tag>${esc((window.__TYPE_LABEL&&window.__TYPE_LABEL[dl.type])||'')} ${esc(dl.tag||'')}</span>`:'';
   // 每张卡都保留同一条动作轨：没有下载数据的条目也给一个可用入口，保证卡片等高
   let dlAct='<div class="dl-actions"><span class="dl-hint">获取方式</span><a class="dl-btn primary" href="/tools/'+esc(d._slug)+'.html">打开工具页 →</a></div>';
@@ -333,21 +346,28 @@ function cardHTML(d){
       const tipFor=(h)=>'第三方镜像 '+h[1]+'，失效时可换另一条线路或点 GitHub Releases'+(bn?('。文件：'+bn):'');
       dlAct='<div class="dl-actions"><span class="dl-hint">获取方式</span>'
         // 卡片动作统一为一行：主线路 + 「更多线路」进工具页，不再 4 按钮排 3 行撑高卡片
-        +(()=>{const h=MIRROR_HOSTS[0];const url=best?(h[0]+esc(best.u)):esc(DL_GHM(d.repo));const label=best?(`下载 ${esc(osLabel)}`):'镜像下载页';return `<a class="dl-btn primary" href="${url}" target="_blank" rel="noopener noreferrer" title="${esc(tipFor(h))}">${label}</a>`;})()
+        +(()=>{const h=MIRROR_HOSTS[0];const gh=ghUrl(d);
+          const mirror=best||(gh&&typeof DL_GHM!=='undefined');
+          const url=best?(h[0]+esc(best.u)):(mirror?esc(DL_GHM(d.repo)):('/tools/'+esc(d._slug)+'.html'));
+          const label=best?(`下载 ${esc(osLabel)}`):(mirror?'镜像下载页':'打开工具页');
+          const tip=mirror?tipFor(h):'该条目没有可用的 GitHub 仓库地址，下载入口在工具页';
+          return `<a class="dl-btn primary" href="${url}" target="_blank" rel="noopener noreferrer" title="${esc(tip)}">${label}</a>`;})()
         +`<a class="dl-btn" href="/tools/${esc(d._slug)}.html">查看其他线路</a></div>`;
     }else if(dl.type==='B'){
-      const cmd=dl.install||('git clone https://github.com/'+d.repo+'.git');
+      // 没有 dl.install 时按 repo 现拼一条；repo 不是可用的 GitHub 地址就干脆不发命令（退回默认「打开工具页」）
+      const cmd=dl.install||(ghUsable(d)?('git clone https://github.com/'+d.repo+'.git'):'');
       // 卡片上只显示短命令，完整命令留在 title 与复制按钮里，动作轨才能保持一行等高
-      const shown=d.repo?d.repo:((dl.install||'').length>22?(dl.install||'').slice(0,22)+'…':(dl.install||''));
-      dlAct='<div class="dl-install"><span title="'+esc(cmd)+'">'+esc(shown)+'</span><button type="button" data-cmd="'+esc(cmd)+'">复制</button></div>';
+      const shown=ghUsable(d)?d.repo:(cmd.length>22?cmd.slice(0,22)+'…':cmd);
+      if(cmd)dlAct='<div class="dl-install"><span title="'+esc(cmd)+'">'+esc(shown)+'</span><button type="button" data-cmd="'+esc(cmd)+'">复制</button></div>';
     }else if(dl.type==='C'){
-      const url=dl.official||d.official||('https://github.com/'+d.repo);
-      dlAct='<div class="dl-actions"><span class="dl-hint">获取方式</span><a class="dl-btn primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">官网下载</a>'
-        +(closed?'':`<a class="dl-btn" href="https://github.com/${esc(d.repo)}" target="_blank" rel="noopener noreferrer">看源码 ↗</a>`)+'</div>';
+      const url=dl.official||d.official||ghUrl(d)||('/tools/'+esc(d._slug)+'.html');
+      dlAct='<div class="dl-actions"><span class="dl-hint">获取方式</span><a class="dl-btn primary" href="'+esc(url)+'"'+extAttr(url)+'>官网下载</a>'
+        +(ghUsable(d)?`<a class="dl-btn" href="${esc(ghUrl(d))}" target="_blank" rel="noopener noreferrer">看源码 ↗</a>`:'')+'</div>';
     }else{
-      const url=dl.web||d.official||('https://github.com/'+d.repo);
-      dlAct='<div class="dl-actions"><span class="dl-hint">获取方式</span><a class="dl-btn primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">打开在线应用</a>'
-        +(closed?'':`<a class="dl-btn" href="https://github.com/${esc(d.repo)}" target="_blank" rel="noopener noreferrer">看源码 ↗</a>`)+'</div>';
+      const url=dl.web||d.official||ghUrl(d)||('/tools/'+esc(d._slug)+'.html');
+      const labelD=/^https?:/i.test(url)?'打开在线应用':'打开工具页';
+      dlAct='<div class="dl-actions"><span class="dl-hint">获取方式</span><a class="dl-btn primary" href="'+esc(url)+'"'+extAttr(url)+'>'+labelD+'</a>'
+        +(ghUsable(d)?`<a class="dl-btn" href="${esc(ghUrl(d))}" target="_blank" rel="noopener noreferrer">看源码 ↗</a>`:'')+'</div>';
     }
   }
   const favOn=FAVS.has(d._slug);
@@ -554,10 +574,12 @@ function openDetail(idx,opts){
   modalFeatures.innerHTML=(d.features||[]).map(f=>`<li>${esc(f)}</li>`).join('');
   modalTags.innerHTML=(d.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
   const closed=isClosed(d);
-  const noRepo=!d.repo;
-  modalGh.href=(closed||noRepo)?extUrl(d):('https://github.com/'+d.repo);
-  modalGh.classList.toggle('is-official',closed||noRepo);
-  if(modalGhLabel)modalGhLabel.textContent=(closed||noRepo)?'访问官方网站':'在 GitHub 上查看';
+  const ghHref=ghUrl(d);
+  modalGh.href=ghHref||extUrl(d);
+  modalGh.classList.toggle('is-official',!ghHref);
+  if(modalGhLabel)modalGhLabel.textContent=ghHref?'在 GitHub 上查看':'访问官方网站';
+  // 既没有可用仓库、也没有官网的条目（实测 Make／GDB 这类上游不在 GitHub 的）不留一个空链接
+  modalGh.hidden=!ghHref&&!d.official;
   if(modalPage){modalPage.href='/tools/'+toolSlug(d)+'.html';modalPage.hidden=false;}
   modalMeta.innerHTML=`<span class="lang"><span class="swatch ${swatchClass(d.lang)}"></span>${esc(d.lang)}</span><span class="lic">${esc(licLabel(d.lic))}</span>`;
   const alt=altOf(d);

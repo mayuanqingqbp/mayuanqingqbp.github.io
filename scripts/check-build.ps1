@@ -344,6 +344,80 @@ else{
   if(($want -join '|') -ne ($got -join '|')){ $fail.Add('releases.mjs 的 A_REPOS 与 REPOS_DL(type=A) 不一致（重跑 build-static.ps1）') }
 }
 
+# ---------- 6. 下载区口径：闭源对照页不发 GitHub 链接，git clone 与条目 repo 一致 ----------
+# 2026-12-02 实测教训：63 个闭源对照条目带着编造仓库（adobe/photoshop、figma/figma 之类，GitHub 上全是 404），
+# 上一版生成页在发 `git clone https://github.com/adobe/photoshop.git` 这种可复制的假命令；
+# REPOS_DL 里另有 33 条同类死命令。这里把「页面实际发出的 GitHub 地址」钉成白名单，防止回归。
+$starsTxt=[IO.File]::ReadAllText((Join-Path $root 'data\stars.js'),[Text.Encoding]::UTF8)
+$starMap=@{}
+foreach($m in [regex]::Matches($starsTxt,'"([^"]+)"\s*:\s*(\d+)')){ $starMap[$m.Groups[1].Value]=[int]$m.Groups[2].Value }
+$entryByName=@{}
+foreach($m in [regex]::Matches($dataSrc,'\{[^{}]*name:"([^"]+)"[^{}]*\}')){
+  $b=$m.Value
+  $entryByName[$m.Groups[1].Value]=[pscustomobject]@{
+    name=$m.Groups[1].Value
+    lic=if($b -match 'lic:"([^"]*)"'){$Matches[1]}else{''}
+    repo=if($b -match 'repo:"([^"]*)"'){$Matches[1]}else{''}
+  }
+}
+$ghForm='^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$'
+# 真上游白名单：这些工具不在 GitHub（savannah / sourceware / netfilter / kernel），命令按实测过的地址写
+$realUp='^(https://git\.savannah\.gnu\.org/|https://sourceware\.org/git/|git://git\.netfilter\.org/|https://git\.kernel\.org/)'
+$dlAll=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)
+$dlArr=$dlAll.Substring($dlAll.IndexOf('['), $dlAll.LastIndexOf(']')-$dlAll.IndexOf('[')+1) | ConvertFrom-Json
+$dlByName=@{}
+foreach($r in $dlArr){ if($r.name -and -not $dlByName.ContainsKey([string]$r.name)){ $dlByName[[string]$r.name]=$r } }
+# 白名单：非闭源条目的 repo + 这些条目在 REPOS_DL 里对应行的 repo 与 install 里的仓库地址
+$allow=@{}
+foreach($e in $entryByName.Values){
+  if($e.lic -eq 'Proprietary'){continue}
+  if($e.repo -and $e.repo -match $ghForm){ $allow[$e.repo]=1 }
+  $row=$null
+  foreach($k in @($dlByName.Keys)){ if($k -eq [string]$e.name){ $row=$dlByName[$k]; break } }
+  if(-not $row -and $e.repo){ foreach($r in $dlArr){ if([string]$r.repo -eq [string]$e.repo){ $row=$r; break } } }
+  if(-not $row){continue}
+  if($row.repo -and [string]$row.repo -match $ghForm){ $allow[[string]$row.repo]=1 }
+  foreach($m in [regex]::Matches([string]$row.install,'github\.com/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+?)(?:\.git)?(?:\s|$)')){ $allow[$m.Groups[1].Value]=1 }
+}
+$ghBad=0; $cloneBad=0; $chipCount=0; $chipWant=0
+$cbSamples=New-Object System.Collections.Generic.List[string]
+foreach($f in (Get-ChildItem (Join-Path $root 'tools') -Filter *.html)){
+  $t=[IO.File]::ReadAllText($f.FullName,[Text.Encoding]::UTF8)
+  $nm=[regex]::Match($t,'"@type":"SoftwareApplication"[^}]*"name":"([^"]+)"').Groups[1].Value
+  if(-not $nm){ $nm=[regex]::Match($t,'<h1>([^<]+)</h1>').Groups[1].Value }
+  # JSON-LD 里 & 会被转义成 \u0026（实测 Weights & Biases），不还原就联接不上条目，这一页等于没检查
+  $nm=[regex]::Replace($nm,'\\u([0-9a-fA-F]{4})',{param($m); [char][Convert]::ToInt32($m.Groups[1].Value,16)})
+  $nm=[System.Net.WebUtility]::HtmlDecode($nm)
+  if(-not $entryByName.ContainsKey($nm)){ if($cbSamples.Count -lt 4){ $cbSamples.Add('页面 '+$f.Name+' 找不到对应条目（name='+$nm+'）') }; continue }
+  $e=$entryByName[$nm]
+  $closed=($e.lic -eq 'Proprietary')
+  foreach($m in [regex]::Matches($t,'https://github\.com/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)')){
+    # 字符类里有小数点，clone 形式会把 .git 一起吃进来，先剥掉再比对
+    $repo=([string]$m.Groups[1].Value) -replace '\.git$',''
+    if($closed -or -not $allow.ContainsKey($repo)){
+      $ghBad++; if($cbSamples.Count -lt 8){ $cbSamples.Add($f.Name+' 发出不在白名单的 GitHub 地址 '+$repo) }
+    }
+  }
+  foreach($m in [regex]::Matches($t,'<code translate="no">git clone (\S+)</code>')){
+    $u=$m.Groups[1].Value
+    $gm=[regex]::Match($u,'github\.com/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)\.git$')
+    if($gm.Success){
+      if($gm.Groups[1].Value -ne [string]$e.repo){ $cloneBad++; if($cbSamples.Count -lt 8){ $cbSamples.Add($f.Name+' 的 clone 是 '+$gm.Groups[1].Value+'，条目 repo 是 '+$e.repo) } }
+    }elseif($u -notmatch $realUp){
+      $cloneBad++; if($cbSamples.Count -lt 8){ $cbSamples.Add($f.Name+' 的 clone 上游不在白名单：'+$u) }
+    }
+  }
+  if([regex]::Match($t,'<span class="stars">★').Success){ $chipCount++ }
+  $wantStar=(-not $closed) -and $e.repo -and $e.repo -match $ghForm -and $starMap.ContainsKey([string]$e.repo) -and [int]$starMap[[string]$e.repo] -gt 0
+  if($wantStar){ $chipWant++ }
+}
+if($ghBad){ $fail.Add("$ghBad 处 GitHub 链接不在白名单（闭源对照条目不应出现任何 GitHub 地址），例：$($cbSamples -join '; ')") }
+if($cloneBad){ $fail.Add("$cloneBad 处 git clone 地址与条目 repo 不一致或上游不在白名单，例：$($cbSamples -join '; ')") }
+if($chipCount -ne $chipWant){ $fail.Add("工具页星标 chip $chipCount 个，按前端口径应有 $chipWant 个（口径又漂了）") }
+if(-not $ghBad -and -not $cloneBad -and $chipCount -eq $chipWant){
+  "下载区口径: 0 处越界 GitHub 链接、0 处不一致 clone，星标 chip $chipCount 个与前端规则一致"
+}
+
 if($fail.Count){
   ''
   '❌ 自检未通过：'
