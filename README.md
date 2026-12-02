@@ -8,7 +8,7 @@
 - 分类：8 大类（开发 / AI / 设计 / 系统 / 效率 / 网络 / 媒体 / 自托管）
 - 部署：GitHub Pages（仓库 `mayuanqingqbp/mayuanqingqbp.github.io`，`main` 分支发布，自定义域名 kaibang.net）
 - 线上实测（2026-11-30 22:0x）：工具页 500、分类页 8、指南页 11、`sitemap.xml` 522 条 URL、
-  工具图标 390 个 128px WebP（PNG 已全删）、`sw.js` CACHE=`kaibang-v2-9a69a7e9cac5`、仓库跟踪文件 973
+  工具图标 390 个高清 WebP（12-02 起 200~460px 混合、3,541,094B；PNG 已全删）、`sw.js` CACHE=`kaibang-v2-eb1652d4412f`、仓库跟踪文件 976
 - ⚠ Pages 不支持自定义响应头：线上**没有任何 CSP**（实测 `/_headers` 返回 404、`/_redirects` 只当普通文件返回不执行），
   缓存头也只有 GitHub 固定的 `Cache-Control: max-age=600`（HTML 与 JS/字体/图标一样，`netlify.toml` 里的分级缓存在 Pages 上不生效）。
   仓库里的 CSP 管线本身还在跑：`build-static.ps1` 把 CSP 写进
