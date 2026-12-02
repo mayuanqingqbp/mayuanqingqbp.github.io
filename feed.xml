@@ -6,8 +6,8 @@
     <atom:link href="https://kaibang.net/feed.xml" rel="self" type="application/rss+xml"/>
     <description>500 个人工精选的开源/免费工具，按 8 大类整理，每个工具都有独立介绍页。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 02 Dec 2026 02:27:53 GMT</lastBuildDate>
-    <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+    <lastBuildDate>Wed, 02 Dec 2026 05:41:04 GMT</lastBuildDate>
+    <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <generator>kaibang gen-feed.mjs</generator>
     <item>
@@ -24,7 +24,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vs-code.html</guid>
       <category>开发工具</category>
       <description>微软开源的代码编辑器，插件市场庞大，主流语言都能覆盖。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Neovim</title>
@@ -32,7 +32,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/neovim.html</guid>
       <category>开发工具</category>
       <description>Vim 的深度重构分支，配置改用 Lua，插件系统更现代。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Zed</title>
@@ -40,7 +40,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/zed.html</guid>
       <category>开发工具</category>
       <description>Rust 编写的高性能编辑器，多人多光标协作是原生能力。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>fzf</title>
@@ -48,7 +48,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/fzf.html</guid>
       <category>开发工具</category>
       <description>命令行模糊查找器，列表、文件、历史记录都能秒筛。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ripgrep</title>
@@ -56,7 +56,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ripgrep.html</guid>
       <category>开发工具</category>
       <description>递归搜索文件，比 grep 快得多，默认尊重 .gitignore。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Nushell</title>
@@ -64,7 +64,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nushell.html</guid>
       <category>开发工具</category>
       <description>以结构化数据为核心的现代 shell，管道里直接操作表格对象。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Lazygit</title>
@@ -72,7 +72,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lazygit.html</guid>
       <category>开发工具</category>
       <description>终端里的 Git TUI，提交、变基这些操作按键就完成。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Ruff</title>
@@ -80,7 +80,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ruff.html</guid>
       <category>开发工具</category>
       <description>Python 代码检查与格式化，Rust 实现，跑一遍毫秒级。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Bun</title>
@@ -88,7 +88,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/bun.html</guid>
       <category>开发工具</category>
       <description>JavaScript 运行时、打包器、包管理器三合一，速度很快。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>OBS Studio</title>
@@ -96,7 +96,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/obs-studio.html</guid>
       <category>媒体与娱乐</category>
       <description>开源免费的录屏与直播推流软件，跨平台。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Ollama</title>
@@ -104,7 +104,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ollama.html</guid>
       <category>AI 与数据</category>
       <description>本机一条命令跑开源大模型（Llama、Mistral 等），可离线。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>vLLM</title>
@@ -112,7 +112,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vllm.html</guid>
       <category>AI 与数据</category>
       <description>高吞吐 LLM 推理服务平台，PagedAttention 明显提速。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LangChain</title>
@@ -120,7 +120,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/langchain.html</guid>
       <category>AI 与数据</category>
       <description>搭建大模型应用的框架与工具集，把模型、数据、工具串起来。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Whisper</title>
@@ -128,7 +128,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/whisper.html</guid>
       <category>AI 与数据</category>
       <description>OpenAI 开源的语音识别模型，多语言转写抗噪稳。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>HandBrake</title>
@@ -136,7 +136,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/handbrake.html</guid>
       <category>媒体与娱乐</category>
       <description>开源视频转码器，常见视频格式都能转成通用格式。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Transformers</title>
@@ -144,7 +144,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/transformers.html</guid>
       <category>AI 与数据</category>
       <description>Hugging Face 模型库，一行代码加载数千个预训练模型。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ComfyUI</title>
@@ -152,7 +152,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/comfyui.html</guid>
       <category>AI 与数据</category>
       <description>节点工作流的扩散模型界面，生成流程可视化、好扩展。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LocalAI</title>
@@ -160,7 +160,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/localai.html</guid>
       <category>AI 与数据</category>
       <description>本地跑 AI 模型的运行时，接口兼容 OpenAI API。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Penpot</title>
@@ -168,7 +168,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/penpot.html</guid>
       <category>设计与创意</category>
       <description>开源在线协作设计工具，Figma 的开源替代，支持实时协作。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Excalidraw</title>
@@ -176,7 +176,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/excalidraw.html</guid>
       <category>设计与创意</category>
       <description>手绘风在线白板，画草图、流程图、示意图都顺手。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Gouache</title>
@@ -184,7 +184,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gouache.html</guid>
       <category>设计与创意</category>
       <description>开源矢量图形编辑器，做 UI 和品牌设计用。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>GIMP</title>
@@ -192,7 +192,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gimp.html</guid>
       <category>设计与创意</category>
       <description>开源位图图像编辑器，图层蒙版俱全，Photoshop 的替代。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Inkscape</title>
@@ -200,7 +200,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/inkscape.html</guid>
       <category>设计与创意</category>
       <description>开源 SVG 矢量编辑器，各类矢量图形都能建能改。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Blender</title>
@@ -208,7 +208,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/blender.html</guid>
       <category>设计与创意</category>
       <description>开源 3D 套件：建模、动画、渲染、视频剪辑全包。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Homebrew</title>
@@ -216,7 +216,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/homebrew.html</guid>
       <category>系统工具</category>
       <description>macOS 上的包管理器（Linux 也行），brew 一条命令装软件。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Syncthing</title>
@@ -224,7 +224,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/syncthing.html</guid>
       <category>自托管/NAS</category>
       <description>开源跨设备文件同步，点对点传输，不经云端中转。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Tailscale</title>
@@ -232,7 +232,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/tailscale.html</guid>
       <category>网络与安全</category>
       <description>基于 WireGuard 的零配置组网，把设备连成私有网络。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Caddy</title>
@@ -240,7 +240,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/caddy.html</guid>
       <category>自托管/NAS</category>
       <description>零配置的现代 Web 服务器，HTTPS 证书自动签发续期。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Ansible</title>
@@ -248,7 +248,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ansible.html</guid>
       <category>系统工具</category>
       <description>走 SSH 的无代理运维自动化，配置写成代码。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Htop</title>
@@ -256,7 +256,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/htop.html</guid>
       <category>系统工具</category>
       <description>交互式进程监视器，比 top 直观，CPU、内存实时可见。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Yazi</title>
@@ -264,7 +264,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/yazi.html</guid>
       <category>系统工具</category>
       <description>Rust 写的终端文件管理器，预览快，还能装插件。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Nmap</title>
@@ -272,7 +272,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nmap.html</guid>
       <category>网络与安全</category>
       <description>网络探测与安全扫描：端口扫描、服务识别。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Tmux</title>
@@ -280,7 +280,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/tmux.html</guid>
       <category>开发工具</category>
       <description>终端复用器：一个窗口多会话，能分屏，任务不掉线。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>pnpm</title>
@@ -288,7 +288,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/pnpm.html</guid>
       <category>开发工具</category>
       <description>快且省磁盘的 JS 包管理器，靠硬链接和内容寻址存储。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Deno</title>
@@ -296,7 +296,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/deno.html</guid>
       <category>开发工具</category>
       <description>现代 JS/TS 运行时：零配置，工具链内置，带权限模型。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>esbuild</title>
@@ -304,7 +304,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/esbuild.html</guid>
       <category>开发工具</category>
       <description>Go 写的 JS / TS 打包器与转译器，快一个数量级。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Astro</title>
@@ -312,7 +312,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/astro.html</guid>
       <category>开发工具</category>
       <description>面向内容站点的 Web 框架，默认零 JS，UI 框架可混用。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Llama.cpp</title>
@@ -320,7 +320,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/llama-cpp.html</guid>
       <category>AI 与数据</category>
       <description>纯 C/C++ 的大模型推理，CPU、轻量硬件也能跑。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Qdrant</title>
@@ -328,7 +328,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/qdrant.html</guid>
       <category>AI 与数据</category>
       <description>高性能向量数据库，语义搜索与 RAG 的底座。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Diffusers</title>
@@ -336,7 +336,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/diffusers.html</guid>
       <category>AI 与数据</category>
       <description>Hugging Face 扩散模型库，统一 API 做图像视频生成。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Gradio</title>
@@ -344,7 +344,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gradio.html</guid>
       <category>AI 与数据</category>
       <description>几行 Python 给 ML 模型套一个 Web 界面。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Krita</title>
@@ -352,7 +352,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/krita.html</guid>
       <category>设计与创意</category>
       <description>开源数字绘画软件，笔刷引擎专业，带动画功能。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Kdenlive</title>
@@ -360,7 +360,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/kdenlive.html</guid>
       <category>设计与创意</category>
       <description>开源非线性视频剪辑：多轨、滤镜、关键帧动画。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>draw.io</title>
@@ -368,7 +368,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/draw-io.html</guid>
       <category>设计与创意</category>
       <description>免费在线图表与流程图工具，支持 diagram-as-code，可自托管。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Docker</title>
@@ -376,7 +376,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/docker.html</guid>
       <category>自托管/NAS</category>
       <description>容器引擎，应用连环境打包成镜像，到哪跑都一样。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Kubernetes</title>
@@ -384,7 +384,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/kubernetes.html</guid>
       <category>自托管/NAS</category>
       <description>容器编排平台：自动部署、扩缩容、故障自愈。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Prometheus</title>
@@ -392,7 +392,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/prometheus.html</guid>
       <category>自托管/NAS</category>
       <description>监控系统：时序库加 PromQL 查询，配告警。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Grafana</title>
@@ -400,7 +400,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/grafana.html</guid>
       <category>自托管/NAS</category>
       <description>开源可视化仪表盘，数据源接一大片。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Restic</title>
@@ -408,7 +408,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/restic.html</guid>
       <category>自托管/NAS</category>
       <description>加密去重增量备份，云端本地后端都收。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Uptime Kuma</title>
@@ -416,7 +416,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/uptime-kuma.html</guid>
       <category>自托管/NAS</category>
       <description>自托管站点监控，状态页加多渠道告警。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Joplin</title>
@@ -424,7 +424,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/joplin.html</guid>
       <category>效率与办公</category>
       <description>开源笔记与待办应用，端到端加密同步，全平台。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Bitwarden</title>
@@ -432,7 +432,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/bitwarden.html</guid>
       <category>网络与安全</category>
       <description>开源密码管理器，服务器可自托管，全平台同步。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>VLC</title>
@@ -440,7 +440,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vlc.html</guid>
       <category>媒体与娱乐</category>
       <description>开源媒体播放器，常见音视频格式基本都能直接播。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>mpv</title>
@@ -448,7 +448,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mpv.html</guid>
       <category>媒体与娱乐</category>
       <description>命令行驱动的高性能播放器，画质好、占用低。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Jellyfin</title>
@@ -456,7 +456,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/jellyfin.html</guid>
       <category>自托管/NAS</category>
       <description>开源家庭媒体服务器，自建一套流媒体。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Nextcloud</title>
@@ -464,7 +464,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nextcloud.html</guid>
       <category>自托管/NAS</category>
       <description>自托管网盘与协作平台，Google Drive 的开源替代。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>DBeaver</title>
@@ -472,7 +472,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/dbeaver.html</guid>
       <category>开发工具</category>
       <description>开源通用数据库客户端，几十种数据库都能连。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Wireshark</title>
@@ -480,7 +480,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/wireshark.html</guid>
       <category>网络与安全</category>
       <description>业界标准的网络抓包分析器，逐包排查问题。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>OPNsense</title>
@@ -488,7 +488,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/opnsense.html</guid>
       <category>网络与安全</category>
       <description>FreeBSD 上的开源防火墙与路由器，网络边界防护。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Bruno</title>
@@ -496,7 +496,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/bruno.html</guid>
       <category>开发工具</category>
       <description>开源 API 测试客户端，Git 友好，Postman 的替代。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Metabase</title>
@@ -504,7 +504,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/metabase.html</guid>
       <category>AI 与数据</category>
       <description>开源 BI 平台，不懂 SQL 的业务人员也能自助查数。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Stable Diffusion WebUI</title>
@@ -512,7 +512,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/stable-diffusion-webui.html</guid>
       <category>AI 与数据</category>
       <description>Stable Diffusion 的图形化文生图界面，本地 AI 绘画主力。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Git</title>
@@ -520,7 +520,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/git.html</guid>
       <category>开发工具</category>
       <description>分布式版本控制，软件协作的事实标准。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Python</title>
@@ -528,7 +528,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/python.html</guid>
       <category>开发工具</category>
       <description>通用编程语言，语法好读，脚本到 AI 都能写。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Node.js</title>
@@ -536,7 +536,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/node-js.html</guid>
       <category>开发工具</category>
       <description>V8 驱动的 JavaScript 运行时，JS 能跑服务器了。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>npm</title>
@@ -544,7 +544,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/npm.html</guid>
       <category>开发工具</category>
       <description>Node.js 自带包管理器，全球最大软件注册表。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Rust</title>
@@ -552,7 +552,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/rust.html</guid>
       <category>开发工具</category>
       <description>系统级语言，内存安全和性能都过硬。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Go</title>
@@ -560,7 +560,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/go.html</guid>
       <category>开发工具</category>
       <description>谷歌出品，简单高效，云原生时代的基石。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>PostgreSQL</title>
@@ -568,7 +568,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/postgresql.html</guid>
       <category>开发工具</category>
       <description>老牌开源关系数据库，守标准、够可靠。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>MySQL</title>
@@ -576,7 +576,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mysql.html</guid>
       <category>开发工具</category>
       <description>部署量最大的开源关系数据库，Web 后端基石。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Redis</title>
@@ -584,7 +584,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/redis.html</guid>
       <category>开发工具</category>
       <description>内存键值存储，做缓存、存会话常选它。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>MongoDB</title>
@@ -592,7 +592,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mongodb.html</guid>
       <category>开发工具</category>
       <description>文档数据库，schema 灵活，能水平扩。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>SQLite</title>
@@ -600,7 +600,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/sqlite.html</guid>
       <category>开发工具</category>
       <description>嵌入式关系数据库，一个文件就是一个库。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Jupyter Notebook</title>
@@ -608,7 +608,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/jupyter-notebook.html</guid>
       <category>开发工具</category>
       <description>交互式计算笔记本，数据科学的标准工作台。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Vite</title>
@@ -616,7 +616,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vite.html</guid>
       <category>开发工具</category>
       <description>前端构建工具，开发时热更新是秒级的。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Webpack</title>
@@ -624,7 +624,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/webpack.html</guid>
       <category>开发工具</category>
       <description>模块打包器，前端工程的老牌底座。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Jest</title>
@@ -632,7 +632,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/jest.html</guid>
       <category>开发工具</category>
       <description>Facebook 的 JavaScript 测试框架，装完就能写测试。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Playwright</title>
@@ -640,7 +640,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/playwright.html</guid>
       <category>开发工具</category>
       <description>微软的端到端浏览器自动化框架。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>TypeScript</title>
@@ -648,7 +648,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/typescript.html</guid>
       <category>开发工具</category>
       <description>JS 超集，静态类型托住大型项目。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>GraphQL</title>
@@ -656,7 +656,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/graphql.html</guid>
       <category>开发工具</category>
       <description>API 查询语言，客户端要什么字段拿什么。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Vim</title>
@@ -664,7 +664,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vim.html</guid>
       <category>开发工具</category>
       <description>经典模态编辑器，键盘流效率标杆。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Emacs</title>
@@ -672,7 +672,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/emacs.html</guid>
       <category>开发工具</category>
       <description>可扩展编辑器，号称能编程的操作系统。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Docker Compose</title>
@@ -680,7 +680,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/docker-compose.html</guid>
       <category>开发工具</category>
       <description>一个 YAML 定义并跑起多容器应用。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Jenkins</title>
@@ -688,7 +688,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/jenkins.html</guid>
       <category>开发工具</category>
       <description>老牌 CI/CD 服务器，插件多到数不过来。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>GitLab CE</title>
@@ -696,7 +696,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gitlab-ce.html</guid>
       <category>开发工具</category>
       <description>DevOps 一体化平台，从代码托管管到部署。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Gradle</title>
@@ -704,7 +704,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gradle.html</guid>
       <category>开发工具</category>
       <description>Java/Android 构建工具，Kotlin DSL 顺手。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Maven</title>
@@ -712,7 +712,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/maven.html</guid>
       <category>开发工具</category>
       <description>Java 构建与依赖管理，约定优于配置。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Poetry</title>
@@ -720,7 +720,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/poetry.html</guid>
       <category>开发工具</category>
       <description>Python 包与依赖管理，poetry.lock 保可复现。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Pandoc</title>
@@ -728,7 +728,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/pandoc.html</guid>
       <category>开发工具</category>
       <description>文档转换器，Markdown 变 PDF、DOCX 都行。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Helix</title>
@@ -736,7 +736,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/helix.html</guid>
       <category>开发工具</category>
       <description>现代模态编辑器，LSP 和 Tree-sitter 内置。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Zsh</title>
@@ -744,7 +744,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/zsh.html</guid>
       <category>开发工具</category>
       <description>增强型 Unix shell，Oh-My-Zsh 生态繁荣。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Bash</title>
@@ -752,7 +752,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/bash.html</guid>
       <category>开发工具</category>
       <description>Unix 事实标准 shell，自动化脚本基石。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Make</title>
@@ -760,7 +760,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/make.html</guid>
       <category>开发工具</category>
       <description>经典构建工具，Makefile 写依赖和目标。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>CMake</title>
@@ -768,7 +768,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/cmake.html</guid>
       <category>开发工具</category>
       <description>跨平台构建生成器，出 Make/Ninja/VS 工程。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Cargo</title>
@@ -776,7 +776,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/cargo.html</guid>
       <category>开发工具</category>
       <description>Rust 官方构建与包管理，Cargo.toml 管到底。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Yarn</title>
@@ -784,7 +784,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/yarn.html</guid>
       <category>开发工具</category>
       <description>Facebook 做的 JavaScript 包管理器。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Babel</title>
@@ -792,7 +792,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/babel.html</guid>
       <category>开发工具</category>
       <description>JS 编译器，新语法转成旧环境能跑的。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ESLint</title>
@@ -800,7 +800,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/eslint.html</guid>
       <category>开发工具</category>
       <description>JS/TS 代码检查，统一团队代码风格。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Prettier</title>
@@ -808,7 +808,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/prettier.html</guid>
       <category>开发工具</category>
       <description>代码格式化，格式之争到它为止。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Vitest</title>
@@ -816,7 +816,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vitest.html</guid>
       <category>开发工具</category>
       <description>Vite 团队的单元测试框架，快且现代。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Gatsby</title>
@@ -824,7 +824,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gatsby.html</guid>
       <category>开发工具</category>
       <description>React 静态站点框架，内容靠 GraphQL 拉。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Next.js</title>
@@ -832,7 +832,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/next-js.html</guid>
       <category>开发工具</category>
       <description>React 全栈框架，SSR/SSG/ISR 一应俱全。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Dify</title>
@@ -840,7 +840,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/dify.html</guid>
       <category>AI 与数据</category>
       <description>LLM 应用开发平台，可视化编排带 RAG。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Flowise</title>
@@ -848,7 +848,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/flowise.html</guid>
       <category>AI 与数据</category>
       <description>拖拽搭 LLM 流，可视化拼 AI 应用。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>n8n</title>
@@ -856,7 +856,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/n8n.html</guid>
       <category>AI 与数据</category>
       <description>可自托管的工作流自动化平台，AI 节点多。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Replicate</title>
@@ -864,7 +864,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/replicate.html</guid>
       <category>AI 与数据</category>
       <description>托管模型推理平台，一个 API 调各家模型。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Modal</title>
@@ -872,7 +872,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/modal.html</guid>
       <category>AI 与数据</category>
       <description>云端 AI 计算平台，Serverless 跑 GPU 任务。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Weights &amp; Biases</title>
@@ -880,7 +880,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/weights-biases.html</guid>
       <category>AI 与数据</category>
       <description>ML 实验跟踪与模型管理工具，团队常用。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>MLflow</title>
@@ -888,7 +888,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mlflow.html</guid>
       <category>AI 与数据</category>
       <description>ML 生命周期管理框架，开源可自托管。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>DVC</title>
@@ -896,7 +896,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/dvc.html</guid>
       <category>AI 与数据</category>
       <description>数据版本控制工具，给数据集上 Git。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LangSmith</title>
@@ -904,7 +904,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/langsmith.html</guid>
       <category>AI 与数据</category>
       <description>LangChain 的 LLM 应用可观测与评估平台。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Langfuse</title>
@@ -912,7 +912,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/langfuse.html</guid>
       <category>AI 与数据</category>
       <description>开源 LLM 可观测平台，追踪加评估。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Helicone</title>
@@ -920,7 +920,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/helicone.html</guid>
       <category>AI 与数据</category>
       <description>LLM API 网关与可观测，成本统一监控。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LiteLLM</title>
@@ -928,7 +928,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/litellm.html</guid>
       <category>AI 与数据</category>
       <description>统一 LLM API 网关，一个接口调上百家模型。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>OpenRouter</title>
@@ -936,7 +936,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/openrouter.html</guid>
       <category>AI 与数据</category>
       <description>聚合 LLM API，一个 key 调用各家模型。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Ray</title>
@@ -944,7 +944,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ray.html</guid>
       <category>AI 与数据</category>
       <description>分布式计算框架，ML 训练与推理的引擎。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Baseten</title>
@@ -952,7 +952,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/baseten.html</guid>
       <category>AI 与数据</category>
       <description>模型推理部署平台，托管 GPU 推理服务。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Together AI</title>
@@ -960,7 +960,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/together-ai.html</guid>
       <category>AI 与数据</category>
       <description>开源模型推理云，托管开源 LLM。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Anyscale</title>
@@ -968,7 +968,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/anyscale.html</guid>
       <category>AI 与数据</category>
       <description>Ray 云平台，分布式 ML 托管服务。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Lightning AI</title>
@@ -976,7 +976,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lightning-ai.html</guid>
       <category>AI 与数据</category>
       <description>PyTorch Lightning 生态，训练框架与云。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>BentoML</title>
@@ -984,7 +984,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/bentoml.html</guid>
       <category>AI 与数据</category>
       <description>模型服务框架，把 ML 模型打包成 API。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>DeepEval</title>
@@ -992,7 +992,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/deepeval.html</guid>
       <category>AI 与数据</category>
       <description>LLM 评估框架，像 pytest 那样测 LLM。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Ragas</title>
@@ -1000,7 +1000,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ragas.html</guid>
       <category>AI 与数据</category>
       <description>RAG 应用评估框架，专测检索增强质量。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Braintrust</title>
@@ -1008,7 +1008,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/braintrust.html</guid>
       <category>AI 与数据</category>
       <description>LLM 评估与实验平台，提示模型放一起比。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Humanloop</title>
@@ -1016,7 +1016,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/humanloop.html</guid>
       <category>AI 与数据</category>
       <description>LLM 应用开发评估平台，提示能版本化。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Phoenix</title>
@@ -1024,7 +1024,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/phoenix.html</guid>
       <category>AI 与数据</category>
       <description>Arize 的 LLM 可观测与评估平台，开源。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>TruLens</title>
@@ -1032,7 +1032,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/trulens.html</guid>
       <category>AI 与数据</category>
       <description>给 LLM 输出打分的评估框架，靠反馈函数。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Giskard</title>
@@ -1040,7 +1040,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/giskard.html</guid>
       <category>AI 与数据</category>
       <description>给 ML 和 LLM 做安全测试，专找模型漏洞。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>PromptLayer</title>
@@ -1048,7 +1048,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/promptlayer.html</guid>
       <category>AI 与数据</category>
       <description>给 LLM 提示做版本管理的观测平台。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Galileo</title>
@@ -1056,7 +1056,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/galileo.html</guid>
       <category>AI 与数据</category>
       <description>生产环境 LLM 应用的评估与监控。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Patronus AI</title>
@@ -1064,7 +1064,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/patronus-ai.html</guid>
       <category>AI 与数据</category>
       <description>LLM 输出质量与安全的专业评估。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Haystack</title>
@@ -1072,7 +1072,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/haystack.html</guid>
       <category>AI 与数据</category>
       <description>开源 RAG 框架，拼管道做搜索问答。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Cohere</title>
@@ -1080,7 +1080,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/cohere.html</guid>
       <category>AI 与数据</category>
       <description>主打企业市场的 LLM API，RAG 与嵌入见长。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Mistral</title>
@@ -1088,7 +1088,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mistral.html</guid>
       <category>AI 与数据</category>
       <description>欧洲来的开源大模型，Mistral 系列。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Llama</title>
@@ -1096,7 +1096,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/llama.html</guid>
       <category>AI 与数据</category>
       <description>Meta 的开源大模型系列，Llama 2/3。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Gemini</title>
@@ -1104,7 +1104,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gemini.html</guid>
       <category>AI 与数据</category>
       <description>Google 的多模态 LLM 系列。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>DeepSeek</title>
@@ -1112,7 +1112,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/deepseek.html</guid>
       <category>AI 与数据</category>
       <description>中国公司的开源大模型，性价比高。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Figma</title>
@@ -1120,7 +1120,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/figma.html</guid>
       <category>设计与创意</category>
       <description>浏览器里跑的设计工具，多人同时编辑。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Sketch</title>
@@ -1128,7 +1128,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/sketch.html</guid>
       <category>设计与创意</category>
       <description>macOS 老牌界面设计工具，矢量编辑。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Adobe XD</title>
@@ -1136,7 +1136,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/adobe-xd.html</guid>
       <category>设计与创意</category>
       <description>Adobe 家的界面设计与原型工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Canva</title>
@@ -1144,7 +1144,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/canva.html</guid>
       <category>设计与创意</category>
       <description>在线平面设计，模板多，不用设计功底。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Framer</title>
@@ -1152,7 +1152,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/framer.html</guid>
       <category>设计与创意</category>
       <description>React 驱动，设计完直接发布成网站。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Webflow</title>
@@ -1160,7 +1160,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/webflow.html</guid>
       <category>设计与创意</category>
       <description>可视化建站，设计界面直接生成网站。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Miro</title>
@@ -1168,7 +1168,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/miro.html</guid>
       <category>设计与创意</category>
       <description>在线白板，远程团队画图开会。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Whimsical</title>
@@ -1176,7 +1176,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/whimsical.html</guid>
       <category>设计与创意</category>
       <description>轻量在线工具，流程图线框图快速出。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>FigJam</title>
@@ -1184,7 +1184,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/figjam.html</guid>
       <category>设计与创意</category>
       <description>Figma 家的白板，头脑风暴专用。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Affinity Designer</title>
@@ -1192,7 +1192,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/affinity-designer.html</guid>
       <category>设计与创意</category>
       <description>Serif 的矢量设计软件，一次买断。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Affinity Photo</title>
@@ -1200,7 +1200,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/affinity-photo.html</guid>
       <category>设计与创意</category>
       <description>Serif 的位图编辑，一次买断。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Affinity Publisher</title>
@@ -1208,7 +1208,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/affinity-publisher.html</guid>
       <category>设计与创意</category>
       <description>Serif 的排版软件，一次买断。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Adobe Illustrator</title>
@@ -1216,7 +1216,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/adobe-illustrator.html</guid>
       <category>设计与创意</category>
       <description>矢量图形设计的老资格，行业标准。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Adobe Photoshop</title>
@@ -1224,7 +1224,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/adobe-photoshop.html</guid>
       <category>设计与创意</category>
       <description>位图图像处理的标准，摄影设计都离不开。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Adobe InDesign</title>
@@ -1232,7 +1232,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/adobe-indesign.html</guid>
       <category>设计与创意</category>
       <description>排版行业标准，书籍杂志报纸宣传册。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Adobe Lightroom</title>
@@ -1240,7 +1240,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/adobe-lightroom.html</guid>
       <category>设计与创意</category>
       <description>摄影师的照片管理与 RAW 调色。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Procreate</title>
@@ -1248,7 +1248,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/procreate.html</guid>
       <category>设计与创意</category>
       <description>iPad 上的专业绘画应用。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Adobe After Effects</title>
@@ -1256,7 +1256,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/adobe-after-effects.html</guid>
       <category>设计与创意</category>
       <description>动效与视频特效的行业标准。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Adobe Acrobat</title>
@@ -1264,7 +1264,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/adobe-acrobat.html</guid>
       <category>设计与创意</category>
       <description>PDF 编辑、转换与签名的标准工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Jira</title>
@@ -1272,7 +1272,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/jira.html</guid>
       <category>效率与办公</category>
       <description>Atlassian 的项目跟踪，敏捷标配。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Linear</title>
@@ -1280,7 +1280,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/linear.html</guid>
       <category>效率与办公</category>
       <description>主打速度和设计感的现代项目管理。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Notion</title>
@@ -1288,7 +1288,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/notion.html</guid>
       <category>效率与办公</category>
       <description>笔记、文档、数据库、项目管理拼一处。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ClickUp</title>
@@ -1296,7 +1296,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/clickup.html</guid>
       <category>效率与办公</category>
       <description>任务、文档、目标、聊天塞进一个应用。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Asana</title>
@@ -1304,7 +1304,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/asana.html</guid>
       <category>效率与办公</category>
       <description>任务与项目管理，谁在干什么一目了然。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Monday.com</title>
@@ -1312,7 +1312,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/monday-com.html</guid>
       <category>效率与办公</category>
       <description>彩色表格管项目，工作流拖出来就行。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Trello</title>
@@ -1320,7 +1320,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/trello.html</guid>
       <category>效率与办公</category>
       <description>看板管理入门款，卡片拖来拖去。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Basecamp</title>
@@ -1328,7 +1328,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/basecamp.html</guid>
       <category>效率与办公</category>
       <description>37signals 出品，反复杂的项目管理。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Airtable</title>
@@ -1336,7 +1336,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/airtable.html</guid>
       <category>效率与办公</category>
       <description>表格的外表，数据库的内核。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Confluence</title>
@@ -1344,7 +1344,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/confluence.html</guid>
       <category>效率与办公</category>
       <description>Atlassian 家的团队知识库与维基。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Slack</title>
@@ -1352,7 +1352,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/slack.html</guid>
       <category>效率与办公</category>
       <description>团队沟通靠频道，集成一大堆。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Microsoft Teams</title>
@@ -1360,7 +1360,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/microsoft-teams.html</guid>
       <category>效率与办公</category>
       <description>微软的办公协作平台，聊天会议文件一体。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Zoom</title>
@@ -1368,7 +1368,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/zoom.html</guid>
       <category>效率与办公</category>
       <description>视频会议与网络研讨会，稳定是招牌。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Loom</title>
@@ -1376,7 +1376,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/loom.html</guid>
       <category>效率与办公</category>
       <description>录一段屏幕视频代替开会讲解。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Google Workspace</title>
@@ -1384,7 +1384,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/google-workspace.html</guid>
       <category>效率与办公</category>
       <description>Gmail、Docs、Drive 的云端办公全家桶。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Microsoft 365</title>
@@ -1392,7 +1392,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/microsoft-365.html</guid>
       <category>效率与办公</category>
       <description>Word、Excel、PPT，办公套件的默认项。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Todoist</title>
@@ -1400,7 +1400,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/todoist.html</guid>
       <category>效率与办公</category>
       <description>待办清单，打个句子它就懂日期优先级。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Tally</title>
@@ -1408,7 +1408,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/tally.html</guid>
       <category>效率与办公</category>
       <description>无代码做表单问卷，够用就好。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Nginx</title>
@@ -1416,7 +1416,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nginx.html</guid>
       <category>系统工具</category>
       <description>高并发 Web 服务器兼反向代理。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Apache</title>
@@ -1424,7 +1424,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/apache.html</guid>
       <category>系统工具</category>
       <description>老牌 Web 服务器，模块化配置。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Elasticsearch</title>
@@ -1432,7 +1432,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/elasticsearch.html</guid>
       <category>系统工具</category>
       <description>分布式全文搜索与分析引擎。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Kafka</title>
@@ -1440,7 +1440,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/kafka.html</guid>
       <category>系统工具</category>
       <description>高吞吐的事件流平台，数据管道标配。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>RabbitMQ</title>
@@ -1448,7 +1448,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/rabbitmq.html</guid>
       <category>系统工具</category>
       <description>AMQP 消息队列，模式多，成熟。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>systemd</title>
@@ -1456,7 +1456,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/systemd.html</guid>
       <category>系统工具</category>
       <description>Linux 的 init，服务日志一把抓。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>OpenSSH</title>
@@ -1464,7 +1464,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/openssh.html</guid>
       <category>系统工具</category>
       <description>SSH 的开源实现，远程登录与传输。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>nftables</title>
@@ -1472,7 +1472,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nftables.html</guid>
       <category>系统工具</category>
       <description>iptables 的现代替代，配置更利落。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>firewalld</title>
@@ -1480,7 +1480,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/firewalld.html</guid>
       <category>系统工具</category>
       <description>动态调规则的 Linux 防火墙守护。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>journald</title>
@@ -1488,7 +1488,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/journald.html</guid>
       <category>系统工具</category>
       <description>systemd 的日志系统，存的是二进制。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>curl</title>
@@ -1496,7 +1496,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/curl.html</guid>
       <category>网络与安全</category>
       <description>命令行进网络取数据，协议一大把。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>wget</title>
@@ -1504,7 +1504,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/wget.html</guid>
       <category>网络与安全</category>
       <description>命令行下载，断点续传，还能整站镜像。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>netcat</title>
@@ -1512,7 +1512,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/netcat.html</guid>
       <category>网络与安全</category>
       <description>网络调试的瑞士军刀，端口收发都行。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ping</title>
@@ -1520,7 +1520,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ping.html</guid>
       <category>网络与安全</category>
       <description>网络通不通，先 ping 一下</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>traceroute</title>
@@ -1528,7 +1528,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/traceroute.html</guid>
       <category>网络与安全</category>
       <description>逐跳显示数据包走的路线与延迟。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>dig</title>
@@ -1536,7 +1536,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/dig.html</guid>
       <category>网络与安全</category>
       <description>DNS 查询工具，输出完整响应。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>tcpdump</title>
@@ -1544,7 +1544,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/tcpdump.html</guid>
       <category>网络与安全</category>
       <description>命令行抓包工具，网络协议分析。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>WireGuard</title>
@@ -1552,7 +1552,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/wireguard.html</guid>
       <category>网络与安全</category>
       <description>新一代 VPN 协议，内核态实现。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>OpenVPN</title>
@@ -1560,7 +1560,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/openvpn.html</guid>
       <category>网络与安全</category>
       <description>老牌企业级 VPN，远程访问常用。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>iperf3</title>
@@ -1568,7 +1568,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/iperf3.html</guid>
       <category>网络与安全</category>
       <description>网络带宽测试工具，TCP/UDP。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>nslookup</title>
@@ -1576,7 +1576,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nslookup.html</guid>
       <category>网络与安全</category>
       <description>DNS 查询命令，简单直接。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ip</title>
@@ -1584,7 +1584,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ip.html</guid>
       <category>网络与安全</category>
       <description>iproute2 的网络配置与监控命令。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>DaVinci Resolve</title>
@@ -1592,7 +1592,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/davinci-resolve.html</guid>
       <category>媒体与娱乐</category>
       <description>剪辑、调色、音频、特效一个软件做完。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Shotcut</title>
@@ -1600,7 +1600,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/shotcut.html</guid>
       <category>媒体与娱乐</category>
       <description>开源视频编辑器，跨平台。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ffmpeg</title>
@@ -1608,7 +1608,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ffmpeg.html</guid>
       <category>媒体与娱乐</category>
       <description>音视频处理瑞士军刀，命令行。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>GStreamer</title>
@@ -1616,7 +1616,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gstreamer.html</guid>
       <category>媒体与娱乐</category>
       <description>多媒体处理框架，流式管道。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>mp3gain</title>
@@ -1624,7 +1624,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mp3gain.html</guid>
       <category>媒体与娱乐</category>
       <description>音频响度归一化，批量处理。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ImageMagick</title>
@@ -1632,7 +1632,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/imagemagick.html</guid>
       <category>媒体与娱乐</category>
       <description>图像处理瑞士军刀，命令行。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>IINA</title>
@@ -1640,7 +1640,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/iina.html</guid>
       <category>媒体与娱乐</category>
       <description>macOS 现代视频播放器，基于 mpv。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Kodi</title>
@@ -1648,7 +1648,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/kodi.html</guid>
       <category>媒体与娱乐</category>
       <description>开源媒体中心，数字娱乐中枢。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Plex</title>
@@ -1656,7 +1656,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/plex.html</guid>
       <category>媒体与娱乐</category>
       <description>个人媒体服务器，多端播放。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Emby</title>
@@ -1664,7 +1664,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/emby.html</guid>
       <category>媒体与娱乐</category>
       <description>个人媒体服务器，Plex 替代。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Aegisub</title>
@@ -1672,7 +1672,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/aegisub.html</guid>
       <category>媒体与娱乐</category>
       <description>专业字幕编辑器，开源。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Subtitle Edit</title>
@@ -1680,7 +1680,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/subtitle-edit.html</guid>
       <category>媒体与娱乐</category>
       <description>字幕编辑与翻译工具，多语言。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Traefik</title>
@@ -1688,7 +1688,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/traefik.html</guid>
       <category>自托管/NAS</category>
       <description>云原生反向代理与负载均衡。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Gitea</title>
@@ -1696,7 +1696,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gitea.html</guid>
       <category>自托管/NAS</category>
       <description>轻量自托管 Git 平台，快速。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Forgejo</title>
@@ -1704,7 +1704,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/forgejo.html</guid>
       <category>自托管/NAS</category>
       <description>Gitea 社区分支，去中心化。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Gogs</title>
@@ -1712,7 +1712,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gogs.html</guid>
       <category>自托管/NAS</category>
       <description>简单自托管 Git 服务，自举。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>MinIO</title>
@@ -1720,7 +1720,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/minio.html</guid>
       <category>自托管/NAS</category>
       <description>高性能 S3 兼容对象存储。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Filebrowser</title>
@@ -1728,7 +1728,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/filebrowser.html</guid>
       <category>自托管/NAS</category>
       <description>轻量 Web 文件管理器，自托管。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Cloudreve</title>
@@ -1736,7 +1736,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/cloudreve.html</guid>
       <category>自托管/NAS</category>
       <description>自托管网盘，存储后端多种。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Harbor</title>
@@ -1744,7 +1744,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/harbor.html</guid>
       <category>自托管/NAS</category>
       <description>企业级容器镜像仓库，CNCF。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Rancher</title>
@@ -1752,7 +1752,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/rancher.html</guid>
       <category>自托管/NAS</category>
       <description>Kubernetes 管理平台，多集群。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Loki</title>
@@ -1760,7 +1760,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/loki.html</guid>
       <category>自托管/NAS</category>
       <description>轻量日志聚合系统，Grafana 出品。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Telegraf</title>
@@ -1768,7 +1768,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/telegraf.html</guid>
       <category>自托管/NAS</category>
       <description>轻量指标采集代理，InfluxData 维护。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Vault</title>
@@ -1776,7 +1776,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vault.html</guid>
       <category>自托管/NAS</category>
       <description>密钥与敏感数据管理，加密。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Consul</title>
@@ -1784,7 +1784,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/consul.html</guid>
       <category>自托管/NAS</category>
       <description>服务发现与配置管理，KV 存储。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>gum</title>
@@ -1792,7 +1792,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gum.html</guid>
       <category>开发工具</category>
       <description>命令行 UI 组件包，几条命令搭出交互界面。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>just</title>
@@ -1800,7 +1800,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/just.html</guid>
       <category>开发工具</category>
       <description>现代命令运行器，用 justfile 顶替 Makefile。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>glow</title>
@@ -1808,7 +1808,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/glow.html</guid>
       <category>开发工具</category>
       <description>终端里漂亮地渲染 Markdown，语法高亮、响应式布局。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>dust</title>
@@ -1816,7 +1816,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/dust.html</guid>
       <category>系统工具</category>
       <description>可视化磁盘占用分析，一眼看出哪些文件夹在吃硬盘。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>entr</title>
@@ -1824,7 +1824,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/entr.html</guid>
       <category>系统工具</category>
       <description>文件一变就自动执行命令，极简的文件监听器。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>lazydocker</title>
@@ -1832,7 +1832,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lazydocker.html</guid>
       <category>自托管/NAS</category>
       <description>终端里的 Docker TUI，容器、镜像、日志不离开终端。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>fastembed</title>
@@ -1840,7 +1840,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/fastembed.html</guid>
       <category>AI 与数据</category>
       <description>本地生成文本 / 图像嵌入向量，纯 CPU 可跑。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>txtai</title>
@@ -1848,7 +1848,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/txtai.html</guid>
       <category>AI 与数据</category>
       <description>嵌入、语义搜索与工作流框架，轻量可扩展。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Marp</title>
@@ -1856,7 +1856,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/marp.html</guid>
       <category>效率与办公</category>
       <description>用 Markdown 写幻灯片，导出 HTML / PDF / PPTX。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>tldraw</title>
@@ -1864,7 +1864,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/tldraw.html</guid>
       <category>设计与创意</category>
       <description>开源白板 SDK，搭建协作白板与绘图工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>bat</title>
@@ -1872,7 +1872,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/bat.html</guid>
       <category>开发工具</category>
       <description>长了翅膀的 cat，语法高亮、git 集成、带分页。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>fd</title>
@@ -1880,7 +1880,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/fd.html</guid>
       <category>开发工具</category>
       <description>简单、快速、友好的 find 替代品。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>zoxide</title>
@@ -1888,7 +1888,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/zoxide.html</guid>
       <category>开发工具</category>
       <description>跳转到你常用目录，更聪明的 cd。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>sd</title>
@@ -1896,7 +1896,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/sd.html</guid>
       <category>开发工具</category>
       <description>简单安全的 sed 替代品，语法更易读。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>procs</title>
@@ -1904,7 +1904,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/procs.html</guid>
       <category>开发工具</category>
       <description>现代的 ps 替代品，信息丰富、带树状视图。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>atuin</title>
@@ -1912,7 +1912,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/atuin.html</guid>
       <category>开发工具</category>
       <description>跨设备同步、可搜索的 shell 历史管理器。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>mise</title>
@@ -1920,7 +1920,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mise.html</guid>
       <category>开发工具</category>
       <description>替代 asdf / rbenv / nvm / pyenv 的版本管理器。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>lsd</title>
@@ -1928,7 +1928,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lsd.html</guid>
       <category>开发工具</category>
       <description>现代的 ls 替代品，彩色、图标、树状视图。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>tokei</title>
@@ -1936,7 +1936,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/tokei.html</guid>
       <category>开发工具</category>
       <description>统计各种语言的代码行数，简单快速。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>xh</title>
@@ -1944,7 +1944,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/xh.html</guid>
       <category>开发工具</category>
       <description>现代的 curl 替代品，JSON 优先、输出更友好。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>watchexec</title>
@@ -1952,7 +1952,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/watchexec.html</guid>
       <category>开发工具</category>
       <description>文件变化就执行命令，带丰富过滤的跨平台监听器。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>taskwarrior</title>
@@ -1960,7 +1960,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/taskwarrior.html</guid>
       <category>效率与办公</category>
       <description>命令行任务管理器，命令就能管待办。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>micro</title>
@@ -1968,7 +1968,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/micro.html</guid>
       <category>开发工具</category>
       <description>带熟悉界面的终端编辑器，支持鼠标与跨会话撤销。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>nnn</title>
@@ -1976,7 +1976,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nnn.html</guid>
       <category>开发工具</category>
       <description>快的终端文件管理器，占用不到 200KB。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>tldr</title>
@@ -1984,7 +1984,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/tldr.html</guid>
       <category>开发工具</category>
       <description>社区驱动的 man 页，简洁实用的命令示例。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>polars</title>
@@ -1992,7 +1992,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/polars.html</guid>
       <category>AI 与数据</category>
       <description>数据框库，惰性求值 + 并行，比 pandas 快得多。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>btop</title>
@@ -2000,7 +2000,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/btop.html</guid>
       <category>系统工具</category>
       <description>漂亮的系统监视器，CPU / 内存 / 磁盘 / 网络一目了然。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>glances</title>
@@ -2008,7 +2008,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/glances.html</guid>
       <category>系统工具</category>
       <description>跨平台系统监视器，也支持 Web 与 API。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>iotop</title>
@@ -2016,7 +2016,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/iotop.html</guid>
       <category>系统工具</category>
       <description>I/O 版的 top，实时显示每个进程的磁盘读写。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>nethogs</title>
@@ -2024,7 +2024,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nethogs.html</guid>
       <category>网络与安全</category>
       <description>显示每个进程的网络带宽占用，按进程的 iftop。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>gping</title>
@@ -2032,7 +2032,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gping.html</guid>
       <category>网络与安全</category>
       <description>把 ping 的延迟实时画成图。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Audacity</title>
@@ -2040,7 +2040,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/audacity.html</guid>
       <category>媒体与娱乐</category>
       <description>开源多轨音频编辑器，录音、剪辑、混音都行。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>duf</title>
@@ -2048,7 +2048,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/duf.html</guid>
       <category>系统工具</category>
       <description>人类可读的 df，磁盘占用排成彩色表格。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>masscan</title>
@@ -2056,7 +2056,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/masscan.html</guid>
       <category>网络与安全</category>
       <description>端口扫描器，扫一遍全网开放端口只要几分钟。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>frp</title>
@@ -2064,7 +2064,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/frp.html</guid>
       <category>网络与安全</category>
       <description>反向代理工具，把内网服务暴露到公网。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>sing-box</title>
@@ -2072,7 +2072,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/sing-box.html</guid>
       <category>网络与安全</category>
       <description>通用代理平台，协议多，规则路由细。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>rclone</title>
@@ -2080,7 +2080,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/rclone.html</guid>
       <category>自托管/NAS</category>
       <description>云存储的瑞士军刀，一条命令管多种网盘。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>borg</title>
@@ -2088,7 +2088,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/borg.html</guid>
       <category>自托管/NAS</category>
       <description>备份工具，去重、加密，增量加版本化。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>duckdb</title>
@@ -2096,7 +2096,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/duckdb.html</guid>
       <category>AI 与数据</category>
       <description>进程内分析数据库，直接对文件跑 SQL。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>lancedb</title>
@@ -2104,7 +2104,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lancedb.html</guid>
       <category>AI 与数据</category>
       <description>嵌入式向量数据库，在你的进程里直接跑。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>sentence-transformers</title>
@@ -2112,7 +2112,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/sentence-transformers.html</guid>
       <category>AI 与数据</category>
       <description>句子嵌入库，简单 API 把文本编码成向量。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>meilisearch</title>
@@ -2120,7 +2120,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/meilisearch.html</guid>
       <category>AI 与数据</category>
       <description>即时搜索引擎，拼写容错，跑起来就快。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>typesense</title>
@@ -2128,7 +2128,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/typesense.html</guid>
       <category>AI 与数据</category>
       <description>快、容错拼写的搜索引擎，API 好上手。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>openshot</title>
@@ -2136,7 +2136,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/openshot.html</guid>
       <category>设计与创意</category>
       <description>免费开源的视频编辑器，好上手，功能齐。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>shotcut</title>
@@ -2144,7 +2144,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/shotcut-2.html</guid>
       <category>设计与创意</category>
       <description>跨平台开源视频编辑器，多轨，吃的格式广。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ardour</title>
@@ -2152,7 +2152,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ardour.html</guid>
       <category>媒体与娱乐</category>
       <description>专业数字音频工作站（DAW），多轨录音混音。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>processing</title>
@@ -2160,7 +2160,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/processing.html</guid>
       <category>设计与创意</category>
       <description>创意编程平台，写代码做交互和视觉作品。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>godot</title>
@@ -2168,7 +2168,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/godot.html</guid>
       <category>设计与创意</category>
       <description>免费开源游戏引擎，2D、3D 都行。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Iconoir</title>
@@ -2176,7 +2176,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/iconoir.html</guid>
       <category>设计与创意</category>
       <description>开源线性图标库，2500 多枚图标，风格统一。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Colormind</title>
@@ -2184,7 +2184,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/colormind.html</guid>
       <category>设计与创意</category>
       <description>开源配色工具，机器学习生成和谐配色。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Promptfoo</title>
@@ -2192,7 +2192,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/promptfoo.html</guid>
       <category>AI 与数据</category>
       <description>LLM 提示词测试评估框架，上线前系统验证。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Stirling-PDF</title>
@@ -2200,7 +2200,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/stirling-pdf.html</guid>
       <category>效率与办公</category>
       <description>自托管 PDF 工具箱，合并拆分转换加密都有。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Freeplane</title>
@@ -2208,7 +2208,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/freeplane.html</guid>
       <category>效率与办公</category>
       <description>开源思维导图工具，梳理复杂的知识结构。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Logseq</title>
@@ -2216,7 +2216,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/logseq.html</guid>
       <category>效率与办公</category>
       <description>开源双链大纲笔记，数据放本地，隐私优先。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>FreshRSS</title>
@@ -2224,7 +2224,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/freshrss.html</guid>
       <category>自托管/NAS</category>
       <description>自托管 RSS 阅读器，信息流自己说了算。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Portainer</title>
@@ -2232,7 +2232,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/portainer.html</guid>
       <category>自托管/NAS</category>
       <description>Docker 与 Kubernetes 的图形化管理面板。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Hugo</title>
@@ -2240,7 +2240,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/hugo.html</guid>
       <category>自托管/NAS</category>
       <description>静态站点生成器，一个二进制构出整个网站。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Audacious</title>
@@ -2248,7 +2248,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/audacious.html</guid>
       <category>媒体与娱乐</category>
       <description>轻量跨平台音乐播放器，界面干净，插件扩展。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>delta</title>
@@ -2256,7 +2256,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/delta.html</guid>
       <category>开发工具</category>
       <description>给 git diff 加语法高亮和行内对比。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>eza</title>
@@ -2264,7 +2264,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/eza.html</guid>
       <category>开发工具</category>
       <description>ls 的现代替代，树形视图加语法高亮。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>broot</title>
@@ -2272,7 +2272,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/broot.html</guid>
       <category>开发工具</category>
       <description>树形目录浏览器，全程键盘操作。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>scc</title>
@@ -2280,7 +2280,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/scc.html</guid>
       <category>开发工具</category>
       <description>代码行数统计，比 tokei 还快。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>gitui</title>
@@ -2288,7 +2288,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gitui.html</guid>
       <category>开发工具</category>
       <description>终端里的 git 客户端，Rust 写的 TUI。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>tig</title>
@@ -2296,7 +2296,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/tig.html</guid>
       <category>开发工具</category>
       <description>在终端里浏览 git 仓库历史。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>uv</title>
@@ -2304,7 +2304,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/uv.html</guid>
       <category>开发工具</category>
       <description>Python 包与环境管理器，Rust 编写。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>pyenv</title>
@@ -2312,7 +2312,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/pyenv.html</guid>
       <category>开发工具</category>
       <description>一台机器装多个 Python 版本，随便切。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>nvm</title>
@@ -2320,7 +2320,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nvm.html</guid>
       <category>开发工具</category>
       <description>Node.js 多版本共存，一条命令切换。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>asdf</title>
@@ -2328,7 +2328,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/asdf.html</guid>
       <category>开发工具</category>
       <description>一个工具管所有运行时的版本。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>direnv</title>
@@ -2336,7 +2336,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/direnv.html</guid>
       <category>开发工具</category>
       <description>进目录自动加载环境变量。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>pre-commit</title>
@@ -2344,7 +2344,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/pre-commit.html</guid>
       <category>开发工具</category>
       <description>git 钩子框架，提交前跑一遍检查。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>shellcheck</title>
@@ -2352,7 +2352,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/shellcheck.html</guid>
       <category>开发工具</category>
       <description>静态分析 Shell 脚本，揪出潜在 bug。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>act</title>
@@ -2360,7 +2360,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/act.html</guid>
       <category>开发工具</category>
       <description>在本地跑 GitHub Actions 工作流。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>strace</title>
@@ -2368,7 +2368,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/strace.html</guid>
       <category>开发工具</category>
       <description>跟踪 Linux 系统调用，疑难问题看得清。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>valgrind</title>
@@ -2376,7 +2376,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/valgrind.html</guid>
       <category>开发工具</category>
       <description>查内存错误，顺带做性能分析。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>GDB</title>
@@ -2384,7 +2384,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gdb.html</guid>
       <category>开发工具</category>
       <description>GNU 调试器，C/C++ 调试的标配。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>perf</title>
@@ -2392,7 +2392,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/perf.html</guid>
       <category>开发工具</category>
       <description>Linux 自带的性能分析器，靠硬件计数器采样。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>fff</title>
@@ -2400,7 +2400,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/fff.html</guid>
       <category>开发工具</category>
       <description>模糊找文件，比 find 快得多。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Chroma</title>
@@ -2408,7 +2408,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/chroma.html</guid>
       <category>AI 与数据</category>
       <description>开源向量数据库，AI 应用里常见。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Weaviate</title>
@@ -2416,7 +2416,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/weaviate.html</guid>
       <category>AI 与数据</category>
       <description>云原生向量数据库，支持混合搜索。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Milvus</title>
@@ -2424,7 +2424,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/milvus.html</guid>
       <category>AI 与数据</category>
       <description>分布式向量数据库，检索十亿级向量。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>FAISS</title>
@@ -2432,7 +2432,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/faiss.html</guid>
       <category>AI 与数据</category>
       <description>Meta 开源的相似性搜索库，向量检索快。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>PEFT</title>
@@ -2440,7 +2440,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/peft.html</guid>
       <category>AI 与数据</category>
       <description>参数高效微调库，LoRA 等方法都在。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Axolotl</title>
@@ -2448,7 +2448,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/axolotl.html</guid>
       <category>AI 与数据</category>
       <description>LLM 微调框架，YAML 配置驱动训练。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Unsloth</title>
@@ -2456,7 +2456,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/unsloth.html</guid>
       <category>AI 与数据</category>
       <description>LLM 微调提速 2 倍，还省显存。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Cline</title>
@@ -2464,7 +2464,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/cline.html</guid>
       <category>AI 与数据</category>
       <description>VS Code 里的开源 AI 编码代理。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Aider</title>
@@ -2472,7 +2472,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/aider.html</guid>
       <category>AI 与数据</category>
       <description>终端里的 AI 编码助手，Git 原生。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Open Interpreter</title>
@@ -2480,7 +2480,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/open-interpreter.html</guid>
       <category>AI 与数据</category>
       <description>让大模型在你电脑上跑代码。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>CrewAI</title>
@@ -2488,7 +2488,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/crewai.html</guid>
       <category>AI 与数据</category>
       <description>多 Agent 协作框架，像组一个 AI 团队。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>AutoGen</title>
@@ -2496,7 +2496,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/autogen.html</guid>
       <category>AI 与数据</category>
       <description>微软出的多 Agent 对话框架。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LangGraph</title>
@@ -2504,7 +2504,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/langgraph.html</guid>
       <category>AI 与数据</category>
       <description>LangChain 的状态图 Agent 框架。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>faster-whisper</title>
@@ -2512,7 +2512,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/faster-whisper.html</guid>
       <category>AI 与数据</category>
       <description>CTranslate2 加速的 Whisper，快 4 倍。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LibreOffice Draw</title>
@@ -2520,7 +2520,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/libreoffice-draw.html</guid>
       <category>设计与创意</category>
       <description>LibreOffice 套件里的画图排版组件。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>drawpile</title>
@@ -2528,7 +2528,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/drawpile.html</guid>
       <category>设计与创意</category>
       <description>开源协作绘画，多人同画一块画布。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>MyPaint</title>
@@ -2536,7 +2536,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mypaint.html</guid>
       <category>设计与创意</category>
       <description>开源绘画工具，笔刷手感自然。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Pinta</title>
@@ -2544,7 +2544,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/pinta.html</guid>
       <category>设计与创意</category>
       <description>轻量位图编辑器，GIMP 的简化版。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Spline</title>
@@ -2552,7 +2552,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/spline.html</guid>
       <category>设计与创意</category>
       <description>浏览器里的 3D 设计工具，不写代码搭场景。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Lucidchart</title>
@@ -2560,7 +2560,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lucidchart.html</guid>
       <category>设计与创意</category>
       <description>企业常用的在线流程图、架构图工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Creately</title>
@@ -2568,7 +2568,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/creately.html</guid>
       <category>设计与创意</category>
       <description>在线白板加流程图，团队实时共创。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>SmartDraw</title>
@@ -2576,7 +2576,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/smartdraw.html</guid>
       <category>设计与创意</category>
       <description>模板驱动的在线图表、流程图工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Prezi</title>
@@ -2584,7 +2584,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/prezi.html</guid>
       <category>设计与创意</category>
       <description>缩放画布做非线性演示，不按页翻。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Shortcut</title>
@@ -2592,7 +2592,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/shortcut.html</guid>
       <category>效率与办公</category>
       <description>面向工程团队的现代 issue 跟踪工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Height</title>
@@ -2600,7 +2600,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/height.html</guid>
       <category>效率与办公</category>
       <description>工程项目管理，issue 和文档一体。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Wrike</title>
@@ -2608,7 +2608,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/wrike.html</guid>
       <category>效率与办公</category>
       <description>面向中大型团队的项目管理与自动化。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Motion</title>
@@ -2616,7 +2616,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/motion.html</guid>
       <category>效率与办公</category>
       <description>AI 自动排任务、排会议的工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Productboard</title>
@@ -2624,7 +2624,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/productboard.html</guid>
       <category>效率与办公</category>
       <description>产品团队管需求、定路线图的工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Focalboard</title>
@@ -2632,7 +2632,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/focalboard.html</guid>
       <category>效率与办公</category>
       <description>Mattermost 出品的开源看板工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Taiga</title>
@@ -2640,7 +2640,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/taiga.html</guid>
       <category>效率与办公</category>
       <description>Scrum 和看板都支持的开源敏捷工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>rsync</title>
@@ -2648,7 +2648,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/rsync.html</guid>
       <category>系统工具</category>
       <description>只传差异的文件同步工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LVM</title>
@@ -2656,7 +2656,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lvm.html</guid>
       <category>系统工具</category>
       <description>Linux 的逻辑卷层，磁盘伸缩灵活。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>libbpf</title>
@@ -2664,7 +2664,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/libbpf.html</guid>
       <category>系统工具</category>
       <description>eBPF 的核心用户态库。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>procps</title>
@@ -2672,7 +2672,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/procps.html</guid>
       <category>系统工具</category>
       <description>ps、top、free 的来源，进程工具集。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>sysstat</title>
@@ -2680,7 +2680,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/sysstat.html</guid>
       <category>系统工具</category>
       <description>sar、iostat 等性能统计工具集。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>dmesg</title>
@@ -2688,7 +2688,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/dmesg.html</guid>
       <category>系统工具</category>
       <description>读内核环形缓冲区的日志。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ltrace</title>
@@ -2696,7 +2696,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ltrace.html</guid>
       <category>系统工具</category>
       <description>跟踪库函数调用，strace 的搭档。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>lsof</title>
@@ -2704,7 +2704,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lsof.html</guid>
       <category>系统工具</category>
       <description>谁占了端口、锁了文件，列给你看。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>inotify-tools</title>
@@ -2712,7 +2712,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/inotify-tools.html</guid>
       <category>系统工具</category>
       <description>基于 inotify 的文件变化监控。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>btrfs-progs</title>
@@ -2720,7 +2720,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/btrfs-progs.html</guid>
       <category>系统工具</category>
       <description>创建与管理 Btrfs 的工具集。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>mtr</title>
@@ -2728,7 +2728,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mtr.html</guid>
       <category>网络与安全</category>
       <description>跟踪路径，持续盯每跳。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>socat</title>
@@ -2736,7 +2736,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/socat.html</guid>
       <category>网络与安全</category>
       <description>netcat 加强版，双向转发随便接。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ethtool</title>
@@ -2744,7 +2744,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ethtool.html</guid>
       <category>网络与安全</category>
       <description>网卡参数查看与设置。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>fping</title>
@@ -2752,7 +2752,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/fping.html</guid>
       <category>网络与安全</category>
       <description>一次并行 ping 一批主机。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ZeroTier</title>
@@ -2760,7 +2760,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/zerotier.html</guid>
       <category>网络与安全</category>
       <description>把分散设备拉进同一个虚拟 LAN。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Headscale</title>
@@ -2768,7 +2768,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/headscale.html</guid>
       <category>网络与安全</category>
       <description>自建 WireGuard 控制平面，告别官方云。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>net-tools</title>
@@ -2776,7 +2776,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/net-tools.html</guid>
       <category>网络与安全</category>
       <description>ifconfig、netstat 那套老工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LMMS</title>
@@ -2784,7 +2784,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lmms.html</guid>
       <category>媒体与娱乐</category>
       <description>开源 DAW，做电子音乐。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>MuseScore</title>
@@ -2792,7 +2792,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/musescore.html</guid>
       <category>媒体与娱乐</category>
       <description>开源的五线谱编辑与播放。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>TuxGuitar</title>
@@ -2800,7 +2800,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/tuxguitar.html</guid>
       <category>媒体与娱乐</category>
       <description>开源的吉他六线谱编辑器。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>REAPER</title>
@@ -2808,7 +2808,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/reaper.html</guid>
       <category>媒体与娱乐</category>
       <description>轻快的专业 DAW，扩展性好。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>GarageBand</title>
@@ -2816,7 +2816,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/garageband.html</guid>
       <category>媒体与娱乐</category>
       <description>Apple 自家入门 DAW。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Logic Pro</title>
@@ -2824,7 +2824,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/logic-pro.html</guid>
       <category>媒体与娱乐</category>
       <description>Apple 的专业 DAW。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Piper</title>
@@ -2832,7 +2832,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/piper.html</guid>
       <category>媒体与娱乐</category>
       <description>跑得轻的本地 TTS，多语言离线。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Matterbridge</title>
@@ -2840,7 +2840,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/matterbridge.html</guid>
       <category>媒体与娱乐</category>
       <description>把各家 IM 串起来的聊天桥。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Podman</title>
@@ -2848,7 +2848,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/podman.html</guid>
       <category>自托管/NAS</category>
       <description>无守护进程，兼容 Docker 的容器引擎。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LXD</title>
@@ -2856,7 +2856,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lxd.html</guid>
       <category>自托管/NAS</category>
       <description>Canonical 的系统容器与虚拟机管理。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Incus</title>
@@ -2864,7 +2864,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/incus.html</guid>
       <category>自托管/NAS</category>
       <description>LXD 的社区分支，社区共治。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Proxmox</title>
@@ -2872,7 +2872,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/proxmox.html</guid>
       <category>自托管/NAS</category>
       <description>KVM 加 LXC 的开源虚拟化平台。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Cockpit</title>
@@ -2880,7 +2880,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/cockpit.html</guid>
       <category>自托管/NAS</category>
       <description>浏览器里管 Linux 服务器。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Webmin</title>
@@ -2888,7 +2888,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/webmin.html</guid>
       <category>自托管/NAS</category>
       <description>老资格的 Linux Web 管理面板。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>AppFlowy</title>
@@ -2896,7 +2896,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/appflowy.html</guid>
       <category>效率与办公</category>
       <description>本地优先的开源 Notion 替代，文档、数据库与协作都在</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>AFFiNE</title>
@@ -2904,7 +2904,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/affine.html</guid>
       <category>效率与办公</category>
       <description>开源 Notion 替代，文档与无限白板一体</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>SiYuan</title>
@@ -2912,7 +2912,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/siyuan.html</guid>
       <category>效率与办公</category>
       <description>思源笔记，本地优先的双链块级知识库</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Anytype</title>
@@ -2920,7 +2920,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/anytype.html</guid>
       <category>效率与办公</category>
       <description>本地优先、端到端加密的知识管理与协作空间</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Standard Notes</title>
@@ -2928,7 +2928,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/standard-notes.html</guid>
       <category>效率与办公</category>
       <description>端到端加密、隐私优先的笔记应用</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Notesnook</title>
@@ -2936,7 +2936,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/notesnook.html</guid>
       <category>效率与办公</category>
       <description>端到端加密的跨平台笔记应用</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Vikunja</title>
@@ -2944,7 +2944,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vikunja.html</guid>
       <category>效率与办公</category>
       <description>开源 Todoist 替代，任务与项目管理</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Timewarrior</title>
@@ -2952,7 +2952,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/timewarrior.html</guid>
       <category>效率与办公</category>
       <description>命令行时间追踪工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Kimai</title>
@@ -2960,7 +2960,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/kimai.html</guid>
       <category>效率与办公</category>
       <description>开源时间追踪与项目记账</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Grocy</title>
@@ -2968,7 +2968,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/grocy.html</guid>
       <category>效率与办公</category>
       <description>自托管家庭库存与杂货管理</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Homarr</title>
@@ -2976,7 +2976,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/homarr.html</guid>
       <category>效率与办公</category>
       <description>自托管服务仪表盘与导航</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Kutt</title>
@@ -2984,7 +2984,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/kutt.html</guid>
       <category>效率与办公</category>
       <description>自托管短链接服务</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>HedgeDoc</title>
@@ -2992,7 +2992,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/hedgedoc.html</guid>
       <category>效率与办公</category>
       <description>自托管协作 Markdown 笔记</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Outline</title>
@@ -3000,7 +3000,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/outline.html</guid>
       <category>效率与办公</category>
       <description>自托管团队协作知识库</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Docmost</title>
@@ -3008,7 +3008,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/docmost.html</guid>
       <category>效率与办公</category>
       <description>开源 Confluence/Notion 替代</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Appwrite</title>
@@ -3016,7 +3016,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/appwrite.html</guid>
       <category>效率与办公</category>
       <description>开源后端即服务平台</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Pocketbase</title>
@@ -3024,7 +3024,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/pocketbase.html</guid>
       <category>效率与办公</category>
       <description>单个文件就是一个后端，自带 SQLite</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Supabase</title>
@@ -3032,7 +3032,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/supabase.html</guid>
       <category>效率与办公</category>
       <description>开源的 Firebase 替代，底座是 Postgres</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Mailcow</title>
@@ -3040,7 +3040,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mailcow.html</guid>
       <category>效率与办公</category>
       <description>一整套自托管邮件服务器方案</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Mautic</title>
@@ -3048,7 +3048,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mautic.html</guid>
       <category>效率与办公</category>
       <description>开源的营销自动化平台</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>SuiteCRM</title>
@@ -3056,7 +3056,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/suitecrm.html</guid>
       <category>效率与办公</category>
       <description>开源 CRM，客户关系管理系统</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ERPNext</title>
@@ -3064,7 +3064,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/erpnext.html</guid>
       <category>效率与办公</category>
       <description>开源企业资源计划（ERP）系统</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Celluloid</title>
@@ -3072,7 +3072,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/celluloid.html</guid>
       <category>媒体与娱乐</category>
       <description>基于 mpv 的 GNOME 原生播放器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>SMPlayer</title>
@@ -3080,7 +3080,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/smplayer.html</guid>
       <category>媒体与娱乐</category>
       <description>老牌跨平台全能播放器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Helm</title>
@@ -3088,7 +3088,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/helm.html</guid>
       <category>媒体与娱乐</category>
       <description>开源合成器兼音频工作站</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Surge</title>
@@ -3096,7 +3096,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/surge.html</guid>
       <category>媒体与娱乐</category>
       <description>开源软件合成器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Mixxx</title>
@@ -3104,7 +3104,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mixxx.html</guid>
       <category>媒体与娱乐</category>
       <description>开源的 DJ 混音软件</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Nomacs</title>
@@ -3112,7 +3112,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nomacs.html</guid>
       <category>媒体与娱乐</category>
       <description>轻快的开源图像查看器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>KeePassXC</title>
@@ -3120,7 +3120,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/keepassxc.html</guid>
       <category>网络与安全</category>
       <description>开源跨平台的密码管理器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>KeePass</title>
@@ -3128,7 +3128,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/keepass.html</guid>
       <category>网络与安全</category>
       <description>经典老牌开源密码管理器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Vaultwarden</title>
@@ -3136,7 +3136,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vaultwarden.html</guid>
       <category>网络与安全</category>
       <description>轻量的 Bitwarden 兼容服务端</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Gophish</title>
@@ -3144,7 +3144,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gophish.html</guid>
       <category>网络与安全</category>
       <description>开源钓鱼演练框架</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Metasploit</title>
@@ -3152,7 +3152,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/metasploit.html</guid>
       <category>网络与安全</category>
       <description>开源渗透测试框架</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>OWASP ZAP</title>
@@ -3160,7 +3160,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/owasp-zap.html</guid>
       <category>网络与安全</category>
       <description>开源 Web 应用安全扫描器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Nikto</title>
@@ -3168,7 +3168,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nikto.html</guid>
       <category>网络与安全</category>
       <description>Web 服务器漏洞扫描器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>OpenVAS</title>
@@ -3176,7 +3176,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/openvas.html</guid>
       <category>网络与安全</category>
       <description>开源的漏洞评估系统</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Suricata</title>
@@ -3184,7 +3184,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/suricata.html</guid>
       <category>网络与安全</category>
       <description>高性能网络 IDS/IPS</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Snort</title>
@@ -3192,7 +3192,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/snort.html</guid>
       <category>网络与安全</category>
       <description>经典网络入侵检测系统</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>AdGuard Home</title>
@@ -3200,7 +3200,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/adguard-home.html</guid>
       <category>网络与安全</category>
       <description>自托管 DNS 广告过滤</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Pi-hole</title>
@@ -3208,7 +3208,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/pi-hole.html</guid>
       <category>网络与安全</category>
       <description>自托管 DNS 广告拦截</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>blocky</title>
@@ -3216,7 +3216,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/blocky.html</guid>
       <category>网络与安全</category>
       <description>自托管 DNS 代理与广告过滤</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>mitmproxy</title>
@@ -3224,7 +3224,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mitmproxy.html</guid>
       <category>网络与安全</category>
       <description>交互式 HTTP 调试代理</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>OpenWrt</title>
@@ -3232,7 +3232,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/openwrt.html</guid>
       <category>网络与安全</category>
       <description>开源路由器操作系统</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Ranger</title>
@@ -3240,7 +3240,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/ranger.html</guid>
       <category>系统工具</category>
       <description>终端文件管理器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Lf</title>
@@ -3248,7 +3248,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lf.html</guid>
       <category>系统工具</category>
       <description>快速终端文件管理器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Gdu</title>
@@ -3256,7 +3256,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gdu.html</guid>
       <category>系统工具</category>
       <description>快速磁盘使用分析工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Bottom</title>
@@ -3264,7 +3264,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/bottom.html</guid>
       <category>系统工具</category>
       <description>跨平台图形化系统监控</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>vnStat</title>
@@ -3272,7 +3272,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vnstat.html</guid>
       <category>系统工具</category>
       <description>网络流量统计工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LibreSpeed</title>
@@ -3280,7 +3280,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/librespeed.html</guid>
       <category>系统工具</category>
       <description>自托管开源网速测试</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Neofetch</title>
@@ -3288,7 +3288,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/neofetch.html</guid>
       <category>系统工具</category>
       <description>系统信息展示工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Fastfetch</title>
@@ -3296,7 +3296,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/fastfetch.html</guid>
       <category>系统工具</category>
       <description>neofetch 的 C 语言重写</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Gotop</title>
@@ -3304,7 +3304,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gotop.html</guid>
       <category>系统工具</category>
       <description>终端图形化系统监控</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Atop</title>
@@ -3312,7 +3312,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/atop.html</guid>
       <category>系统工具</category>
       <description>高级系统性能监控</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>VidCutter</title>
@@ -3320,7 +3320,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/vidcutter.html</guid>
       <category>媒体与娱乐</category>
       <description>开源视频剪辑与分割工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LosslessCut</title>
@@ -3328,7 +3328,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/losslesscut.html</guid>
       <category>媒体与娱乐</category>
       <description>无损视频剪辑工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Pitivi</title>
@@ -3336,7 +3336,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/pitivi.html</guid>
       <category>媒体与娱乐</category>
       <description>GNOME 视频编辑器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>WaveSurfer</title>
@@ -3344,7 +3344,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/wavesurfer.html</guid>
       <category>媒体与娱乐</category>
       <description>音频波形可视化库</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Pure Data</title>
@@ -3352,7 +3352,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/pure-data.html</guid>
       <category>媒体与娱乐</category>
       <description>可视化音频编程环境</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Clementine</title>
@@ -3360,7 +3360,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/clementine.html</guid>
       <category>媒体与娱乐</category>
       <description>跨平台音乐播放器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Quod Libet</title>
@@ -3368,7 +3368,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/quod-libet.html</guid>
       <category>媒体与娱乐</category>
       <description>音乐管理与播放工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>EasyTAG</title>
@@ -3376,7 +3376,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/easytag.html</guid>
       <category>媒体与娱乐</category>
       <description>音频标签编辑器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Picard</title>
@@ -3384,7 +3384,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/picard.html</guid>
       <category>媒体与娱乐</category>
       <description>音乐标签与元数据管理工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Loupe</title>
@@ -3392,7 +3392,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/loupe.html</guid>
       <category>系统工具</category>
       <description>GNOME 图像查看器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Eog</title>
@@ -3400,7 +3400,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/eog.html</guid>
       <category>系统工具</category>
       <description>GNOME 图像查看器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>GThumb</title>
@@ -3408,7 +3408,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/gthumb.html</guid>
       <category>系统工具</category>
       <description>图像查看与管理器</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Shotwell</title>
@@ -3416,7 +3416,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/shotwell.html</guid>
       <category>系统工具</category>
       <description>照片管理与导入工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Darktable</title>
@@ -3424,7 +3424,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/darktable.html</guid>
       <category>系统工具</category>
       <description>开源 RAW 照片处理</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>RawTherapee</title>
@@ -3432,7 +3432,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/rawtherapee.html</guid>
       <category>系统工具</category>
       <description>RAW 照片处理软件</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Digikam</title>
@@ -3440,7 +3440,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/digikam.html</guid>
       <category>系统工具</category>
       <description>数字照片管理工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>KPhotoAlbum</title>
@@ -3448,7 +3448,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/kphotoalbum.html</guid>
       <category>系统工具</category>
       <description>KDE 的照片管理工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Photoprism</title>
@@ -3456,7 +3456,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/photoprism.html</guid>
       <category>系统工具</category>
       <description>自托管 AI 照片管理</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Immich</title>
@@ -3464,7 +3464,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/immich.html</guid>
       <category>系统工具</category>
       <description>自托管照片与视频备份</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Zulip</title>
@@ -3472,7 +3472,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/zulip.html</guid>
       <category>效率与办公</category>
       <description>开源团队聊天与协作</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Mattermost</title>
@@ -3480,7 +3480,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mattermost.html</guid>
       <category>效率与办公</category>
       <description>开源 Slack 替代团队消息</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Rocket.Chat</title>
@@ -3488,7 +3488,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/rocket-chat.html</guid>
       <category>效率与办公</category>
       <description>开源 Slack 替代团队聊天</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Element</title>
@@ -3496,7 +3496,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/element.html</guid>
       <category>效率与办公</category>
       <description>Matrix 协议聊天客户端</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Nextcloud Talk</title>
@@ -3504,7 +3504,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nextcloud-talk.html</guid>
       <category>效率与办公</category>
       <description>Nextcloud 视频会议</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Jitsi Meet</title>
@@ -3512,7 +3512,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/jitsi-meet.html</guid>
       <category>效率与办公</category>
       <description>开源视频会议</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>BigBlueButton</title>
@@ -3520,7 +3520,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/bigbluebutton.html</guid>
       <category>效率与办公</category>
       <description>开源的在线虚拟教室</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Moodle</title>
@@ -3528,7 +3528,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/moodle.html</guid>
       <category>效率与办公</category>
       <description>全球最常见的开源 LMS</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ClamAV</title>
@@ -3536,7 +3536,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/clamav.html</guid>
       <category>网络与安全</category>
       <description>开源杀毒引擎</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Yara</title>
@@ -3544,7 +3544,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/yara.html</guid>
       <category>网络与安全</category>
       <description>恶意样本识别与分类</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>TheHarvester</title>
@@ -3552,7 +3552,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/theharvester.html</guid>
       <category>网络与安全</category>
       <description>邮箱与域名信息收集</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>BeEF</title>
@@ -3560,7 +3560,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/beef.html</guid>
       <category>网络与安全</category>
       <description>浏览器攻击框架</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Kismet</title>
@@ -3568,7 +3568,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/kismet.html</guid>
       <category>网络与安全</category>
       <description>无线网络的探测与入侵检测</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Aircrack-ng</title>
@@ -3576,7 +3576,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/aircrack-ng.html</guid>
       <category>网络与安全</category>
       <description>WiFi 安全审计工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Hashcat</title>
@@ -3584,7 +3584,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/hashcat.html</guid>
       <category>网络与安全</category>
       <description>密码恢复工具</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>John the Ripper</title>
@@ -3592,7 +3592,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/john-the-ripper.html</guid>
       <category>网络与安全</category>
       <description>经典离线密码破解</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Mermaid</title>
@@ -3600,7 +3600,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mermaid.html</guid>
       <category>开发工具</category>
       <description>用文本写流程图、时序图、甘特图，Markdown 里直接嵌图。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>PlantUML</title>
@@ -3608,7 +3608,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/plantuml.html</guid>
       <category>开发工具</category>
       <description>老牌文本绘图工具，UML 全家桶和架构图都能画。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Graphviz</title>
@@ -3616,7 +3616,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/graphviz.html</guid>
       <category>开发工具</category>
       <description>图可视化的底层引擎，用 DOT 语言描述节点与边。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Apache ECharts</title>
@@ -3624,7 +3624,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/apache-echarts.html</guid>
       <category>开发工具</category>
       <description>中文生态最成熟的开源图表库，扛得住大数据量交互图表。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Chart.js</title>
@@ -3632,7 +3632,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/chart-js.html</guid>
       <category>开发工具</category>
       <description>轻量 HTML5 Canvas 图表库，几行代码出常见图表。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>three.js</title>
@@ -3640,7 +3640,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/three-js.html</guid>
       <category>开发工具</category>
       <description>网页 3D 的事实标准库，WebGL 之上的完整框架。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Slidev</title>
@@ -3648,7 +3648,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/slidev.html</guid>
       <category>开发工具</category>
       <description>给开发者做的幻灯片：Markdown 写稿，代码高亮一流。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>FastAPI</title>
@@ -3656,7 +3656,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/fastapi.html</guid>
       <category>开发工具</category>
       <description>Python 现代 Web 框架，类型注解顺带生成交互文档。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Prisma ORM</title>
@@ -3664,7 +3664,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/prisma-orm.html</guid>
       <category>开发工具</category>
       <description>TypeScript 的 ORM：schema 定义模型，类型全程贯通。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Lucide</title>
@@ -3672,7 +3672,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lucide.html</guid>
       <category>设计与创意</category>
       <description>开源图标库，Feather 的社区后继，风格统一易改。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Tabler Icons</title>
@@ -3680,7 +3680,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/tabler-icons.html</guid>
       <category>设计与创意</category>
       <description>六千多枚 MIT 许可 SVG 图标，线性与实心两套。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>SVGO</title>
@@ -3688,7 +3688,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/svgo.html</guid>
       <category>设计与创意</category>
       <description>SVG 优化器：删冗余元数据、压缩路径指令。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>ImageOptim</title>
@@ -3696,7 +3696,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/imageoptim.html</guid>
       <category>设计与创意</category>
       <description>macOS 上的图片批量压缩工具，以无损为主。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Terraform</title>
@@ -3704,7 +3704,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/terraform.html</guid>
       <category>自托管/NAS</category>
       <description>用配置文件描述云资源，基础设施也能版本管理。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>k9s</title>
@@ -3712,7 +3712,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/k9s.html</guid>
       <category>自托管/NAS</category>
       <description>Kubernetes 的终端界面，一个窗口看遍集群。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Argo CD</title>
@@ -3720,7 +3720,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/argo-cd.html</guid>
       <category>自托管/NAS</category>
       <description>Kubernetes 的 GitOps 持续部署工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Dokku</title>
@@ -3728,7 +3728,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/dokku.html</guid>
       <category>自托管/NAS</category>
       <description>一台服务器上的自建 Heroku，git push 即部署。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Coolify</title>
@@ -3736,7 +3736,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/coolify.html</guid>
       <category>自托管/NAS</category>
       <description>开源自建应用托管面板，替代 Heroku / Vercel。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Nginx Proxy Manager</title>
@@ -3744,7 +3744,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/nginx-proxy-manager.html</guid>
       <category>自托管/NAS</category>
       <description>带 Web 界面的 Nginx 反代管理器，配域名证书点几下。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Halo</title>
@@ -3752,7 +3752,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/halo.html</guid>
       <category>自托管/NAS</category>
       <description>国产开源建站工具，博客与内容站都行。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>PeerTube</title>
@@ -3760,7 +3760,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/peertube.html</guid>
       <category>自托管/NAS</category>
       <description>P2P federated 视频平台，自己搭一个「不卡的 YouTube」</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Owncast</title>
@@ -3768,7 +3768,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/owncast.html</guid>
       <category>自托管/NAS</category>
       <description>单人自托管直播服务器，OBS 推流即可开播。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Mealie</title>
@@ -3776,7 +3776,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/mealie.html</guid>
       <category>自托管/NAS</category>
       <description>自托管食谱管理：抓网页食谱，购物清单和餐食计划</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Home Assistant</title>
@@ -3784,7 +3784,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/home-assistant.html</guid>
       <category>自托管/NAS</category>
       <description>开源自建智能家居中枢，本地控制各种品牌设备。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Keycloak</title>
@@ -3792,7 +3792,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/keycloak.html</guid>
       <category>自托管/NAS</category>
       <description>企业级开源身份与访问管理，SSO 与单点登录。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Authentik</title>
@@ -3800,7 +3800,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/authentik.html</guid>
       <category>自托管/NAS</category>
       <description>面向自托管的认证中心，SSO、MFA、代理认证。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Synapse</title>
@@ -3808,7 +3808,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/synapse.html</guid>
       <category>自托管/NAS</category>
       <description>Matrix 协议的官方主服务器实现，自建聊天服务器。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>PostHog</title>
@@ -3816,7 +3816,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/posthog.html</guid>
       <category>自托管/NAS</category>
       <description>开源自建的产品分析：事件、漏斗、录屏、A/B 实验。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Memos</title>
@@ -3824,7 +3824,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/memos.html</guid>
       <category>自托管/NAS</category>
       <description>自托管的碎片笔记流，界面像轻版 Twitter。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>SumatraPDF</title>
@@ -3832,7 +3832,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/sumatrapdf.html</guid>
       <category>效率与办公</category>
       <description>Windows 上极轻量的 PDF / EPUB / 漫画阅读器。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>calibre</title>
@@ -3840,7 +3840,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/calibre.html</guid>
       <category>效率与办公</category>
       <description>电子书图书馆：管理、转换、传书到阅读器。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>KOReader</title>
@@ -3848,7 +3848,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/koreader.html</guid>
       <category>效率与办公</category>
       <description>开源电子书阅读器固件，墨水屏上的瑞士军刀。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>OpenProject</title>
@@ -3856,7 +3856,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/openproject.html</guid>
       <category>效率与办公</category>
       <description>开源自建的项目管理：任务、甘特、敏捷看板。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Twenty</title>
@@ -3864,7 +3864,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/twenty.html</guid>
       <category>效率与办公</category>
       <description>开源自建 CRM，界面和用法接近现代 SaaS。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Firefly III</title>
@@ -3872,7 +3872,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/firefly-iii.html</guid>
       <category>效率与办公</category>
       <description>自托管的个人记账系统，规则化分类与报表。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Anki</title>
@@ -3880,7 +3880,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/anki.html</guid>
       <category>效率与办公</category>
       <description>间隔重复记忆卡片，背单词与备考的老牌工具。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Trilium Notes</title>
@@ -3888,7 +3888,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/trilium-notes.html</guid>
       <category>效率与办公</category>
       <description>层级式个人知识库，支持脚本与关系图谱。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>yt-dlp</title>
@@ -3896,7 +3896,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/yt-dlp.html</guid>
       <category>媒体与娱乐</category>
       <description>命令行音视频下载器，支持上千个站点。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Streamlink</title>
@@ -3904,7 +3904,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/streamlink.html</guid>
       <category>媒体与娱乐</category>
       <description>把直播流转给播放器观看，也能存成文件。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Olive</title>
@@ -3912,7 +3912,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/olive.html</guid>
       <category>媒体与娱乐</category>
       <description>开源非线性视频编辑器，目标是做达芬奇之外的选择。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Strawberry</title>
@@ -3920,7 +3920,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/strawberry.html</guid>
       <category>媒体与娱乐</category>
       <description>本地音乐库播放器，Clementine 的延续分支。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>whisper.cpp</title>
@@ -3928,7 +3928,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/whisper-cpp.html</guid>
       <category>AI 与数据</category>
       <description>用 C/C++ 跑 Whisper 语音转文字，本地 CPU 也能实时。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LlamaIndex</title>
@@ -3936,7 +3936,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/llamaindex.html</guid>
       <category>AI 与数据</category>
       <description>把自有文档接给大模型的框架：索引、检索、RAG。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Open WebUI</title>
@@ -3944,7 +3944,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/open-webui.html</guid>
       <category>AI 与数据</category>
       <description>自建的大模型对话界面，接 Ollama 与各家 API。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>LobeHub</title>
@@ -3952,7 +3952,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/lobehub.html</guid>
       <category>AI 与数据</category>
       <description>开源的 AI 对话与智能体工作台，原名 Lobe Chat。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>NetBird</title>
@@ -3960,7 +3960,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/netbird.html</guid>
       <category>网络与安全</category>
       <description>开源零配置组网，把分散设备拼成一个加密内网。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Xray-core</title>
@@ -3968,7 +3968,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/xray-core.html</guid>
       <category>网络与安全</category>
       <description>代理内核，支持 VLESS / Reality / Trojan 等协议。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>qBittorrent</title>
@@ -3976,7 +3976,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/qbittorrent.html</guid>
       <category>网络与安全</category>
       <description>无广告的开源 BT 客户端，功能与界面平衡得好。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>RustDesk</title>
@@ -3984,7 +3984,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/rustdesk.html</guid>
       <category>网络与安全</category>
       <description>开源自建远程桌面，替代 ToDesk / 向日葵 / TeamViewer。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Zellij</title>
@@ -3992,7 +3992,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/zellij.html</guid>
       <category>系统工具</category>
       <description>现代终端工作区：布局、面板、插件都是默认配好的</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Netdata</title>
@@ -4000,7 +4000,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/netdata.html</guid>
       <category>系统工具</category>
       <description>秒级精度的服务器监控代理，装完立刻出图表。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>VictoriaMetrics</title>
@@ -4008,7 +4008,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/victoriametrics.html</guid>
       <category>系统工具</category>
       <description>高效的时序数据库，Prometheus 的常见替代后端。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
     <item>
       <title>Duplicati</title>
@@ -4016,7 +4016,7 @@
       <guid isPermaLink="true">https://kaibang.net/tools/duplicati.html</guid>
       <category>系统工具</category>
       <description>增量加密备份到网盘与对象存储，客户端就能还原。</description>
-      <pubDate>Sat, 28 Nov 2026 08:59:49 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 05:39:59 GMT</pubDate>
     </item>
   </channel>
 </rss>
