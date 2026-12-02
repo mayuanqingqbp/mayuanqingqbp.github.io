@@ -1,0 +1,534 @@
+{
+ "37signals": {
+  "status": "site",
+  "name": "",
+  "domain": "basecamp.com",
+  "official": "https://basecamp.com/",
+  "acc": [],
+  "why": "账号 user「-」无官网线索（已按新规则重判）",
+  "src": "https://basecamp.com/assets/images/general/apple-touch-icon.png",
+  "px": [
+   512,
+   512
+  ]
+ },
+ "adobe": {
+  "status": "gh",
+  "name": "Adobe, Inc.",
+  "domain": "adobe.com",
+  "official": "https://www.adobe.com/products/xd.html",
+  "acc": [
+   "adobe.com"
+  ],
+  "why": "同可注册域"
+ },
+ "airtable": {
+  "status": "gh",
+  "name": "Airtable",
+  "domain": "airtable.com",
+  "official": "https://www.airtable.com/",
+  "acc": [
+   "airtable.com"
+  ],
+  "why": "同可注册域"
+ },
+ "anyscale": {
+  "status": "none",
+  "name": "Anyscale",
+  "domain": "anyscale.com",
+  "official": "https://www.anyscale.com/",
+  "acc": [],
+  "why": "repo 只有一个词，只认官网图标"
+ },
+ "apple": {
+  "status": "gh",
+  "name": "Apple",
+  "domain": "apple.com",
+  "official": "https://www.apple.com/mac/garageband/",
+  "acc": [
+   "apple.com"
+  ],
+  "why": "同可注册域"
+ },
+ "asana": {
+  "status": "gh",
+  "name": "Asana",
+  "domain": "asana.com",
+  "official": "https://asana.com/",
+  "acc": [
+   "asana.com"
+  ],
+  "why": "同可注册域"
+ },
+ "atlassian": {
+  "status": "gh",
+  "name": "Atlassian",
+  "domain": "atlassian.com",
+  "official": "https://www.atlassian.com/software/jira",
+  "acc": [
+   "atlassian.com"
+  ],
+  "why": "同可注册域"
+ },
+ "baseten": {
+  "status": "site",
+  "name": "Baseten",
+  "domain": "baseten.co",
+  "official": "https://www.baseten.co/",
+  "acc": [],
+  "why": "repo 只有一个词，只认官网图标",
+  "src": "https://www.datocms-assets.com/104802/1792619555-favicon.png",
+  "px": [
+   320,
+   320
+  ]
+ },
+ "blackmagicdesign": {
+  "status": "gh",
+  "name": "Blackmagic Design",
+  "domain": "blackmagicdesign.com",
+  "official": "https://www.blackmagicdesign.com/products/davinciresolve",
+  "acc": [
+   "blackmagicdesign.com"
+  ],
+  "why": "同可注册域"
+ },
+ "braintrust": {
+  "status": "site",
+  "name": "Braintrust",
+  "domain": "braintrust.dev",
+  "official": "https://www.braintrust.dev/",
+  "acc": [],
+  "why": "repo 只有一个词，只认官网图标",
+  "src": "https://www.braintrust.dev/icon180.png?v=2",
+  "px": [
+   180,
+   180
+  ]
+ },
+ "canva": {
+  "status": "gh",
+  "name": "Canva",
+  "domain": "canva.com",
+  "official": "https://www.canva.com/",
+  "acc": [
+   "canva.com"
+  ],
+  "why": "同可注册域"
+ },
+ "clickup": {
+  "status": "gh",
+  "name": "ClickUp",
+  "domain": "clickup.com",
+  "official": "https://clickup.com/",
+  "acc": [
+   "clickup.com"
+  ],
+  "why": "同可注册域"
+ },
+ "cockos": {
+  "status": "none",
+  "name": "",
+  "domain": "reaper.fm",
+  "official": "https://www.reaper.fm/",
+  "acc": [],
+  "why": "账号 ?「-」无官网线索"
+ },
+ "creately": {
+  "status": "gh",
+  "name": "Creately",
+  "domain": "creately.com",
+  "official": "https://creately.com/",
+  "acc": [
+   "creately.com"
+  ],
+  "why": "同可注册域"
+ },
+ "emby": {
+  "status": "none",
+  "name": "Emby",
+  "domain": "emby.media",
+  "official": "https://emby.media/",
+  "acc": [],
+  "why": "账号 user「Emby」无官网线索"
+ },
+ "figma": {
+  "status": "gh",
+  "name": "Figma",
+  "domain": "figma.com",
+  "official": "https://www.figma.com/",
+  "acc": [
+   "figma.com"
+  ],
+  "why": "同可注册域"
+ },
+ "framer": {
+  "status": "gh",
+  "name": "Framer",
+  "domain": "framer.com",
+  "official": "https://www.framer.com/",
+  "acc": [
+   "framer.com"
+  ],
+  "why": "同可注册域"
+ },
+ "galileo": {
+  "status": "none",
+  "name": "Galileo",
+  "domain": "galileo-ai.com",
+  "official": "https://galileo-ai.com/",
+  "acc": [],
+  "why": "repo 只有一个词，只认官网图标"
+ },
+ "google-gemini": {
+  "status": "gh",
+  "name": "google-gemini",
+  "domain": "google.com",
+  "official": "https://gemini.google.com/",
+  "acc": [
+   "google.dev"
+  ],
+  "why": "同可注册域"
+ },
+ "googleworkspace": {
+  "status": "gh",
+  "name": "Google Workspace",
+  "domain": "google.com",
+  "official": "https://workspace.google.com/",
+  "acc": [
+   "google.com"
+  ],
+  "why": "同可注册域"
+ },
+ "height": {
+  "status": "none",
+  "name": "Linkjun",
+  "domain": "height.app",
+  "official": "https://height.app/",
+  "acc": [],
+  "why": "账号 User「Linkjun」无官网线索"
+ },
+ "humanloop": {
+  "status": "none",
+  "name": "Humanloop",
+  "domain": "humanloop.com",
+  "official": "https://humanloop.com/",
+  "acc": [],
+  "why": "repo 只有一个词，只认官网图标"
+ },
+ "linear": {
+  "status": "gh",
+  "name": "Linear",
+  "domain": "linear.app",
+  "official": "https://linear.app/",
+  "acc": [
+   "linear.app"
+  ],
+  "why": "同可注册域"
+ },
+ "loom": {
+  "status": "site",
+  "name": "Loom",
+  "domain": "loom.com",
+  "official": "https://www.loom.com/",
+  "acc": [],
+  "why": "组织名含品牌词且账号未填官网",
+  "src": "https://cdn.loom.com/assets/favicons-loom/apple-touch-icon-180x180.png",
+  "px": [
+   180,
+   180
+  ]
+ },
+ "lucid": {
+  "status": "none",
+  "name": "Lucid Desktop",
+  "domain": "lucidchart.com",
+  "official": "https://www.lucidchart.com/",
+  "acc": [
+   "lucid-desktop.org"
+  ],
+  "why": "账号域名 lucid-desktop.org 与官网 lucidchart.com 不同"
+ },
+ "microsoft": {
+  "status": "gh",
+  "name": "Microsoft",
+  "domain": "microsoft.com",
+  "official": "https://www.microsoft.com/microsoft-365/microsoft-teams/",
+  "acc": [
+   "microsoft.com"
+  ],
+  "why": "同可注册域"
+ },
+ "mirohq": {
+  "status": "none",
+  "name": "",
+  "domain": "miro.com",
+  "official": "https://miro.com/",
+  "acc": [],
+  "why": "账号 organization「-」无官网线索（已按新规则重判）"
+ },
+ "mondaycom": {
+  "status": "gh",
+  "name": "monday.com",
+  "domain": "monday.com",
+  "official": "https://monday.com/",
+  "acc": [
+   "monday.com"
+  ],
+  "why": "同可注册域"
+ },
+ "motionapp": {
+  "status": "site",
+  "name": "",
+  "domain": "motionapp.com",
+  "official": "https://www.motionapp.com/",
+  "acc": [],
+  "why": "账号 ?「-」无官网线索（已按新规则重判）",
+  "src": "https://www.motionapp.com/webclip.png",
+  "px": [
+   256,
+   256
+  ]
+ },
+ "notionhq": {
+  "status": "gh",
+  "name": "Notion",
+  "domain": "notion.so",
+  "official": "https://www.notion.so/",
+  "acc": [],
+  "why": "组织名含品牌词且账号未填官网"
+ },
+ "openrouter": {
+  "status": "site",
+  "name": "OpenRouter",
+  "domain": "openrouter.ai",
+  "official": "https://openrouter.ai/",
+  "acc": [],
+  "why": "repo 只有一个词，只认官网图标",
+  "src": "https://openrouter.ai/apple-touch-icon.png",
+  "px": [
+   180,
+   180
+  ]
+ },
+ "patronus-ai": {
+  "status": "site",
+  "name": "Patronus AI",
+  "domain": "patronus.ai",
+  "official": "https://www.patronus.ai/",
+  "acc": [],
+  "why": "repo 只有一个词，只认官网图标",
+  "src": "https://cdn.prod.website-files.com/6ad02cfe6aeeb435b9c4e0f0/6adfff91f77467679914163c_p26-site-icon-outline-cube-apple-touch-icon.png",
+  "px": [
+   180,
+   180
+  ]
+ },
+ "plexinc": {
+  "status": "gh",
+  "name": "Plex",
+  "domain": "plex.tv",
+  "official": "https://www.plex.tv/",
+  "acc": [
+   "plex.tv"
+  ],
+  "why": "同可注册域"
+ },
+ "prezi": {
+  "status": "gh",
+  "name": "prezi.com",
+  "domain": "prezi.com",
+  "official": "https://prezi.com/",
+  "acc": [
+   "prezi.com"
+  ],
+  "why": "同可注册域"
+ },
+ "procreate": {
+  "status": "site",
+  "name": "Procreate",
+  "domain": "procreate.art",
+  "official": "https://procreate.art/",
+  "acc": [
+   "procreate.com"
+  ],
+  "why": "账号域名 procreate.com 与官网 procreate.art 不同（已按新规则重判）",
+  "src": "https://procreate-assets-cdn.procreate.com/_nuxt/apple-icon.DmK-mlNX.png",
+  "px": [
+   192,
+   192
+  ]
+ },
+ "productboard": {
+  "status": "gh",
+  "name": "Productboard",
+  "domain": "productboard.com",
+  "official": "https://www.productboard.com/",
+  "acc": [
+   "productboard.com"
+  ],
+  "why": "同可注册域"
+ },
+ "promptlayer": {
+  "status": "site",
+  "name": "PromptLayer",
+  "domain": "promptlayer.com",
+  "official": "https://www.promptlayer.com/",
+  "acc": [],
+  "why": "repo 只有一个词，只认官网图标",
+  "src": "https://www.promptlayer.com/icon.png?80871ce988069a1d",
+  "px": [
+   512,
+   512
+  ]
+ },
+ "replicate": {
+  "status": "site",
+  "name": "Replicate",
+  "domain": "replicate.com",
+  "official": "https://replicate.com/",
+  "acc": [],
+  "why": "repo 只有一个词，只认官网图标",
+  "src": "https://static.replicateassets.com/fe/f515dbec1576c6e88f37269da331708cba8aac28/favicon-CKiqAkf2.png",
+  "px": [
+   512,
+   512
+  ]
+ },
+ "serif": {
+  "status": "none",
+  "name": "serif",
+  "domain": "serif.com",
+  "official": "https://affinity.serif.com/designer/",
+  "acc": [],
+  "why": "账号 User「serif」无官网线索"
+ },
+ "shortcut": {
+  "status": "site",
+  "name": "Shortcut AS",
+  "domain": "shortcut.com",
+  "official": "https://shortcut.com/",
+  "acc": [
+   "shortcut.no"
+  ],
+  "why": "账号域名 shortcut.no 与官网 shortcut.com 不同（已按新规则重判）",
+  "src": "https://shortcut.com/favicons/production/apple-touch-icon.png",
+  "px": [
+   180,
+   180
+  ]
+ },
+ "sketch-hq": {
+  "status": "gh",
+  "name": "Sketch",
+  "domain": "sketch.com",
+  "official": "https://www.sketch.com/",
+  "acc": [
+   "sketch.com"
+  ],
+  "why": "同可注册域"
+ },
+ "slack": {
+  "status": "site",
+  "name": "Jason Hansen",
+  "domain": "slack.com",
+  "official": "https://slack.com/",
+  "acc": [],
+  "why": "账号 User「Jason Hansen」无官网线索（已按新规则重判）",
+  "src": "https://slack.com/favicon.ico",
+  "px": [
+   256,
+   256
+  ]
+ },
+ "smartdraw": {
+  "status": "none",
+  "name": "",
+  "domain": "smartdraw.com",
+  "official": "https://www.smartdraw.com/",
+  "acc": [],
+  "why": "账号 ?「-」无官网线索"
+ },
+ "spline-dev": {
+  "status": "none",
+  "name": "",
+  "domain": "spline.design",
+  "official": "https://spline.design/",
+  "acc": [],
+  "why": "账号 ?「-」无官网线索（已按新规则重判）"
+ },
+ "tallyso": {
+  "status": "site",
+  "name": "",
+  "domain": "tally.so",
+  "official": "https://tally.so/",
+  "acc": [],
+  "why": "账号 user「-」无官网线索（已按新规则重判）",
+  "src": "https://tally.so/apple-touch-icon.png",
+  "px": [
+   180,
+   180
+  ]
+ },
+ "todoist": {
+  "status": "gh",
+  "name": "Todoist Inc",
+  "domain": "todoist.com",
+  "official": "https://todoist.com/",
+  "acc": [
+   "todoist.com"
+  ],
+  "why": "同可注册域"
+ },
+ "trello": {
+  "status": "site",
+  "name": "",
+  "domain": "trello.com",
+  "official": "https://trello.com/",
+  "acc": [],
+  "why": "账号 user「-」无官网线索（已按新规则重判）",
+  "src": "https://www.trello.com/favicon.ico",
+  "px": [
+   256,
+   256
+  ]
+ },
+ "webflow": {
+  "status": "gh",
+  "name": "Webflow",
+  "domain": "webflow.com",
+  "official": "https://webflow.com/",
+  "acc": [
+   "webflow.com"
+  ],
+  "why": "同可注册域"
+ },
+ "whimsical": {
+  "status": "none",
+  "name": "Martin Schindler",
+  "domain": "whimsical.com",
+  "official": "https://whimsical.com/",
+  "acc": [],
+  "why": "账号 user「Martin Schindler」无官网线索（已按新规则重判）"
+ },
+ "wrike": {
+  "status": "gh",
+  "name": "Wrike",
+  "domain": "wrike.com",
+  "official": "https://www.wrike.com/",
+  "acc": [
+   "wrike.com"
+  ],
+  "why": "同可注册域"
+ },
+ "zoom": {
+  "status": "gh",
+  "name": "Zoom",
+  "domain": "zoom.us",
+  "official": "https://zoom.us/",
+  "acc": [
+   "zoom.us"
+  ],
+  "why": "同可注册域"
+ }
+}

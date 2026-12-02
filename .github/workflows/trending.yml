@@ -1,6 +1,7 @@
 name: Refresh trending snapshots
 
-# 每 4 小时抓一次 GitHub 热榜快照，写成 data/trending-{day,week,month}.json 提交回仓库。
+# 每 4 小时抓一次 GitHub 趋势榜（github.com/trending 的 daily/weekly/monthly），写成 data/trending-{day,week,month}.json 提交回仓库。
+# 抓不到趋势榜时脚本自己退回 Search API 的「窗口内新建 + 星标门槛」口径，并在快照里写 source:"search"。
 # 前端优先读这些同源静态文件（大陆用户直连 api.github.com 不稳），失败再回退 GitHub API 直连。
 on:
   schedule:

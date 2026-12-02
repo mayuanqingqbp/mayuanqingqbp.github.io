@@ -143,9 +143,42 @@ if(Test-Path -LiteralPath $iconsJs){
     if(-not (Test-Path -LiteralPath (Join-Path $root ($f.TrimStart('/') -replace '/','\')))){ $missing++ }
   }
   if($missing){ $fail.Add("data/icons.js 有 $missing 条指向不存在的图标文件（重跑 scripts/fetch-icons.ps1）") }
-  else { "图标: $($paths.Count) 个仓库头像全部存在" }
+  else { "图标: $($paths.Count) 个卡片图标全部存在" }
 } else {
   $fail.Add('缺少 data/icons.js：跑 scripts/fetch-icons.ps1 生成卡片图标清单')
+}
+
+# ---------- 3b. 闭源条目头像口径：图标必须先过品牌核对 ----------
+# 闭源条目的 repo 只是头像线索（站点不发它的链接）。原先直接按 owner 抓 GitHub 头像，
+# 结果把陌生人/同名公司的头像挂到 Slack、Lucidchart、Shortcut、Height、Affinity 上（2026-12-02 发现）。
+# 现在的口径：GitHub 账号域名与条目官网同域（或组织名即品牌）才用账号头像；
+# 否则用官网自己的方形图标；两者都没有就不留图标，卡片退回首字母。核对结论缓存在 scripts/icon-brand.json。
+$bmapPath=Join-Path $root 'scripts\icon-brand.json'
+if(-not (Test-Path $bmapPath)){
+  $fail.Add('缺 scripts/icon-brand.json：闭源条目头像没有品牌核对记录（跑 scripts/brand-icons.py 生成）')
+} else {
+  $bmap=Get-Content $bmapPath -Raw -Encoding UTF8 | ConvertFrom-Json
+  $dtxt=[IO.File]::ReadAllText((Join-Path $root 'data\tools-data.js'),[Text.Encoding]::UTF8)
+  $ck=@{}
+  foreach($om in [regex]::Matches($dtxt,'\{[^{}]*\}')){
+    if($om.Value -notmatch 'lic:"Proprietary"'){ continue }
+    $rm=[regex]::Match($om.Value,'repo:"([^"/"]+)')
+    if($rm.Success){ $ck[$rm.Groups[1].Value.ToLower()]=$true }
+  }
+  $initials=0; $siteMiss=@(); $noVerify=@()
+  foreach($k in $ck.Keys){
+    $webp=Join-Path $root ('assets\icons\'+$k+'.webp')
+    $st=$bmap.$k.status
+    if(Test-Path $webp){
+      if($st -ne 'gh' -and $st -ne 'site'){ $noVerify+="$k($st)" }
+    } else {
+      $initials++
+      if($st -eq 'site'){ $siteMiss+=$k }
+    }
+  }
+  if($noVerify.Count){ $fail.Add("闭源条目有图标但品牌核对没过（应删图走首字母）：$($noVerify -join ', ')") }
+  if($siteMiss.Count){ $fail.Add("闭源条目品牌核对要求用官网图标，但文件不在：$($siteMiss -join ', ')（重跑 scripts/brand-icons.py）") }
+  if(-not $noVerify.Count -and -not $siteMiss.Count){ "闭源头像口径: $($ck.Keys.Count) 个闭源图标键都有品牌核对记录，其中 $initials 个无可信图标走首字母" }
 }
 
 # 生成页共享样式（tools.css）必须与首页同一套字体，避免 500 个工具页中文标题回落系统字
@@ -324,7 +357,24 @@ else{
       }
     }
   } else { $fail.Add('scripts/gen-trending.mjs 的 RANGES 未找到（热榜窗口有三份拷贝，必须一起校验）') }
-  # 首页文案里也写了门槛数字（FAQ 的 JSON-LD 与可见问答各一处、功能清单、hero 统计各一处）。
+  # 主源档位：gen-trending.mjs 的 SINCE 必须与窗口档位一一对应，app.js 的 TREND_WINDOW 要有对应中文标签。
+  # 少一档的效果是「页面有个月按钮，快照却还在按兜底口径抓」，肉眼看不出来，只能靠这条检查兜住。
+  $gs=[regex]::Match([IO.File]::ReadAllText((Join-Path $root 'scripts\gen-trending.mjs'),[Text.Encoding]::UTF8),'const SINCE\s*=\s*(\{.*?\});')
+  if(-not $gs.Success){ $fail.Add('scripts/gen-trending.mjs 没有 SINCE 映射（热榜主源是 github.com/trending 的日/周/月榜）') }
+  else{
+    $bodyS=$gs.Groups[1].Value
+    $keysS=@([regex]::Matches($bodyS,'(\w+)\s*:\s*.(daily|weekly|monthly).') | ForEach-Object { $_.Groups[1].Value })
+    if(($keysS | Sort-Object) -join '|' -ne (($keysA | Sort-Object) -join '|')){
+      $fail.Add("gen-trending.mjs 的 SINCE 档位与窗口档位不一致（SINCE: $($keysS -join '/')，窗口: $($keysA -join '/')）")
+    }
+  }
+  $tw=[regex]::Match($appJs,'const TREND_WINDOW\s*=\s*(\{.*?\});')
+  if(-not $tw.Success){ $fail.Add('app.js 没有 TREND_WINDOW（热榜徽章写「+N★/24h」这类窗口后缀，三档都要有）') }
+  else{
+    $keysW=@([regex]::Matches($tw.Groups[1].Value,'(\w+)\s*:\s*''[^'']+''') | ForEach-Object { $_.Groups[1].Value })
+    foreach($k in $keysA){ if(-not ($keysW -contains $k)){ $fail.Add("app.js 的 TREND_WINDOW 缺少档位 $k 的窗口后缀") } }
+  }
+  # 首页文案里写了兜底口径的门槛数字（FAQ 的 JSON-LD 与可见问答各一处）。
   # 代码改了文案没跟着改，就会出现「页面说 200★ 起、快照其实按 10★ 抓」——2026-12-02 day 改档时正是这个坑。
   $gD=[regex]::Match($bodyA,'day\s*:\s*\{\s*days:\s*(\d+)\s*,\s*stars:\s*(\d+)')
   $gW=[regex]::Match($bodyA,'week\s*:\s*\{\s*days:\s*(\d+)\s*,\s*stars:\s*(\d+)')
@@ -332,15 +382,13 @@ else{
   if(-not ($gD.Success -and $gW.Success -and $gM.Success)){
     $fail.Add('热榜窗口 day/week/month 无法从 app.js 解析，首页文案无从核对')
   } else {
-    $faq1="近 $($gD.Groups[1].Value) 天创建、星标 $($gD.Groups[2].Value) 以上"
-    $faqN=([regex]::Matches($html,[regex]::Escape($faq1))).Count
-    if($faqN -lt 2){ $fail.Add("index.html 里「$faq1」只出现 $faqN 次（FAQ 的 JSON-LD 与可见问答各要一处，门槛改了要一起改）") }
     $feat="天 $($gD.Groups[2].Value) 星、周 $($gW.Groups[2].Value) 星、月 $($gM.Groups[2].Value) 星"
-    if($html -notmatch [regex]::Escape($feat)){ $fail.Add("index.html 功能清单里的门槛与 TREND_RANGES 不一致（应为「$feat」）") }
-    $barsN=@([int]$gD.Groups[2].Value,[int]$gW.Groups[2].Value,[int]$gM.Groups[2].Value)
-    $barMin=($barsN | Measure-Object -Minimum).Minimum
-    $barMax=($barsN | Measure-Object -Maximum).Maximum
-    if($html -notmatch [regex]::Escape("$barMin–$barMax")){ $fail.Add("index.html 的门槛统计应写「$barMin–$barMax★」（三档最小值–最大值）") }
+    $featN=([regex]::Matches($html,[regex]::Escape($feat))).Count
+    if($featN -lt 2){ $fail.Add("index.html 里兜底口径门槛「$feat」只出现 $featN 次（FAQ 的 JSON-LD 与可见问答各要一处，门槛改了要一起改）") }
+    # 主源是 GitHub 趋势榜：两处问答都要说明主源，不能只写 Search API 口径
+    $srcN=([regex]::Matches($html,'GitHub 趋势榜')).Count
+    if($srcN -lt 2){ $fail.Add("index.html 里「GitHub 趋势榜」只出现 $srcN 次（热榜主源换了，FAQ 两处要一起说明）") }
+    if($html -match '各窗口的入选门槛'){ $fail.Add('index.html 还留着「各窗口的入选门槛」的统计（主源已按窗口内涨星排，门槛只适用于兜底口径）') }
   }
   if(-not $fail.Count){ "热榜时间窗口: $($keysA -join '/') 前端 / 函数 / Actions 三处一致" }
 }
@@ -361,10 +409,17 @@ foreach($range in @('day','week','month')){
     }
   }
   if($bad.Count){ $fail.Add("data/trending-$range.json 有 $($bad.Count) 条缺 github url 或混入原始 html_url 字段（例：$($bad[0])）"); $trendShapeOk=$false }
+  # 主源/兜底要写明；按趋势榜抓的每条都得带窗口内涨星（前端徽章靠它），否则就是数据没按新口径生成
+  if($tj.source -ne 'trending' -and $tj.source -ne 'search'){ $fail.Add("data/trending-$range.json 没有 source 字段（trending / search 之外一律按数据不可信处理）"); $trendShapeOk=$false }
+  if($tj.source -eq 'trending'){
+    $noGain=@($tj.items | Where-Object { -not $_.gain })
+    if($noGain.Count){ $fail.Add("data/trending-$range.json 按趋势榜生成但有 $($noGain.Count) 条没有 gain（例：$($noGain[0].full_name)）"); $trendShapeOk=$false }
+  }
+  if($tj.source -eq 'search' -and (-not $tj.bar -or -not $tj.wantBar)){ $fail.Add("data/trending-$range.json 是兜底口径却没写 bar/wantBar，页面无法说明门槛"); $trendShapeOk=$false }
 }
 if($appJs -notmatch 'html_url\?mapRepo'){ $fail.Add('app.js 没有按条区分快照/GitHub 原始 item（缺 it.html_url?mapRepo(it):it 守卫），二次 mapRepo 会丢 url') }
-if($appJs -notmatch 'osc-trending-v3'){ $fail.Add('app.js 热榜缓存键不是 osc-trending-v3（被二次映射污染的旧缓存没有作废）') }
-if($trendShapeOk -and $appJs -match 'html_url\?mapRepo'){ "热榜数据形状: 3 个快照 JSON 的 items 均带 url，app.js 带原始 item 守卫" }
+if($appJs -notmatch 'osc-trending-v4'){ $fail.Add('app.js 热榜缓存键不是 osc-trending-v4（换主源前的旧口径缓存没有作废）') }
+if($trendShapeOk -and $appJs -match 'html_url\?mapRepo'){ "热榜数据形状: 3 个快照 JSON 的 items 均带 url，source/gain 齐，app.js 带原始 item 守卫" }
 
 # ---------- 5. releases.mjs 的仓库清单须与 REPOS_DL(type=A) 一致 ----------
 $rTxt=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)

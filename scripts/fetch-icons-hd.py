@@ -19,11 +19,23 @@ SIZE = 168  # 落盘尺寸，2 倍屏下覆盖 84px 的最大显示
 QUALITY = 85
 
 data = open(os.path.join(ROOT, "data", "tools-data.js"), encoding="utf-8").read()
+# 闭源条目的头像先过 scripts/brand-icons.py 的品牌核对：
+# status=site 用官网抓来的图标（文件已在 assets/icons 下），status=none 说明 GitHub 上那个账号不是品牌方，
+# 一律不抓、并删掉旧图，让卡片退回首字母（原先就是把陌生人头像放上去了）。
+brand = {}
+bmap = os.path.join(ROOT, "scripts", "icon-brand.json")
+if os.path.exists(bmap):
+    brand = json.load(open(bmap, encoding="utf-8"))
 owners = {}
 for m in re.finditer(r'repo:"([^/"]+)/[^"]*"', data):
     o = m.group(1).strip()
     if re.fullmatch(r"[A-Za-z0-9](|-?[A-Za-z0-9-]{0,38}[A-Za-z0-9])", o or ""):
         owners.setdefault(o.lower(), o)
+# repo 只有一个词的闭源条目（例如 repo:"replicate"）不在上面的 owner/ 形状里：
+# 它们只可能由 brand-icons.py 用官网图标补上，这里登记进来免得图标被当孤儿删掉（不登记就不进 icons.js）。
+for k, v in brand.items():
+    if v.get("status") == "site":
+        owners.setdefault(k, k)
 print(f"repo 所有者: {len(owners)}")
 
 
@@ -97,6 +109,18 @@ def reencode_one(webp):
 ok = skip = miss = fail = 0
 for key, owner in owners.items():
     webp = os.path.join(ICON_DIR, f"{key}.webp")
+    st = (brand.get(key) or {}).get("status")
+    if st in ("site", "none"):
+        if st == "none":
+            if os.path.exists(webp):
+                os.remove(webp)
+                print(f"  删 {key}.webp：GitHub 账号 {owner} 不是品牌方，走首字母")
+        elif not os.path.exists(webp):
+            print(
+                f"  {key}：品牌核对判定应使用官网图标，但文件不在（先跑 scripts/brand-icons.py）"
+            )
+        skip += 1
+        continue
     if REENCODE:
         if os.path.exists(webp) and reencode_one(webp):
             ok += 1

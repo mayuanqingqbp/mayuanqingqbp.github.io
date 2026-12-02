@@ -1,5 +1,6 @@
-// /api/trending —— 服务端抓取 GitHub 实时热榜（按 ?range=day|week|month 选择时间窗口）
-// 内存缓存 10 分钟（按窗口分开缓存）；配置 GITHUB_TOKEN 后限额从 10 次/分提升到 30 次/分（Search API）。
+// /api/trending —— 兜底用的服务端抓取（GitHub Search API 口径：窗口内新建 + 星标门槛）。
+// 主数据源是 scripts/gen-trending.mjs 抓的 GitHub 趋势榜快照 data/trending-<档>.json；
+// 这个函数只在 window.USE_NETLIFY_API=true 时被前端调用（Netlify 时代的逃生口），口径不同，页面会标出来。
 // 窗口与星数门槛必须与 assets/app.js 的 TREND_RANGES 完全一致（check-build.ps1 会校验）。
 // 输出字段严格对齐前端 mapRepo：name / full_name / desc / cat / lang / stars / created / url / tags / live
 const TTL = 10 * 60 * 1000;
@@ -72,7 +73,7 @@ export default async (req) => {
     tags: (r.topics || []).slice(0, 4),
     live: true,
   }));
-  cache.t = Date.now(); cache.d = { ts: Date.now(), items, range };
+  cache.t = Date.now(); cache.d = { ts: Date.now(), items, range, source: 'search' };
   // 强制刷新的响应不能让 CDN 缓存，否则后续 ?refresh=1 会直接命中边缘缓存，
   // 请求根本到不了函数，表现为「刷新了但时间没变」。
   return new Response(JSON.stringify(cache.d), { headers: jsonHeaders(force ? 0 : 600) });

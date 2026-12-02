@@ -57,18 +57,20 @@ function altOf(d){
 }
 
 /* ============================================================
-   实时热榜 —— 抓取 GitHub Search API（按 天 / 周 / 月 时间窗口新上榜）
-   窗口与星数门槛必须与 netlify/functions/trending.mjs 的 RANGES 完全一致。
+   实时热榜 —— 主数据源 GitHub 趋势榜（日 / 周 / 月，按窗口内涨星），
+   抓不到时退回 GitHub Search API 的「窗口内新建 + 当前星标」口径
    ============================================================ */
 /* 时间窗口：前端与 netlify/functions/trending.mjs、scripts/gen-trending.mjs 三处必须一致（check-build.ps1 会校验）。
+   这组数字现在只用于兜底口径（快照抓不到趋势榜时）；主源是 github.com/trending 的日/周/月榜单，
+   由 scripts/gen-trending.mjs 抓成同源快照 data/trending-<档>.json，条目带 gain（窗口内涨星）。
    day 的门槛原先是 200★，实测 Search API 在「近 1 天新建」里一条都返回不出（200/100/50★ 都是 0 条，30★ 只有 2 条），
-   「天」这一档等于空页。2026-12-02 实测：>10★ 得 7 条、>5★ 得 11 条、>3★ 得 22 条（再低就混进批量刷星的垃圾仓库），
-   所以定 10★：数量小但真实非空。week/month 实测 34 条 / 60 条（上限 60），不动。 */
+   所以定 10★：数量小但真实非空（2026-12-02 实测 >10★ 得 7 条、>5★ 得 11 条、>3★ 得 22 条）。 */
 const TREND_RANGES={day:{days:1,stars:10},week:{days:7,stars:500},month:{days:30,stars:1500}};
+const TREND_WINDOW={day:'24h',week:'7d',month:'30d'};
 const RANGE_KEY='osc-trend-range';
 function savedTrendRange(){try{const r=localStorage.getItem(RANGE_KEY);return TREND_RANGES[r]?r:'month';}catch(e){return 'month';}}
 function trendQuery(range){const r=TREND_RANGES[range]||TREND_RANGES.month;const d=new Date();d.setDate(d.getDate()-r.days);return `created:>${d.toISOString().slice(0,10)} stars:>${r.stars}`;}
-const CACHE_KEY='osc-trending-v3', CACHE_TTL=10*60*1000; // v2→v3：v2 里存的是被二次 mapRepo 弄坏的数据（缺 url、stars=0），换 key 让它们直接作废
+const CACHE_KEY='osc-trending-v4', CACHE_TTL=10*60*1000; // v3→v4：热榜主源换成 GitHub 趋势榜（条目带 gain），旧缓存里的 Search API 口径条目直接作废；v2→v3 是被二次 mapRepo 弄坏的数据（缺 url、stars=0）
 // 缓存按时间窗口分开存，切「今日 / 本周 / 本月」互不覆盖
 function cacheKeyOf(range){return CACHE_KEY+':'+(TREND_RANGES[range]?range:'month');}
 
@@ -146,10 +148,13 @@ function refreshTrending(force,range){
     // （url/desc/stars 现成），只有 GitHub API 直连兜底返回原始 item（html_url/stargazers_count）。
     // 对已对齐的 item 再 map 一遍会丢 url（href 变空、点击不跳转）、stars=0、desc 变「暂无描述」（2026-12-01 线上事故）。
     const out={ts:Date.now(), range, items:(data.items||[]).map(it=>it&&it.html_url?mapRepo(it):it)};
+    // 直连 GitHub API 兜底返回的是原始 item（带 html_url），口径就是 Search API；快照自己声明 source。
+    if(!data.source && (data.items||[]).some(it=>it&&it.html_url)) out.source='search';
     // 快照里带实际生效的门槛（bar）与原定门槛（wantBar）：某个窗口当次为空时抓取脚本会降档，
-    // 页面要把降档说清楚，不能继续按原门槛的文案显示。
+    // 页面要把降档说清楚，不能继续按原门槛的文案显示。source 说明这一份是趋势榜还是兜底口径。
     if(typeof data.bar==='number') out.bar=data.bar;
     if(typeof data.wantBar==='number') out.wantBar=data.wantBar;
+    if(data.source==='trending'||data.source==='search') out.source=data.source;
     try{localStorage.setItem(cacheKeyOf(range),JSON.stringify(out));}catch(e){}
     return out;
   })().finally(()=>{trendInflight[range]=null;});
@@ -183,6 +188,8 @@ const tagRowEl=document.getElementById('tagRow');
 const trRangeEl=document.getElementById('trRange');
 
 const state={tab:'curated',cat:'all',q:'',lang:'all',minStars:0,sort:'default',trending:null,limit:0,favOnly:false,trendRange:savedTrendRange(),tags:{plat:[],feat:[],lic:[]}};
+// 用户在热榜里手动选过「按星标」才按星标排；否则按趋势榜的窗口内涨星排（与榜单序号一致）
+let trendSortManual=false;
 
 /* ============================================================
    收藏 / 对比 —— 纯前端，localStorage 持久化（不上传、不追踪）
@@ -389,15 +396,17 @@ function cardHTML(d){
   </div>`;
 }
 
-/* 实时热榜专用：横排榜单行（序号 | 名称+一句话 | 星标/语言/上榜日期） */
+/* 实时热榜专用：横排榜单行（序号 | 名称+窗口内涨星 | 星标/语言/上榜日期） */
+function fmtGain(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function rowHTML(d,rank){
   const num=String(rank).padStart(2,'0');
   const href=d.url||(d.full_name?'https://github.com/'+d.full_name:'');
+  const gainChip=d.gain>0?`<span class="gain">+${fmtGain(d.gain)}★/${esc(TREND_WINDOW[state.trendRange]||'')}</span>`:'';
   return `<a class="row" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-cat="${esc(d.cat)}" data-repo="${esc(d.full_name||d.url)}">
     ${specimenHTML(d)}
     <span class="row-rank">${num}</span>
     <span class="row-main">
-      <span class="row-name">${esc(d.name)}${GH_ARROW}</span>
+      <span class="row-name">${esc(d.name)}${gainChip}${GH_ARROW}</span>
       <span class="row-desc">${esc(d.desc)}</span>
     </span>
     <span class="row-side">
@@ -460,6 +469,7 @@ function filteredList(){
     return true;
   });
   if(state.sort==='name')list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
+  else if(state.sort==='gain')list=[...list].sort((a,b)=>(b.gain||0)-(a.gain||0)||(b.stars||0)-(a.stars||0));
   else if(state.sort==='stars')list=[...list].sort((a,b)=>(b.stars||0)-(a.stars||0));
   return list;
 }
@@ -524,18 +534,23 @@ function render(){
     // 抓取脚本遇到窗口为空时会把门槛降档（并把 bar/wantBar 写进快照），这里如实说明，不假装还是原门槛
     const b=state.trending.bar, wb=state.trending.wantBar;
     const barNote=(typeof b==='number'&&typeof wb==='number'&&b<wb)?` · 本次抓取的门槛降到 ${b}★（原定 ${wb}★ 的窗口这一次没有结果）`:'';
+    // 主源是 GitHub 趋势榜；抓不到时脚本退回「窗口内新建」口径，这里如实标出来，不让两种口径看着一样
+    const srcNote=state.trending.source==='search'?' · 本次为兜底口径：按窗口内新建加当前星标抓取，不是趋势榜':(state.trending.source==='trending'?' · 数据源 GitHub 趋势榜（按窗口内涨星排序）':'');
     updatedEl.textContent=(state.trending.offline
       ? `离线缓存 · ${hm}`
-      : (state.trending.stale ? `缓存 ${hm} · 刷新中…` : `热榜更新于 ${hm}`))+barNote;
+      : (state.trending.stale ? `缓存 ${hm} · 刷新中…` : `热榜更新于 ${hm}`))+srcNote+barNote;
   }
 
   // 排序选项随标签变化；重设 innerHTML 后必须把当前值写回，否则下拉框会跳回第一项
   // 精选 / 小众也能按星标排序（快照数据来自 data/stars.js），无星标的闭源条目自然排末尾
-  // 精简为两种：默认精选顺序 / 按星标。A–Z 交给搜索，不再多占一个选项
-  const wanted=isTrend?'stars':(state.sort==='stars'?'stars':'default');
+  // 热榜默认按趋势榜口径排（窗口内涨星，与榜单序号一致）；退回兜底口径时没有 gain，只能按星标。
+  // 注意不能用「此刻有没有 gain」反过来写死 state.sort：首次进热榜时数据还没到，
+  // 那样会把 stars 写进 state，数据到了也改不回来（实测过：首屏按星标、再点一次才按涨星）。
+  const hasGain=isTrend&&state.trending&&(state.trending.items||[]).some(d=>d.gain>0);
+  const wanted=isTrend?(hasGain?(trendSortManual?'stars':'gain'):'stars'):(state.sort==='stars'?'stars':'default');
   state.sort=wanted;
   sortEl.innerHTML=isTrend
-    ? `<option value="stars">按星标 ↓</option>`
+    ? (hasGain?`<option value="gain">按窗口内涨星 ↑</option><option value="stars">按星标 ↓</option>`:`<option value="stars">按星标 ↓</option>`)
     : `<option value="default">默认顺序</option><option value="stars">按星标 ↓</option>`;
   sortEl.value=wanted;
 }
@@ -640,7 +655,7 @@ function clearFilters(){
   state.q='';qEl.value='';
   state.cat='all';state.lang='all';if(langEl)langEl.value='all';
   state.minStars=0;if(starsEl)starsEl.value='0';
-  state.sort='default';if(sortEl)sortEl.value='default';
+  state.sort='default';if(sortEl)sortEl.value='default';trendSortManual=false;
   state.tags.plat.length=0;state.tags.feat.length=0;state.tags.lic.length=0;
   state.limit=pageSize();
   buildPills();buildTagRow();render();
@@ -730,7 +745,7 @@ function activateTab(tab,opts){
   guidesEl.hidden=tab!=='guides';overviewEl.hidden=tab!=='overview';introEl.hidden=isFull;
   if(isFull)return;
   state.cat='all';state.minStars=0;if(starsEl)starsEl.value='0';
-  state.sort=tab==='trending'?'stars':'default';
+  state.sort='default';trendSortManual=false;
   state.tags.plat.length=0;state.tags.feat.length=0;state.tags.lic.length=0;
   state.limit=pageSize();
   buildPills();buildLangOptions();buildTagRow();
@@ -908,7 +923,7 @@ qEl.addEventListener('input',e=>{
 qEl.addEventListener('keydown',e=>{
   if(e.key==='Enter'){clearTimeout(qTimer);state.q=e.target.value;state.limit=pageSize();render();}
 });
-sortEl.addEventListener('change',e=>{state.sort=e.target.value;state.limit=pageSize();render();});
+sortEl.addEventListener('change',e=>{state.sort=e.target.value;trendSortManual=state.tab==='trending'&&e.target.value==='stars';state.limit=pageSize();render();});
 langEl.addEventListener('change',e=>{state.lang=e.target.value;state.limit=pageSize();render();});
 starsEl.addEventListener('change',e=>{state.minStars=+e.target.value;state.limit=pageSize();render();});
 refreshEl.addEventListener('click',async()=>{

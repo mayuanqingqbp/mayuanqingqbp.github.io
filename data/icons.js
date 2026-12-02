@@ -1,6 +1,6 @@
 /* 生成物：由 scripts/fetch-icons-hd.py 抓 github.com/<owner>.png?size=128 转 WebP 得到，勿手改。
  * 抓不到图标的条目走 app.js 里的首字母兜底。
- * 共 390 个所有者。 */
+ * 共 398 个所有者。 */
 const ICONS = {
   "microsoft":"/assets/icons/microsoft.webp",
   "neovim":"/assets/icons/neovim.webp",
@@ -121,7 +121,6 @@ const ICONS = {
   "canva":"/assets/icons/canva.webp",
   "framer":"/assets/icons/framer.webp",
   "webflow":"/assets/icons/webflow.webp",
-  "serif":"/assets/icons/serif.webp",
   "procreate":"/assets/icons/procreate.webp",
   "atlassian":"/assets/icons/atlassian.webp",
   "linear":"/assets/icons/linear.webp",
@@ -129,11 +128,15 @@ const ICONS = {
   "clickup":"/assets/icons/clickup.webp",
   "asana":"/assets/icons/asana.webp",
   "mondaycom":"/assets/icons/mondaycom.webp",
+  "trello":"/assets/icons/trello.webp",
+  "37signals":"/assets/icons/37signals.webp",
   "airtable":"/assets/icons/airtable.webp",
   "slack":"/assets/icons/slack.webp",
   "zoom":"/assets/icons/zoom.webp",
+  "loom":"/assets/icons/loom.webp",
   "googleworkspace":"/assets/icons/googleworkspace.webp",
   "todoist":"/assets/icons/todoist.webp",
+  "tallyso":"/assets/icons/tallyso.webp",
   "nginx":"/assets/icons/nginx.webp",
   "elastic":"/assets/icons/elastic.webp",
   "rabbitmq":"/assets/icons/rabbitmq.webp",
@@ -244,12 +247,11 @@ const ICONS = {
   "drawpile":"/assets/icons/drawpile.webp",
   "mypaint":"/assets/icons/mypaint.webp",
   "pintaproject":"/assets/icons/pintaproject.webp",
-  "lucid":"/assets/icons/lucid.webp",
   "creately":"/assets/icons/creately.webp",
   "prezi":"/assets/icons/prezi.webp",
   "shortcut":"/assets/icons/shortcut.webp",
-  "height":"/assets/icons/height.webp",
   "wrike":"/assets/icons/wrike.webp",
+  "motionapp":"/assets/icons/motionapp.webp",
   "productboard":"/assets/icons/productboard.webp",
   "mattermost-community":"/assets/icons/mattermost-community.webp",
   "taigaio":"/assets/icons/taigaio.webp",
@@ -391,5 +393,11 @@ const ICONS = {
   "zellij-org":"/assets/icons/zellij-org.webp",
   "netdata":"/assets/icons/netdata.webp",
   "victoriametrics":"/assets/icons/victoriametrics.webp",
-  "duplicati":"/assets/icons/duplicati.webp"
+  "duplicati":"/assets/icons/duplicati.webp",
+  "baseten":"/assets/icons/baseten.webp",
+  "braintrust":"/assets/icons/braintrust.webp",
+  "openrouter":"/assets/icons/openrouter.webp",
+  "patronus-ai":"/assets/icons/patronus-ai.webp",
+  "promptlayer":"/assets/icons/promptlayer.webp",
+  "replicate":"/assets/icons/replicate.webp"
 };
