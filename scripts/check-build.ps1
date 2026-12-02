@@ -419,6 +419,9 @@ foreach($range in @('day','week','month')){
 }
 if($appJs -notmatch 'html_url\?mapRepo'){ $fail.Add('app.js 没有按条区分快照/GitHub 原始 item（缺 it.html_url?mapRepo(it):it 守卫），二次 mapRepo 会丢 url') }
 if($appJs -notmatch 'osc-trending-v4'){ $fail.Add('app.js 热榜缓存键不是 osc-trending-v4（换主源前的旧口径缓存没有作废）') }
+# 「热榜更新于」必须显示快照自己的抓取时间（Actions 每 4 小时抓一次），不能写成用户打开页面的那一刻，
+# 否则页面永远显示「刚刚」，用户分不清这份快照是新抓的还是几小时前的
+if($appJs -notmatch "typeof data\.ts==='number'\?data\.ts"){ $fail.Add('app.js 把快照 ts 覆盖成 Date.now()：热榜的「更新于」要按快照自己的抓取时间显示') }
 if($trendShapeOk -and $appJs -match 'html_url\?mapRepo'){ "热榜数据形状: 3 个快照 JSON 的 items 均带 url，source/gain 齐，app.js 带原始 item 守卫" }
 
 # ---------- 5. releases.mjs 的仓库清单须与 REPOS_DL(type=A) 一致 ----------

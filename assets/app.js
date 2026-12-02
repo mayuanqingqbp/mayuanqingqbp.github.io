@@ -147,7 +147,9 @@ function refreshTrending(force,range){
     // 两种返回形状要分开：同源快照（data/trending-*.json）和函数返回的已是前端对齐好的 item
     // （url/desc/stars 现成），只有 GitHub API 直连兜底返回原始 item（html_url/stargazers_count）。
     // 对已对齐的 item 再 map 一遍会丢 url（href 变空、点击不跳转）、stars=0、desc 变「暂无描述」（2026-12-01 线上事故）。
-    const out={ts:Date.now(), range, items:(data.items||[]).map(it=>it&&it.html_url?mapRepo(it):it)};
+    // ts 用快照自己的抓取时间（Actions 每 4 小时抓一次），别让页面把「更新于」显示成用户打开页面的那一刻；
+    // 只有兜底直连 GitHub API 这一路没有抓取时间，才用当前时间。
+    const out={ts:typeof data.ts==='number'?data.ts:Date.now(), range, items:(data.items||[]).map(it=>it&&it.html_url?mapRepo(it):it)};
     // 直连 GitHub API 兜底返回的是原始 item（带 html_url），口径就是 Search API；快照自己声明 source。
     if(!data.source && (data.items||[]).some(it=>it&&it.html_url)) out.source='search';
     // 快照里带实际生效的门槛（bar）与原定门槛（wantBar）：某个窗口当次为空时抓取脚本会降档，
