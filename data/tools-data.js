@@ -219,7 +219,7 @@ const DATA = [
       "GPU 利用率高，性能不差",
       "流程可视化，调试时定位问题快"
     ],
-    tags:["图像生成","工作流","节点"], lang:"Python", lic:"GPL-3.0", repo:"comfyanonymous/ComfyUI" },
+    tags:["图像生成","工作流","节点"], lang:"Python", lic:"GPL-3.0", repo:"Comfy-Org/ComfyUI" },
 
   { name:"LocalAI", cat:"ai",
     desc:"本地跑 AI 模型的运行时，接口兼容 OpenAI API。",
@@ -270,7 +270,7 @@ const DATA = [
       "开源，跨平台",
       "设计资产管理与导出支持"
     ],
-    tags:["矢量","UI设计"], lang:"TypeScript", lic:"MIT", repo:"" ,official:"https://gouache.com/"},
+    tags:["矢量","UI设计"], lang:"TypeScript", lic:"MIT", repo:"", official:"https://gouache.com/"},
 
   { name:"GIMP",       cat:"design",
     desc:"开源位图图像编辑器，图层蒙版俱全，Photoshop 的替代。",
@@ -1090,7 +1090,7 @@ const DATA = [
       "权限、分支保护、审计，企业能力齐",
       "开源（MIT，CE 版），跨平台，功能完整"
     ],
-    tags:["DevOps","代码托管","CI/CD"], lang:"Ruby", lic:"MIT", repo:"" ,official:"https://gitlab.com/gitlab-org/gitlab"},
+    tags:["DevOps","代码托管","CI/CD"], lang:"Ruby", lic:"MIT", repo:"", official:"https://gitlab.com/gitlab-org/gitlab"},
 
   { name:"Gradle",  cat:"dev",
     desc:"Java/Android 构建工具，Kotlin DSL 顺手。",
@@ -1181,7 +1181,7 @@ const DATA = [
       "自动化脚本的老底座",
       "开源（GPL-3.0），跨平台，历史久"
     ],
-    tags:["Shell","终端","脚本"], lang:"C", lic:"GPL-3.0", repo:"bash/bash" },
+    tags:["Shell","终端","脚本"], lang:"C", lic:"GPL-3.0", repo:"", official:"https://www.gnu.org/software/bash/" },
 
   { name:"Make",    cat:"dev",
     desc:"经典构建工具，Makefile 写依赖和目标。",
@@ -1415,7 +1415,7 @@ const DATA = [
       "实验和数据能关联起来",
       "开源（Apache-2.0），跨平台，数据这边标准"
     ],
-    tags:["数据","版本控制","ML"], lang:"Python", lic:"Apache-2.0", repo:"iterative/dvc" },
+    tags:["数据","版本控制","ML"], lang:"Python", lic:"Apache-2.0", repo:"treeverse/dvc" },
 
   { name:"LangSmith",   cat:"ai",
     desc:"LangChain 的 LLM 应用可观测与评估平台。",
@@ -1584,7 +1584,7 @@ const DATA = [
       "主流 LLM 都集成",
       "开源（Apache-2.0），跨平台，RAG 评估"
     ],
-    tags:["评估","RAG","LLM"], lang:"Python", lic:"Apache-2.0", repo:"explodinggradients/ragas" },
+    tags:["评估","RAG","LLM"], lang:"Python", lic:"Apache-2.0", repo:"vibrantlabsai/ragas" },
 
   { name:"Braintrust",  cat:"ai",
     desc:"LLM 评估与实验平台，提示模型放一起比。",
@@ -1649,7 +1649,7 @@ const DATA = [
       "出报告，还带修复建议",
       "开源（Apache-2.0），跨平台，模型安全"
     ],
-    tags:["安全","测试","ML"], lang:"Python", lic:"Apache-2.0", repo:"Giskard-AI/giskard" },
+    tags:["安全","测试","ML"], lang:"Python", lic:"Apache-2.0", repo:"Giskard-AI/giskard-oss" },
 
   { name:"PromptLayer", cat:"ai",
     desc:"给 LLM 提示做版本管理的观测平台。",
@@ -1727,7 +1727,7 @@ const DATA = [
       "欧洲 AI 公司的代表",
       "开源（Mistral Research Model License）"
     ],
-    tags:["LLM","开源","模型"], lang:"Python", lic:"Mistral Research Model License", repo:"mistralai/mistral-src" },
+    tags:["LLM","开源","模型"], lang:"Jupyter Notebook", lic:"Mistral Research Model License", repo:"mistralai/mistral-inference" },
 
   { name:"Llama",       cat:"ai",
     desc:"Meta 的开源大模型系列，Llama 2/3。",
@@ -2351,7 +2351,7 @@ const DATA = [
       "性能更好",
       "开源（GPL-2.0），Linux，防火墙"
     ],
-    tags:["防火墙","包过滤","Linux"], lang:"C", lic:"GPL-2.0", repo:"" ,official:"https://www.netfilter.org/projects/nftables/index.html"},
+    tags:["防火墙","包过滤","Linux"], lang:"C", lic:"GPL-2.0", repo:"", official:"https://www.netfilter.org/projects/nftables/index.html"},
 
   { name:"firewalld",   cat:"sys",
     desc:"动态调规则的 Linux 防火墙守护。",
@@ -2403,7 +2403,7 @@ const DATA = [
       "批量拉文件顺手",
       "开源（GPL-3.0），跨平台，下载工具"
     ],
-    tags:["下载","断点","递归"], lang:"C", lic:"GPL-3.0", repo:"mirror/wget" },
+    tags:["下载","断点","递归"], lang:"C", lic:"GPL-3.0", repo:"", official:"https://www.gnu.org/software/wget/" },
 
   { name:"netcat",      cat:"net",
     desc:"网络调试的瑞士军刀，端口收发都行。",
@@ -2416,7 +2416,7 @@ const DATA = [
       "临时传个文件",
       "开源（BSD），跨平台，网络工具"
     ],
-    tags:["端口","TCP","调试"], lang:"C", lic:"BSD", repo:"" ,official:"https://en.wikipedia.org/wiki/Netcat"},
+    tags:["端口","TCP","调试"], lang:"C", lic:"BSD", repo:"", official:"https://en.wikipedia.org/wiki/Netcat"},
 
   { name:"ping",        cat:"net",
     desc:"网络通不通，先 ping 一下",
@@ -2442,7 +2442,7 @@ const DATA = [
       "跨平台",
       "开源（GPL-2.0），跨平台，路径跟踪"
     ],
-    tags:["路径","逐跳","跟踪"], lang:"C", lic:"GPL-2.0", repo:"" ,official:"https://traceroute.sourceforge.net/"},
+    tags:["路径","逐跳","跟踪"], lang:"C", lic:"GPL-2.0", repo:"", official:"https://traceroute.sourceforge.net/"},
 
   { name:"dig",         cat:"net",
     desc:"DNS 查询工具，输出完整响应。",
@@ -2481,7 +2481,7 @@ const DATA = [
       "性能不错",
       "开源（GPL-2.0），跨平台，VPN"
     ],
-    tags:["VPN","加密","内核"], lang:"Rust", lic:"GPL-2.0", repo:"WireGuard/WireGuard" },
+    tags:["VPN","加密","内核"], lang:"C", lic:"GPL-2.0", repo:"WireGuard/wireguard-linux", official:"https://www.wireguard.com/" },
 
   { name:"OpenVPN",     cat:"net",
     desc:"老牌企业级 VPN，远程访问常用。",
@@ -2598,7 +2598,7 @@ const DATA = [
       "MP3/OGG 支持",
       "开源（GPL-2.0），跨平台，响度管理"
     ],
-    tags:["音频","响度","归一化"], lang:"C", lic:"GPL-2.0", repo:"" ,official:"http://mp3gain.sourceforge.net/"},
+    tags:["音频","响度","归一化"], lang:"C", lic:"GPL-2.0", repo:"", official:"http://mp3gain.sourceforge.net/"},
 
   { name:"ImageMagick", cat:"media",
     desc:"图像处理瑞士军刀，命令行。",
@@ -2728,7 +2728,7 @@ const DATA = [
       "长期维护",
       "开源（MIT），自托管，Git 平台"
     ],
-    tags:["Git","社区","自托管"], lang:"Go", lic:"MIT", repo:"" ,official:"https://forgejo.org/"},
+    tags:["Git","社区","自托管"], lang:"Go", lic:"MIT", repo:"", official:"https://forgejo.org/"},
 
   { name:"Gogs",        cat:"host",
     desc:"简单自托管 Git 服务，自举。",
@@ -3305,7 +3305,7 @@ const NICHE = [
       "动静大，需谨慎使用",
       "输出格式有好几种"
     ],
-    tags:["安全","扫描","网络"], lang:"C", lic:"BSD-2-Clause", repo:"masscan/masscan" },
+    tags:["安全","扫描","网络"], lang:"C", lic:"BSD-2-Clause", repo:"robertdavidgraham/masscan" },
 
   { name:"frp",       cat:"net",
     desc:"反向代理工具，把内网服务暴露到公网。",
@@ -3396,7 +3396,7 @@ const NICHE = [
       "文本向量化的常见选择",
       "长在 Python 生态里"
     ],
-    tags:["嵌入","NLP","AI"], lang:"Python", lic:"Apache-2.0", repo:"UKPLab/sentence-transformers" },
+    tags:["嵌入","NLP","AI"], lang:"Python", lic:"Apache-2.0", repo:"huggingface/sentence-transformers" },
 
   { name:"meilisearch", cat:"ai",
     desc:"即时搜索引擎，拼写容错，跑起来就快。",
@@ -3498,7 +3498,7 @@ const NICHE = [
       "分类清楚，好搜，UI 场景覆盖广",
       "开源免费，可商用"
     ],
-    tags:["图标","UI设计","SVG"], lang:"TypeScript", lic:"MIT", repo:"iconoir-icons/iconoir" ,official:"https://iconoir.com/"},
+    tags:["图标","UI设计","SVG"], lang:"TypeScript", lic:"MIT", repo:"iconoir-icons/iconoir", official:"https://iconoir.com/"},
   { name:"Colormind", cat:"design",
     desc:"开源配色工具，机器学习生成和谐配色。",
     intro:"Colormind 用机器学习做配色生成：从大量真实设计里学色彩搭配规律，一键出和谐的配色方案，不用再凭感觉调色。此外还能从图片提取色板、检查对比度是否满足可访问性要求，属于视觉设计前期用的工具。",
@@ -3510,7 +3510,7 @@ const NICHE = [
       "浏览器里直接用，开源免费",
       "有 API 和桌面端，能嵌进设计流程"
     ],
-    tags:["配色","设计","可访问性"], lang:"TypeScript", lic:"Apache-2.0", repo:"" ,official:"http://colormind.io/"},
+    tags:["配色","设计","可访问性"], lang:"TypeScript", lic:"Apache-2.0", repo:"", official:"http://colormind.io/"},
   { name:"Promptfoo", cat:"ai",
     desc:"LLM 提示词测试评估框架，上线前系统验证。",
     intro:"Promptfoo 是开源的 LLM 提示词测试与评估框架。测试用例和提示词用表格定义，批量跑模型与提示词的各种组合，自动打分、对比、做回归测试。调提示词这件事，从玄学变成可量化的工程。团队上线前验证提示词质量与模型选择，常用它。",
@@ -3671,7 +3671,7 @@ const NICHE = [
       "轻量，人不用离开终端",
       "开源（MIT），跨平台"
     ],
-    tags:["git","TUI","CLI"], lang:"Rust", lic:"MIT", repo:"extrawurst/gitui" },
+    tags:["git","TUI","CLI"], lang:"Rust", lic:"MIT", repo:"gitui-org/gitui" },
 
   { name:"tig",     cat:"dev",
     desc:"在终端里浏览 git 仓库历史。",
@@ -3684,7 +3684,7 @@ const NICHE = [
       "和 git 命令配合着用",
       "开源（GPL-2.0），跨平台"
     ],
-    tags:["git","TUI","CLI"], lang:"C", lic:"GPL-2.0", repo:"jonas/tig" ,official:"https://jonas.github.io/tig/"},
+    tags:["git","TUI","CLI"], lang:"C", lic:"GPL-2.0", repo:"jonas/tig", official:"https://jonas.github.io/tig/"},
 
   { name:"uv",      cat:"dev",
     desc:"Python 包与环境管理器，Rust 编写。",
@@ -3814,7 +3814,7 @@ const NICHE = [
       "报告精确到行号",
       "开源（GPL-2.0），跨平台"
     ],
-    tags:["调试","内存","分析"], lang:"C++", lic:"GPL-2.0", repo:"" ,official:"https://valgrind.org/"},
+    tags:["调试","内存","分析"], lang:"C++", lic:"GPL-2.0", repo:"", official:"https://valgrind.org/"},
 
   { name:"GDB",     cat:"dev",
     desc:"GNU 调试器，C/C++ 调试的标配。",
@@ -3983,7 +3983,7 @@ const NICHE = [
       "开源，上手不难",
       "开源（MIT），跨平台"
     ],
-    tags:["执行","代码","开源"], lang:"Python", lic:"MIT", repo:"OpenInterpreter/open-interpreter" },
+    tags:["执行","代码","开源"], lang:"Rust", lic:"MIT", repo:"openinterpreter/openinterpreter" },
 
   { name:"CrewAI",      cat:"ai",
     desc:"多 Agent 协作框架，像组一个 AI 团队。",
@@ -4230,7 +4230,7 @@ const NICHE = [
       "可嵌入别的系统",
       "AGPL-3.0，跨平台，可自托管看板"
     ],
-    tags:["看板","开源","自托管"], lang:"Go", lic:"AGPL-3.0", repo:"mattermost/focalboard" },
+    tags:["看板","开源","自托管"], lang:"TypeScript", lic:"AGPL-3.0", repo:"mattermost-community/focalboard" },
 
   { name:"Taiga",       cat:"prod",
     desc:"Scrum 和看板都支持的开源敏捷工具。",
@@ -4334,7 +4334,7 @@ const NICHE = [
       "Linux 调试工具",
       "GPL-2.0，Linux，跟踪库调用"
     ],
-    tags:["调试","库调用","跟踪"], lang:"C", lic:"GPL-2.0", repo:"" ,official:"https://ltrace.org/"},
+    tags:["调试","库调用","跟踪"], lang:"C", lic:"GPL-2.0", repo:"", official:"https://ltrace.org/"},
 
   { name:"lsof",        cat:"sys",
     desc:"谁占了端口、锁了文件，列给你看。",
@@ -4386,7 +4386,7 @@ const NICHE = [
       "边跑边看的交互界面",
       "GPL-2.0，跨平台，路径与丢包监控"
     ],
-    tags:["路径","监控","丢包"], lang:"C", lic:"GPL-2.0", repo:"" ,official:"https://www.bitwizard.nl/mtr/"},
+    tags:["路径","监控","丢包"], lang:"C", lic:"GPL-2.0", repo:"", official:"https://www.bitwizard.nl/mtr/"},
 
   { name:"socat",       cat:"net",
     desc:"netcat 加强版，双向转发随便接。",
@@ -4399,7 +4399,7 @@ const NICHE = [
       "调试网络拿它顶上",
       "GPL-3.0，跨平台，数据转发瑞士军刀"
     ],
-    tags:["转发","多协议","调试"], lang:"C", lic:"GPL-3.0", repo:"" ,official:"http://www.dest-unreach.org/socat/"},
+    tags:["转发","多协议","调试"], lang:"C", lic:"GPL-3.0", repo:"", official:"http://www.dest-unreach.org/socat/"},
 
   { name:"ethtool",     cat:"net",
     desc:"网卡参数查看与设置。",
@@ -4412,7 +4412,7 @@ const NICHE = [
       "网卡排障第一站",
       "GPL-2.0，Linux 网卡管理与排障"
     ],
-    tags:["网卡","诊断","Linux"], lang:"C", lic:"GPL-2.0", repo:"" ,official:"https://git.kernel.org/pub/scm/utils/ethtool/ethtool.git/"},
+    tags:["网卡","诊断","Linux"], lang:"C", lic:"GPL-2.0", repo:"", official:"https://git.kernel.org/pub/scm/utils/ethtool/ethtool.git/"},
 
   { name:"fping",       cat:"net",
     desc:"一次并行 ping 一批主机。",
@@ -4464,7 +4464,7 @@ const NICHE = [
       "部分功能让位给 iproute2",
       "GPL-2.0，Linux 传统网络命令集"
     ],
-    tags:["网络","工具集","传统"], lang:"C", lic:"GPL-2.0", repo:"" ,official:"https://sourceforge.net/projects/net-tools/"},
+    tags:["网络","工具集","传统"], lang:"C", lic:"GPL-2.0", repo:"", official:"https://sourceforge.net/projects/net-tools/"},
 
   { name:"LMMS",        cat:"media",
     desc:"开源 DAW，做电子音乐。",
@@ -4503,7 +4503,7 @@ const NICHE = [
       "免费，跨平台",
       "GPL-2.0，跨平台的吉他谱工具"
     ],
-    tags:["吉他","六线谱","编辑"], lang:"Java", lic:"GPL-2.0", repo:"" ,official:"https://tuxguitar.com/"},
+    tags:["吉他","六线谱","编辑"], lang:"Java", lic:"GPL-2.0", repo:"", official:"https://tuxguitar.com/"},
 
   { name:"REAPER",      cat:"media",
     desc:"轻快的专业 DAW，扩展性好。",
@@ -4581,7 +4581,7 @@ const NICHE = [
       "镜像构建内置",
       "Apache-2.0，Linux 容器引擎"
     ],
-    tags:["容器","无守护","rootless"], lang:"Go", lic:"Apache-2.0", repo:"containers/podman" },
+    tags:["容器","无守护","rootless"], lang:"Go", lic:"Apache-2.0", repo:"podman-container-tools/podman" },
 
   { name:"LXD",         cat:"host",
     desc:"Canonical 的系统容器与虚拟机管理。",
@@ -6420,7 +6420,7 @@ const TAGS={
 "openai/whisper":["win","mac","linux","cross","local","cli"],
 "HandBrake/HandBrake":["win","mac","linux","cross","local","noads","zh"],
 "huggingface/transformers":["win","mac","linux","cross","local"],
-"comfyanonymous/ComfyUI":["win","mac","linux","web","cross","local","noads"],
+"Comfy-Org/ComfyUI":["win","mac","linux","web","cross","local","noads"],
 "mudler/LocalAI":["win","mac","linux","cross","local","noads","cli"],
 "penpot/penpot":["web","local","noads","zh"],
 "excalidraw/excalidraw":["web","local","minimal","noads","zh"],
@@ -6492,7 +6492,7 @@ const TAGS={
 "orf/gping":["win","mac","linux","cross","local","minimal","cli"],
 "audacity/audacity":["win","mac","linux","cross","local","noads","zh"],
 "muesli/duf":["win","mac","linux","cross","local","minimal","cli"],
-"masscan/masscan":["win","mac","linux","cross","local","minimal","cli"],
+"robertdavidgraham/masscan":["win","mac","linux","cross","local","minimal","cli"],
 "fatedier/frp":["win","mac","linux","cross","local","cli"],
 "SagerNet/sing-box":["win","mac","linux","android","ios","cross","local","cli"],
 "rclone/rclone":["win","mac","linux","cross","local","cli"],
@@ -6500,7 +6500,7 @@ const TAGS={
 "duckdb/duckdb":["win","mac","linux","cross","local","minimal","cli"],
 "chroma-core/chroma":["win","mac","linux","cross","local"],
 "lancedb/lancedb":["win","mac","linux","cross","local"],
-"UKPLab/sentence-transformers":["win","mac","linux","cross","local"],
+"huggingface/sentence-transformers":["win","mac","linux","cross","local"],
 "meilisearch/meilisearch":["win","mac","linux","cross","local","noads"],
 "typesense/typesense":["mac","linux","local","noads"],
 "OpenShot/openshot-qt":["win","mac","linux","cross","local","noads","zh"],
@@ -6543,7 +6543,7 @@ const TAGS={
 "jgm/pandoc":["win","mac","linux","cross","local","minimal","cli","zh"],
 "helix-editor/helix":["win","mac","linux","cross","local","minimal","cli","zh"],
 "zsh-users/zsh":["mac","linux","android","cross","local","cli"],
-"bash/bash":["mac","linux","android","cross","local","cli"],
+"name:Bash":["mac","linux","android","cross","local","cli"],
 "make":["mac","linux","cross","local","minimal","cli"],
 "Kitware/CMake":["win","mac","linux","android","ios","cross","local","cli"],
 "rust-lang/cargo":["win","mac","linux","cross","local","cli","zh"],
@@ -6560,7 +6560,7 @@ const TAGS={
 "modal-labs/modal-client":["win","mac","linux","cross","local","cli"],
 "wandb/wandb":["win","mac","linux","web","cross","cli","zh"],
 "mlflow/mlflow":["win","mac","linux","web","cross","local","cli","zh"],
-"iterative/dvc":["win","mac","linux","cross","local","cli"],
+"treeverse/dvc":["win","mac","linux","cross","local","cli"],
 "langchain-ai/langsmith-sdk":["win","mac","linux","web","cross","cli"],
 "langfuse/langfuse":["win","mac","linux","web","cross","local","zh"],
 "Helicone/helicone":["win","mac","linux","web","cross","local","cli"],
@@ -6569,13 +6569,13 @@ const TAGS={
 "Lightning-AI/pytorch-lightning":["win","mac","linux","cross","local","cli","zh"],
 "bentoml/BentoML":["win","mac","linux","cross","local","cli","zh"],
 "confident-ai/deepeval":["win","mac","linux","cross","local","cli"],
-"explodinggradients/ragas":["win","mac","linux","cross","local","cli"],
+"vibrantlabsai/ragas":["win","mac","linux","cross","local","cli"],
 "Arize-ai/phoenix":["win","mac","linux","web","cross","local","cli"],
 "truera/trulens":["win","mac","linux","cross","local","cli"],
-"Giskard-AI/giskard":["win","mac","linux","cross","local","cli"],
+"Giskard-AI/giskard-oss":["win","mac","linux","cross","local","cli"],
 "deepset-ai/haystack":["win","mac","linux","cross","local","cli","zh"],
 "cohere-ai/cohere-python":["win","mac","linux","web","cross","cli"],
-"mistralai/mistral-src":["win","mac","linux","cross","local","cli","zh"],
+"mistralai/mistral-inference":["win","mac","linux","cross","local","cli","zh"],
 "meta-llama/llama-models":["win","mac","linux","cross","local","cli","zh"],
 "google-gemini/gemini-api":["win","mac","linux","web","cross","cli","zh"],
 "deepseek-ai/DeepSeek-V3":["win","mac","linux","cross","local","cli","zh"],
@@ -6623,7 +6623,7 @@ const TAGS={
 "curl/curl":["win","mac","linux","android","ios","web","cross","local","minimal","cli","zh"],
 "iputils/iputils":["mac","linux","android","cross","local","minimal","cli"],
 "ISC-projects/bind9":["win","mac","linux","android","cross","local","minimal","cli","zh"],
-"WireGuard/WireGuard":["win","mac","linux","android","ios","cross","local","cli","noads","zh"],
+"WireGuard/wireguard-linux":["win","mac","linux","android","ios","cross","local","cli","noads","zh"],
 "OpenVPN/OpenVPN":["win","mac","linux","android","ios","cross","local","cli","noads"],
 "esnet/iperf":["win","mac","linux","android","cross","local","minimal","cli"],
 "blackmagicdesign/DaVinci-Resolve-Studio":["win","mac","linux","cross","local","noads","zh"],
@@ -6669,7 +6669,7 @@ const TAGS={
 "unslothai/unsloth":["win","mac","linux","web","cross","local","zh"],
 "cline/cline":["win","mac","linux","web","cross","local","noads","zh"],
 "Aider-AI/aider":["win","mac","linux","cross","local","cli","zh"],
-"OpenInterpreter/open-interpreter":["win","mac","linux","cross","local","cli","noads","zh"],
+"openinterpreter/openinterpreter":["win","mac","linux","cross","local","cli","noads","zh"],
 "crewAIInc/crewAI":["win","mac","linux","cross","local","cli","zh"],
 "microsoft/autogen":["win","mac","linux","web","cross","local","cli","zh"],
 "langchain-ai/langgraph":["win","mac","linux","cross","local","cli","zh"],
@@ -6686,7 +6686,7 @@ const TAGS={
 "wrike/wrike":["mac","win","web","android","ios","cross"],
 "motionapp/motion":["mac","ios","cross"],
 "productboard/productboard":["web"],
-"mattermost/focalboard":["win","mac","linux","web","android","ios","cross","local","noads","zh"],
+"mattermost-community/focalboard":["win","mac","linux","web","android","ios","cross","local","noads","zh"],
 "taigaio/taiga-back":["win","mac","linux","web","android","cross","local","noads","zh"],
 "libbpf/libbpf":["linux","local","cli"],
 "procps-ng/procps":["linux","local","minimal","cli","zh"],
@@ -6704,7 +6704,7 @@ const TAGS={
 "apple/Logic-Pro":["mac","local"],
 "rhasspy/piper":["win","mac","linux","android","ios","web","cross","local","minimal","cli","noads","zh"],
 "42wim/matterbridge":["win","mac","linux","android","web","cross","local","cli","noads","zh"],
-"containers/podman":["win","mac","linux","android","cross","local","cli","noads","zh"],
+"podman-container-tools/podman":["win","mac","linux","android","cross","local","cli","noads","zh"],
 "canonical/lxd":["linux","cross","local","cli","noads","zh"],
 "lxc/incus":["linux","cross","local","cli","noads","zh"],
 "proxmox/pve-manager":["linux","web","cross","local","noads","zh"],
@@ -6820,10 +6820,10 @@ const TAGS={
 "anyscale":["web","cli"],
 "lsof-org/lsof":["mac","linux","local","minimal","cli"],
 "SubtitleEdit/subtitleedit":["win","mac","linux","cross","local","zh"],
-"extrawurst/gitui":["win","mac","linux","cross","local","zh"],
+"gitui-org/gitui":["win","mac","linux","cross","local","zh"],
 "patronus-ai":["web","cli"],
 "eradman/entr":["mac","linux","local","minimal","cli"],
-"mirror/wget":["win","mac","linux","cross","local","cli"],
+"name:wget":["win","mac","linux","cross","local","cli"],
 "drawpile/Drawpile":["win","mac","linux","cross","local","zh"],
 "replicate":["web","cli"],
 "togethercomputer/together-python":["web","cli"],

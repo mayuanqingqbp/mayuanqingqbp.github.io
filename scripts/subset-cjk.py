@@ -2,7 +2,7 @@
 
 来源：Google Fonts 的 Noto Sans SC 可变字（OFL 1.1，许可证副本见
 fonts/OFL-NotoSansSC.txt）。原始可变字 16.95 MB，不入库，放在
-仓库外的 E:\\文档\\默认项目\\.assets-src\\NotoSansSC-wght.ttf（需要时从
+仓库外的 E:\\opencode\\.assets-src\\NotoSansSC-wght.ttf（需要时从
 https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf 重新下载）。
 
 用字表只有一个来源：scripts/cjk-title-charset.txt（由 scripts/cjk-display.mjs 从
@@ -31,7 +31,10 @@ SITE = HERE.parent
 MANIFEST = SITE / "scripts" / "cjk-title-charset.txt"
 OUT = SITE / "fonts" / "noto-sc-display-900.woff2"
 SRC_CANDIDATES = [
-    Path(r"E:\文档\默认项目\.assets-src\NotoSansSC-wght.ttf"),
+    Path(r"E:\opencode\.assets-src\NotoSansSC-wght.ttf"),
+    Path(
+        r"E:\文档\默认项目\.assets-src\NotoSansSC-wght.ttf"
+    ),  # 2026-12-01 工作区迁移前的旧路径
     Path(r"C:\Users\myq13\AppData\Local\Temp\opencode\fontsub\NotoSansSC.ttf"),
 ]
 FAMILY = "Kaibang Display SC"

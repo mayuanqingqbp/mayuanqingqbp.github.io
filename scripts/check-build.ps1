@@ -280,9 +280,10 @@ else{
   }
 }
 
-# ---------- 4b. 热榜时间窗口：app.js TREND_RANGES / trending.mjs RANGES / 首页按钮必须一致 ----------
+# ---------- 4b. 热榜时间窗口：app.js TREND_RANGES / trending.mjs RANGES / gen-trending.mjs RANGES / 首页按钮必须一致 ----------
 $ta=[regex]::Match($appJs,'const TREND_RANGES\s*=\s*(\{.*?\});')
 $tf=[regex]::Match($fnJs,'const RANGES\s*=\s*(\{.*?\});')
+$tg=[regex]::Match([IO.File]::ReadAllText((Join-Path $root 'scripts\gen-trending.mjs'),[Text.Encoding]::UTF8),'const RANGES\s*=\s*(\{.*?\});')
 if(-not $ta.Success -or -not $tf.Success){ $fail.Add('热榜时间窗口块未找到（app.js 的 TREND_RANGES / trending.mjs 的 RANGES）') }
 else{
   $bodyA=$ta.Groups[1].Value; $bodyF=$tf.Groups[1].Value
@@ -307,7 +308,41 @@ else{
     $fail.Add("index.html 的时间窗口按钮与 TREND_RANGES 不对应（缺：$($miss -join '/')；多：$($extra -join '/')）")
   }
   if($appJs -notmatch "TREND_RANGES\[r\]\?r:'month'"){ $fail.Add("app.js 的默认时间窗口不是 month（savedTrendRange）") }
-  if(-not $fail.Count){ "热榜时间窗口: $($keysA -join '/') 前端与函数一致" }
+  # 第三份拷贝：Actions 跑的 scripts/gen-trending.mjs 写的是同源静态快照。
+  # 三处任一漂移，就会出现「页面显示的门槛」与「快照实际门槛」不一致（day 空页就是这么来的）。
+  if($tg.Success){
+    $bodyG=$tg.Groups[1].Value
+    $keysG=@([regex]::Matches($bodyG,'(?<=\{|,)\s*(\w+)\s*:\s*\{') | ForEach-Object { $_.Groups[1].Value })
+    if(($keysG -join '|') -ne ($keysA -join '|')){ $fail.Add("热榜窗口档位不一致：gen-trending.mjs 是 $($keysG -join '/')，app.js 是 $($keysA -join '/')") }
+    foreach($k in $keysA){
+      if(-not ($keysG -contains $k)){ continue }
+      $ka2=[regex]::Match($bodyA,"$k\s*:\s*\{\s*days:\s*(\d+)\s*,\s*stars:\s*(\d+)")
+      $kg=[regex]::Match($bodyG,"$k\s*:\s*\{\s*days:\s*(\d+)\s*,\s*stars:\s*(\d+)")
+      if(-not $kg.Success){ $fail.Add("gen-trending.mjs 窗口 $k 的 days/stars 写法无法解析") }
+      elseif($ka2.Success -and ($kg.Groups[1].Value -ne $ka2.Groups[1].Value -or $kg.Groups[2].Value -ne $ka2.Groups[2].Value)){
+        $fail.Add("热榜窗口 $k 不一致：gen-trending.mjs $($kg.Groups[1].Value) 天 / $($kg.Groups[2].Value)★，app.js $($ka2.Groups[1].Value) 天 / $($ka2.Groups[2].Value)★")
+      }
+    }
+  } else { $fail.Add('scripts/gen-trending.mjs 的 RANGES 未找到（热榜窗口有三份拷贝，必须一起校验）') }
+  # 首页文案里也写了门槛数字（FAQ 的 JSON-LD 与可见问答各一处、功能清单、hero 统计各一处）。
+  # 代码改了文案没跟着改，就会出现「页面说 200★ 起、快照其实按 10★ 抓」——2026-12-02 day 改档时正是这个坑。
+  $gD=[regex]::Match($bodyA,'day\s*:\s*\{\s*days:\s*(\d+)\s*,\s*stars:\s*(\d+)')
+  $gW=[regex]::Match($bodyA,'week\s*:\s*\{\s*days:\s*(\d+)\s*,\s*stars:\s*(\d+)')
+  $gM=[regex]::Match($bodyA,'month\s*:\s*\{\s*days:\s*(\d+)\s*,\s*stars:\s*(\d+)')
+  if(-not ($gD.Success -and $gW.Success -and $gM.Success)){
+    $fail.Add('热榜窗口 day/week/month 无法从 app.js 解析，首页文案无从核对')
+  } else {
+    $faq1="近 $($gD.Groups[1].Value) 天创建、星标 $($gD.Groups[2].Value) 以上"
+    $faqN=([regex]::Matches($html,[regex]::Escape($faq1))).Count
+    if($faqN -lt 2){ $fail.Add("index.html 里「$faq1」只出现 $faqN 次（FAQ 的 JSON-LD 与可见问答各要一处，门槛改了要一起改）") }
+    $feat="天 $($gD.Groups[2].Value) 星、周 $($gW.Groups[2].Value) 星、月 $($gM.Groups[2].Value) 星"
+    if($html -notmatch [regex]::Escape($feat)){ $fail.Add("index.html 功能清单里的门槛与 TREND_RANGES 不一致（应为「$feat」）") }
+    $barsN=@([int]$gD.Groups[2].Value,[int]$gW.Groups[2].Value,[int]$gM.Groups[2].Value)
+    $barMin=($barsN | Measure-Object -Minimum).Minimum
+    $barMax=($barsN | Measure-Object -Maximum).Maximum
+    if($html -notmatch [regex]::Escape("$barMin–$barMax")){ $fail.Add("index.html 的门槛统计应写「$barMin–$barMax★」（三档最小值–最大值）") }
+  }
+  if(-not $fail.Count){ "热榜时间窗口: $($keysA -join '/') 前端 / 函数 / Actions 三处一致" }
 }
 
 # ---------- 4c. 热榜数据形状：数据源输出必须已是前端对齐好的 item，且 app.js 不得二次 mapRepo ----------
@@ -379,7 +414,7 @@ foreach($e in $entryByName.Values){
   if($row.repo -and [string]$row.repo -match $ghForm){ $allow[[string]$row.repo]=1 }
   foreach($m in [regex]::Matches([string]$row.install,'github\.com/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+?)(?:\.git)?(?:\s|$)')){ $allow[$m.Groups[1].Value]=1 }
 }
-$ghBad=0; $cloneBad=0; $chipCount=0; $chipWant=0
+$ghBad=0; $cloneBad=0; $chipCount=0; $chipWant=0; $mirrorBad=0; $mirrorCount=0
 $cbSamples=New-Object System.Collections.Generic.List[string]
 foreach($f in (Get-ChildItem (Join-Path $root 'tools') -Filter *.html)){
   $t=[IO.File]::ReadAllText($f.FullName,[Text.Encoding]::UTF8)
@@ -408,15 +443,73 @@ foreach($f in (Get-ChildItem (Join-Path $root 'tools') -Filter *.html)){
     }
   }
   if([regex]::Match($t,'<span class="stars">★').Success){ $chipCount++ }
+  # 镜像线路：repos.js 不再逐条存资产 URL，链接改由 repo+tag+文件名重建。
+  # 一旦拼漏，页面会发 https://gh-proxy.com/ 这种空路径（把访客丢到镜像站首页），这里钉住形状。
+  foreach($m in [regex]::Matches($t,'https://(?:gh-proxy\.com|ghfast\.top)/([^"\s]*)')){
+    $mirrorCount++
+    if($m.Groups[1].Value -notmatch '^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/releases/(download/|latest)'){
+      $mirrorBad++; if($cbSamples.Count -lt 8){ $cbSamples.Add($f.Name+' 的镜像链接拼坏了：'+$m.Value) }
+    }
+  }
   $wantStar=(-not $closed) -and $e.repo -and $e.repo -match $ghForm -and $starMap.ContainsKey([string]$e.repo) -and [int]$starMap[[string]$e.repo] -gt 0
   if($wantStar){ $chipWant++ }
 }
 if($ghBad){ $fail.Add("$ghBad 处 GitHub 链接不在白名单（闭源对照条目不应出现任何 GitHub 地址），例：$($cbSamples -join '; ')") }
 if($cloneBad){ $fail.Add("$cloneBad 处 git clone 地址与条目 repo 不一致或上游不在白名单，例：$($cbSamples -join '; ')") }
+if($mirrorBad){ $fail.Add("$mirrorBad 处镜像线路链接拼坏（gh-proxy/ghfast 后面不是 Releases 地址），例：$($cbSamples -join '; ')") }
 if($chipCount -ne $chipWant){ $fail.Add("工具页星标 chip $chipCount 个，按前端口径应有 $chipWant 个（口径又漂了）") }
-if(-not $ghBad -and -not $cloneBad -and $chipCount -eq $chipWant){
-  "下载区口径: 0 处越界 GitHub 链接、0 处不一致 clone，星标 chip $chipCount 个与前端规则一致"
+if(-not $ghBad -and -not $cloneBad -and -not $mirrorBad -and $chipCount -eq $chipWant){
+  "下载区口径: 0 处越界 GitHub 链接、0 处不一致 clone、$mirrorCount 条镜像线路链接全部指向 Releases，星标 chip $chipCount 个与前端规则一致"
 }
+
+# ---------- 7. 正文交叉链接：index.html 的芯片 + 生成出来的指南页链接 ----------
+# 两个实测过的静默缺陷都靠这一节兜：
+#  a) app.js 的 openByRepo 原先只按 d.repo===值 找条目。条目 repo 一改（改名 / 清空），
+#     index.html 里写死的 data-repo 就失效：链接照样显示、点了没反应（2026-12-02 实测 6 处）。
+#  b) build-static.ps1 的 LinkGlChips 原先只替换开标签，联接不到条目的芯片退化成
+#     `<span class="gl">GIMP</a>`，闭合标签对不上（实测 HEAD 的 guides/g04.html 有 2 处）。
+$glRepo=New-Object System.Collections.Generic.HashSet[string]
+foreach($e in $entryByName.Values){ if($e.repo){ [void]$glRepo.Add([string]$e.repo) } }
+$glN=0; $glBad=0
+$glSamples=New-Object System.Collections.Generic.List[string]
+$idxHtml=[IO.File]::ReadAllText((Join-Path $root 'index.html'),[Text.Encoding]::UTF8)
+foreach($m in [regex]::Matches($idxHtml,'<a\b[^>]*data-(?:repo|name)="[^"]*"[^>]*>')){
+  $glN++
+  $tag=$m.Value
+  $rp=''; $nm=''
+  if($tag -match 'data-repo="([^"]*)"'){ $rp=$Matches[1] }
+  if($tag -match 'data-name="([^"]*)"'){ $nm=$Matches[1] }
+  $ok=($rp -and $glRepo.Contains($rp)) -or ($nm -and $entryByName.ContainsKey($nm))
+  if(-not $ok){
+    $what='没有 data-repo/data-name'
+    if($rp){ $what='repo='+$rp } elseif($nm){ $what='name='+$nm }
+    $glBad++; if($glSamples.Count -lt 6){ $glSamples.Add('index.html → '+$what) }
+  }
+}
+if($glBad){ $fail.Add("$glBad 处正文 data-repo 联接不到条目（openByRepo 按 repo/name 找），例：$($glSamples -join '; ')") }
+else { "正文交叉链接: index.html $glN 处 data-repo/data-name 全部联接得到条目" }
+
+# 指南页是 build-static 生成出来的，芯片应当已经变成 <a href="/tools/…">；
+# 残留 data-* 说明生成没跑，缺 href 或 <span …></a> 错配说明退化分支又写坏了。
+$gdN=0; $gdBad=0; $gdUnbal=0
+$gdSamples=New-Object System.Collections.Generic.List[string]
+foreach($f in @(Get-ChildItem (Join-Path $root 'guides') -Filter *.html -EA SilentlyContinue)){
+  $t=[IO.File]::ReadAllText($f.FullName,[Text.Encoding]::UTF8)
+  foreach($m in [regex]::Matches($t,'<a\b[^>]*class="[^"]*\bgl\b[^>]*>')){
+    $gdN++
+    if($m.Value -notmatch 'href="'){
+      $gdBad++; if($gdSamples.Count -lt 4){ $gdSamples.Add($f.Name+' → '+$m.Value) }
+    }
+  }
+  foreach($m in [regex]::Matches($t,'<a\b[^>]*class="[^"]*\bgl\b[^>]*"[^>]*data-(?:repo|name)=')){
+    $gdBad++; if($gdSamples.Count -lt 4){ $gdSamples.Add($f.Name+' 残留 data-* → '+$m.Value) }
+  }
+  foreach($m in [regex]::Matches($t,'<span class="gl">[^<]*</a>')){
+    $gdUnbal++; if($gdSamples.Count -lt 4){ $gdSamples.Add($f.Name+' 标签错配 → '+$m.Value) }
+  }
+}
+if($gdBad -or $gdUnbal){ $fail.Add("指南页芯片有问题：$gdBad 个 a.gl 没有 href / $gdUnbal 处 span 与 </a> 错配，例：$($gdSamples -join '; ')") }
+else { "指南页芯片: $gdN 个 a.gl 全部是静态工具页链接，0 处标签错配" }
 
 if($fail.Count){
   ''

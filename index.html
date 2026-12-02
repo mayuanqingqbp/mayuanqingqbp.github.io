@@ -23,13 +23,13 @@
 <!-- 中文展示字（42 KB 子集）：h1 是首屏最大元素，不预载会先看到系统字再跳一次 -->
 <link rel="preload" href="/fonts/noto-sc-display-900.woff2?v=bbcd246c94" as="font" type="font/woff2" crossorigin>
 <!-- 首屏渲染依赖这两份数据，提前发起请求，避免解析到 </body> 附近才被发现 -->
-<link rel="preload" href="/assets/app.js?v=0f7ea9d8ea" as="script">
+<link rel="preload" href="/assets/app.js?v=7e27c588eb" as="script">
 <link rel="preload" href="/assets/downloads.js?v=0d9d9c40e9" as="script">
 <link rel="preload" href="/data/alternatives.js?v=82a5892db4" as="script">
 <link rel="preload" href="/data/pinyin.js?v=437acfb801" as="script">
-<link rel="preload" href="/data/stars.js?v=550c303997" as="script">
-<link rel="preload" href="/data/tools-data.js?v=0fedd55408" as="script">
-<link rel="preload" href="/assets/repos.js?v=923a2e38c2" as="script">
+<link rel="preload" href="/data/stars.js?v=099004b316" as="script">
+<link rel="preload" href="/data/tools-data.js?v=cab5c2e2d1" as="script">
+<link rel="preload" href="/assets/repos.js?v=92d4794aca" as="script">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="GitHub 开源软件精选热榜">
@@ -76,7 +76,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "「常用精选」和「小众优选」有什么区别？", "acceptedAnswer": { "@type": "Answer", "text": "常用精选是高频日常工具，基本天天在用；小众优选是名气不大但解决特定问题的工具。编号 001–221 为常用精选，222–500 为小众优选。" } },
     { "@type": "Question", "name": "星标数、语言、许可证是怎么来的？", "acceptedAnswer": { "@type": "Answer", "text": "精选条目的主语言、许可证取自各项目 GitHub 仓库，仅供参考；热榜条目的星标数是抓取时刻的实时值。" } },
-    { "@type": "Question", "name": "热榜的入选规则是什么？", "acceptedAnswer": { "@type": "Answer", "text": "自动抓取 GitHub Search API：按天（近 1 天创建、星标 200 以上）、周（近 7 天、500 以上）、月（近 30 天、1500 以上）三档窗口，按星标降序，点热榜上的「窗口」按钮切换。线上由本站 Netlify Function 服务端抓取并按窗口分别缓存 10 分钟。" } },
+    { "@type": "Question", "name": "热榜的入选规则是什么？", "acceptedAnswer": { "@type": "Answer", "text": "自动抓取 GitHub Search API：按天（近 1 天创建、星标 10 以上）、周（近 7 天、500 以上）、月（近 30 天、1500 以上）三档窗口，按星标降序，点热榜上的「窗口」按钮切换。线上由 GitHub Actions 每 4 小时抓一次并生成快照，页面另有本地缓存，可手动「刷新热榜」。" } },
     { "@type": "Question", "name": "想收录一个软件，或发现介绍写错了，怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "写邮件到 myq13263221790@qq.com，说明仓库地址、问题所在和建议的编号。收录标准是本人装过、用过。" } },
     { "@type": "Question", "name": "这些软件的版权归谁？", "acceptedAnswer": { "@type": "Answer", "text": "所有软件版权归原仓库作者所有，本站只做数据整理与介绍；卡片上的许可证标注仅供参考，商用前请以仓库 LICENSE 原文为准。" } }
   ]
@@ -162,7 +162,7 @@
       <div class="stat"><div class="num">500<span class="unit">条</span></div><div class="lbl">编号标本，逐条挑选</div></div>
       <div class="stat"><div class="num">8<span class="unit">类</span></div><div class="lbl">开发 · AI · 设计 · 系统 · 效率 · 网络 · 媒体 · 主机</div></div>
       <div class="stat"><div class="num">3<span class="unit">档</span></div><div class="lbl">热榜窗口：天 · 周 · 月，随点随换</div></div>
-      <div class="stat"><div class="num">200–1500<span class="unit">★</span></div><div class="lbl">各窗口的入选门槛</div></div>
+      <div class="stat"><div class="num">10–1500<span class="unit">★</span></div><div class="lbl">各窗口的入选门槛</div></div>
     </div>
     </div>
     </div>
@@ -276,7 +276,7 @@
       <ul>
         <li><strong>常用精选</strong>：放的是基本天天都在用的工具。</li>
         <li><strong>小众优选</strong>：没什么名气，东西是真有用。</li>
-        <li><strong>实时热榜</strong>：GitHub 数据自己抓，分天 / 周 / 月三个窗口，只看新上榜的仓库（天 200 星、周 500 星、月 1500 星起步），星标实时排序。</li>
+        <li><strong>实时热榜</strong>：GitHub 数据自己抓，分天 / 周 / 月三个窗口，只看新上榜的仓库（天 10 星、周 500 星、月 1500 星起步），星标实时排序。</li>
       </ul>
       <p>编号标本卡随便点一张，弹窗里就是完整介绍和功能特点。</p>
       <p>顶部工具栏有五样东西：</p>
@@ -331,7 +331,7 @@
       <ul>
         <li><strong>推理层</strong>：本地大模型先试 <a class="gl" data-repo="ollama/ollama">Ollama</a>，一条命令把模型拉下来跑。想把硬件榨到最后一滴，再去看 <a class="gl" data-repo="ggml-org/llama.cpp">llama.cpp</a>（量化推理）和 <a class="gl" data-repo="vllm-project/vllm">vLLM</a>（高吞吐服务）。</li>
         <li><strong>应用层</strong>：应用框架交给 <a class="gl" data-repo="langchain-ai/langchain">LangChain</a>；给模型套界面用 <a class="gl" data-repo="gradio-app/gradio">Gradio</a>，十分钟的事。</li>
-        <li><strong>图像层</strong>：<a class="gl" data-repo="comfyanonymous/ComfyUI">ComfyUI</a> 走节点式的 Stable Diffusion 工作流；<a class="gl" data-repo="huggingface/diffusers">diffusers</a> 在库的层面搭管道。</li>
+        <li><strong>图像层</strong>：<a class="gl" data-repo="Comfy-Org/ComfyUI">ComfyUI</a> 走节点式的 Stable Diffusion 工作流；<a class="gl" data-repo="huggingface/diffusers">diffusers</a> 在库的层面搭管道。</li>
         <li><strong>语音层</strong>：转写这一项，<a class="gl" data-repo="openai/whisper">Whisper</a> 基本没有对手：多语言，鲁棒性高，社区还做了更快的 faster-whisper。</li>
       </ul>
       <p>先看硬件：Ollama 的模型个个几个 GB 起，你能跑多大，取决于显存或统一内存。Mac 内存 16GB 往上，7B–13B 量化跑得很顺；PC 显存 8GB，7B 量化没问题，再往上就吃力——数字是粗略的，具体还得看量化档位和模型结构。别追最大的，跑得稳的小模型，比卡死的 70B 值钱。</p>
@@ -348,7 +348,7 @@
         <li><a class="gl" data-repo="lancedb/lancedb">LanceDB</a>：嵌在应用里，不用起服务，数据就是本地文件。</li>
         <li><a class="gl" data-repo="chroma-core/chroma">Chroma</a>：轻，原型期用它最方便。</li>
       </ul>
-      <p>嵌入模型接 <a class="gl" data-repo="UKPLab/sentence-transformers">sentence-transformers</a>。</p>
+      <p>嵌入模型接 <a class="gl" data-repo="huggingface/sentence-transformers">sentence-transformers</a>。</p>
       <p>别第一天就把全家桶搭齐。先装 Ollama，跑通一个对话，确认硬件扛得住，再按需一层层加。全家桶是能跑，维护起来麻烦——真坏了，你连它坏在哪一层都说不清。</p>
     </article>
 
@@ -357,8 +357,8 @@
       <h2>设计工具：先定产出物，再挑软件</h2>
       <p>头一个问题不是用哪个软件，是你要画出来的东西长什么样：</p>
       <ul>
-        <li><strong>位图修图</strong>：<a class="gl" data-repo="GIMP/gimp">GIMP</a> 对标 Photoshop，功能齐全，界面老了点；<a class="gl" data-repo="KDE/krita">Krita</a> 偏数字绘画，笔刷手感好得多。</li>
-        <li><strong>矢量</strong>：<a class="gl" data-repo="inkscape/inkscape">Inkscape</a> 对应 Illustrator；<a class="gl" data-repo="gouache-editor/gouache">Gouache</a> 跑在浏览器里，轻，改 UI、调品牌物料很顺手。</li>
+        <li><strong>位图修图</strong>：<a class="gl" data-repo="GNOME/gimp">GIMP</a> 对标 Photoshop，功能齐全，界面老了点；<a class="gl" data-repo="KDE/krita">Krita</a> 偏数字绘画，笔刷手感好得多。</li>
+        <li><strong>矢量</strong>：<a class="gl" data-repo="inkscape/inkscape">Inkscape</a> 对应 Illustrator；<a class="gl" data-name="Gouache">Gouache</a> 跑在浏览器里，轻，改 UI、调品牌物料很顺手。</li>
         <li><strong>快速草图</strong>：要个白板，<a class="gl" data-repo="excalidraw/excalidraw">Excalidraw</a> 的手绘风正合适，产品讨论、头脑风暴都用它；<a class="gl" data-repo="tldraw/tldraw">tldraw</a> 则是白板引擎，能嵌进你自己的产品。</li>
         <li><strong>图表与原型</strong>：画架构图找 <a class="gl" data-repo="jgraph/drawio">draw.io</a>；做团队 UI 设计看 <a class="gl" data-repo="penpot/penpot">Penpot</a>，开源 Figma 的正面竞争者，浏览器里多人协作，还能自托管。</li>
         <li><strong>三维</strong>：这块是 <a class="gl" data-repo="blender/blender">Blender</a> 的地盘，建模、渲染、动画、剪辑全包。</li>
@@ -396,7 +396,7 @@
       <h2>常见问题</h2>
       <details open><summary>「常用精选」和「小众优选」到底差在哪？</summary><p>常用精选是天天上手的高频工具，小众优选名气不大，但各自解决某个具体问题。两者不分高下，编号只为引用方便（001–221 / 222–500）。反馈问题时直接报编号，比贴截图清楚得多。</p></details>
       <details><summary>星标数、语言、许可证这些数据哪来的？</summary><p>精选条目的主语言和许可证来自各项目的 GitHub 仓库，LICENSE 文件或仓库页面，参考用，可能落后于仓库现状。热榜的星标数是抓取那一刻的实时值，本站不参与维护。分类按条目内容人工标注，个别可能标错。</p></details>
-      <details><summary>热榜的入选规则是什么？</summary><p>靠 GitHub Search API 自动抓取，窗口分三档：天（近 1 天创建、星标 200 以上）、周（近 7 天、500 以上）、月（近 30 天、1500 以上），按星标降序排。热榜页上点「窗口 天 / 周 / 月」切换，每档自带 10 分钟缓存，按「刷新热榜」就强制重抓。线上访问时，抓取和缓存都在本站的服务端函数里完成，浏览器不直接连 GitHub，不占直连额度。只有本地打开这份 HTML 预览、函数用不了时，才退回浏览器直连——未登录限每分钟 10 次，刷太勤会失败。失败不是页面坏了，等一会儿再刷。</p></details>
+      <details><summary>热榜的入选规则是什么？</summary><p>靠 GitHub Search API 自动抓取，窗口分三档：天（近 1 天创建、星标 10 以上）、周（近 7 天、500 以上）、月（近 30 天、1500 以上），按星标降序排。热榜页上点「窗口 天 / 周 / 月」切换。线上访问时读的是 GitHub Actions 每 4 小时生成一次的快照，浏览器不直接连 GitHub，不占直连额度；页面自带缓存，按「刷新热榜」就强制重取快照。只有本地打开这份 HTML 预览、快照取不到时，才退回浏览器直连——未登录限每分钟 10 次，刷太勤会失败。失败不是页面坏了，等一会儿再刷。</p></details>
       <details><summary>想推荐收录一个软件，或发现介绍写错了，找谁说？</summary><p>发封邮件到 <a href="mailto:myq13263221790@qq.com">myq13263221790@qq.com</a>，附上仓库地址、问题出在哪、建议排第几号。收录的门槛是「本人装过、用过」，纯投稿一律不收——介绍和功能特点，得真用过才写得出。</p></details>
       <details><summary>为什么没有广告和埋点？</summary><p>全站没有第三方脚本，没有分析，也没有用户追踪，统计跑在自己的服务端。「赞助商 / 推广 · 返佣」链接不多，每一处都标明是付费合作，目录排序和内容不受影响；不赞助也不会被降级或变慢。微信 / 支付宝 / 爱发电的赞助，只用来撑住更新的动力。</p></details>
       <details><summary>站上这些软件的版权归谁？</summary><p>版权归原仓库作者所有，本站只整理数据、写介绍。每个软件遵循自己的开源许可证，MIT、GPL、Apache 都常见，一切以仓库为准。卡片上的许可证标注只是参考，要商用就去读仓库里 LICENSE 的原文。</p></details>
@@ -423,17 +423,17 @@
       <p>网络和安全类的工具，最好趁没出事就装好、挨个跑一遍。真到断网那天再去搜命令，往往连该用哪个都想不起来。</p>
       <p>排查按「通不通 → 慢在哪 → 是什么流量」的顺序走：</p>
       <ul>
-        <li><strong>通不通</strong>：<a class="gl" data-repo="iputils/iputils">ping</a> 先探可达性，<a class="gl" data-repo="traceroute/traceroute">traceroute</a> 和 <a class="gl" data-repo="mtr/mtr">mtr</a> 看路径和每一跳的丢包，mtr 相当于连续跑的 traceroute，查运营商节点的问题特别好用。</li>
+        <li><strong>通不通</strong>：<a class="gl" data-repo="iputils/iputils">ping</a> 先探可达性，<a class="gl" data-name="traceroute">traceroute</a> 和 <a class="gl" data-name="mtr">mtr</a> 看路径和每一跳的丢包，mtr 相当于连续跑的 traceroute，查运营商节点的问题特别好用。</li>
         <li><strong>慢在哪</strong>：点对点带宽用 <a class="gl" data-repo="esnet/iperf">iperf3</a> 来测，<a class="gl" data-repo="orf/gping">gping</a> 给 ping 配上图形，谁在吃流量，<a class="gl" data-repo="raboof/nethogs">nethogs</a> 一屏就能看清。</li>
         <li><strong>是什么流量</strong>：命令行抓包用 <a class="gl" data-repo="the-tcpdump-group/tcpdump">tcpdump</a>，要逐层拆开看就换 <a class="gl" data-repo="wireshark/wireshark">Wireshark</a>；手工验证 HTTP 接口，先找 <a class="gl" data-repo="curl/curl">curl</a>。</li>
       </ul>
       <p>主动扫描和渗透测试，前提是目标归你所有，或拿到了书面授权：</p>
       <ul>
-        <li>端口与服务识别，<a class="gl" data-repo="nmap/nmap">Nmap</a> 是事实标准；要极快速扫完整个网段，用 <a class="gl" data-repo="masscan/masscan">masscan</a>。</li>
+        <li>端口与服务识别，<a class="gl" data-repo="nmap/nmap">Nmap</a> 是事实标准；要极快速扫完整个网段，用 <a class="gl" data-repo="robertdavidgraham/masscan">masscan</a>。</li>
         <li><a class="gl" data-repo="zaproxy/zaproxy">OWASP ZAP</a> 和 <a class="gl" data-repo="sullo/nikto">Nikto</a> 主要检查 Web 应用和服务器配置；想要一套完整的漏洞管理框架，是 <a class="gl" data-repo="greenbone/gvmd">OpenVAS</a>。</li>
         <li>无线这边是 <a class="gl" data-repo="aircrack-ng/aircrack-ng">Aircrack-ng</a>、<a class="gl" data-repo="kismetwireless/kismet">Kismet</a>；恢复密码用 <a class="gl" data-repo="hashcat/hashcat">Hashcat</a> 或 <a class="gl" data-repo="openwall/john">John the Ripper</a>。</li>
       </ul>
-      <p>日常加固反而朴素：DNS 层拿 <a class="gl" data-repo="AdguardTeam/AdGuardHome">AdGuard Home</a> 或 <a class="gl" data-repo="pi-hole/pi-hole">Pi-hole</a> 拦掉广告和跟踪；远程访问用 <a class="gl" data-repo="tailscale/tailscale">Tailscale</a> 或 <a class="gl" data-repo="WireGuard/WireGuard">WireGuard</a> 组个虚拟网络，管理端口别裸暴露到公网；要做内网穿透，常见的是 <a class="gl" data-repo="fatedier/frp">frp</a> 和 <a class="gl" data-repo="SagerNet/sing-box">sing-box</a>。密码统一放进 <a class="gl" data-repo="keepassxreboot/keepassxc">KeePassXC</a> 或 <a class="gl" data-repo="bitwarden/server">Bitwarden</a>，想自己托管可以看看 <a class="gl" data-repo="dani-garcia/vaultwarden">Vaultwarden</a>。</p>
+      <p>日常加固反而朴素：DNS 层拿 <a class="gl" data-repo="AdguardTeam/AdGuardHome">AdGuard Home</a> 或 <a class="gl" data-repo="pi-hole/pi-hole">Pi-hole</a> 拦掉广告和跟踪；远程访问用 <a class="gl" data-repo="tailscale/tailscale">Tailscale</a> 或 <a class="gl" data-repo="WireGuard/wireguard-linux">WireGuard</a> 组个虚拟网络，管理端口别裸暴露到公网；要做内网穿透，常见的是 <a class="gl" data-repo="fatedier/frp">frp</a> 和 <a class="gl" data-repo="SagerNet/sing-box">sing-box</a>。密码统一放进 <a class="gl" data-repo="keepassxreboot/keepassxc">KeePassXC</a> 或 <a class="gl" data-repo="bitwarden/server">Bitwarden</a>，想自己托管可以看看 <a class="gl" data-repo="dani-garcia/vaultwarden">Vaultwarden</a>。</p>
       <p>最后提醒：工具越强，越要有边界感。扫描、爆破、抓包，只对自家的或明确授权过的目标动手。</p>
     </article>
 
@@ -456,14 +456,14 @@
       <div class="kicker">10 · 自托管</div>
       <h2>自托管：从一台机器到一套服务</h2>
       <p>自托管最容易劝退人的，是第一天就想搭「全家桶」。慢一点反而稳：先有一台常开的机器，把一个真正用得上的服务跑通，再加监控和备份，编排和多节点是以后的事。</p>
-      <p>底座先选好。轻量场景 <a class="gl" data-repo="moby/moby">Docker</a> 就够；介意守护进程就换 <a class="gl" data-repo="containers/podman">Podman</a>，不用 root，跟 systemd 也更贴；机器数量上来了，再谈 <a class="gl" data-repo="kubernetes/kubernetes">Kubernetes</a>。运维要图形界面，用 <a class="gl" data-repo="portainer/portainer">Portainer</a>；反向代理和自动 HTTPS，交给 <a class="gl" data-repo="traefik/traefik">Traefik</a>。虚拟化这一块，<a class="gl" data-repo="proxmox/pve-manager">Proxmox VE</a> 是一套成熟的一体化方案。</p>
+      <p>底座先选好。轻量场景 <a class="gl" data-repo="moby/moby">Docker</a> 就够；介意守护进程就换 <a class="gl" data-repo="podman-container-tools/podman">Podman</a>，不用 root，跟 systemd 也更贴；机器数量上来了，再谈 <a class="gl" data-repo="kubernetes/kubernetes">Kubernetes</a>。运维要图形界面，用 <a class="gl" data-repo="portainer/portainer">Portainer</a>；反向代理和自动 HTTPS，交给 <a class="gl" data-repo="traefik/traefik">Traefik</a>。虚拟化这一块，<a class="gl" data-repo="proxmox/pve-manager">Proxmox VE</a> 是一套成熟的一体化方案。</p>
       <p>第一批值得上的服务，按用途挑：</p>
       <ul>
         <li><strong>文件与同步</strong>：网盘加协作套件，<a class="gl" data-repo="nextcloud/server">Nextcloud</a> 的地盘；点对点同步有 <a class="gl" data-repo="syncthing/syncthing">Syncthing</a>；对接各家云存储用 <a class="gl" data-repo="rclone/rclone">rclone</a>；想搭自己的文件中转站，<a class="gl" data-repo="Cloudreve/Cloudreve">Cloudreve</a> 正合适。</li>
         <li><strong>备份</strong>：<a class="gl" data-repo="restic/restic">Restic</a> 和 <a class="gl" data-repo="borgbackup/borg">Borg</a> 都把加密、去重、增量做齐了；要紧的是异地存一份，没有异地副本的备份不能叫备份。</li>
         <li><strong>媒体与订阅</strong>：影音归 <a class="gl" data-repo="jellyfin/jellyfin">Jellyfin</a> 管；读 RSS，用 <a class="gl" data-repo="FreshRSS/FreshRSS">FreshRSS</a>。</li>
         <li><strong>监控</strong>：<a class="gl" data-repo="louislam/uptime-kuma">Uptime Kuma</a> 盯着服务活没活，出事多渠道报警；指标和面板，<a class="gl" data-repo="prometheus/prometheus">Prometheus</a> + <a class="gl" data-repo="grafana/grafana">Grafana</a>。</li>
-        <li><strong>代码与密钥</strong>：私有 Git 用 <a class="gl" data-repo="go-gitea/gitea">Gitea</a> 或 <a class="gl" data-repo="forgejo/forgejo" data-name="Forgejo">Forgejo</a>；密钥交给 <a class="gl" data-repo="hashicorp/vault">Vault</a>；容器镜像仓库是 <a class="gl" data-repo="goharbor/harbor">Harbor</a> 的活。</li>
+        <li><strong>代码与密钥</strong>：私有 Git 用 <a class="gl" data-repo="go-gitea/gitea">Gitea</a> 或 <a class="gl" data-name="Forgejo">Forgejo</a>；密钥交给 <a class="gl" data-repo="hashicorp/vault">Vault</a>；容器镜像仓库是 <a class="gl" data-repo="goharbor/harbor">Harbor</a> 的活。</li>
       </ul>
       <p>几条经验：管理后台别裸奔在公网，走 VPN 或反向代理加认证。升级之前先备份配置和卷，滚动更新翻车是常态。先跑两周，再决定要不要长期维护——自托管的成本不在部署那一小时，在之后的每一次升级和排障。</p>
     </article>
@@ -558,20 +558,20 @@
   </div>
 </div>
 
-<script src="/data/tools-data.js?v=0fedd55408"></script>
-<script src="/data/stars.js?v=550c303997"></script>
+<script src="/data/tools-data.js?v=cab5c2e2d1"></script>
+<script src="/data/stars.js?v=099004b316"></script>
 <script src="/data/alternatives.js?v=82a5892db4"></script>
 <script src="/data/pinyin.js?v=437acfb801"></script>
 <!-- 仓库头像清单（scripts/fetch-icons.ps1 生成）：卡片标本格优先用真实图标 -->
-<script src="/data/icons.js?v=92d64cdfc0"></script>
+<script src="/data/icons.js?v=0408e2ea49"></script>
 <!-- 变现模块必须排在 app.js 之前：app.js 渲染卡片列表时要调 window.KB_GRID_HOOK
      把赞助位插进列表固定位置，钩子晚挂就漏掉首次渲染。 -->
 <script src="/data/sponsors.js?v=dee67b95bb"></script>
 <script src="/data/affiliates.js?v=7b836a72a4"></script>
 <script src="/assets/monetize.js?v=b0a6d0ab7a"></script>
-<script src="/assets/app.js?v=0f7ea9d8ea"></script>
+<script src="/assets/app.js?v=7e27c588eb"></script>
 
-<script src="/assets/repos.js?v=923a2e38c2"></script>
+<script src="/assets/repos.js?v=92d4794aca"></script>
 <script src="/assets/downloads.js?v=0d9d9c40e9"></script>
 
 </body>

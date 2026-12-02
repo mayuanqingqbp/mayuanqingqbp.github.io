@@ -5,7 +5,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const RANGES = { day: { days: 1, stars: 200 }, week: { days: 7, stars: 500 }, month: { days: 30, stars: 1500 } };
+// 门槛与前端 TREND_RANGES / trending.mjs RANGES 一致（check-build.ps1 校验三处）。
+// day 定 10★ 是实测结果：200★ 在「近 1 天新建」里返回 0 条（100★/50★ 同样 0 条），「天」这档会空页。
+const RANGES = { day: { days: 1, stars: 10 }, week: { days: 7, stars: 500 }, month: { days: 30, stars: 1500 } };
+// 某个窗口当次返回空时（新建项目少 + 搜索索引有延迟），按档位往下让两档再试一次，
+// 而不是整批失败。用的实际门槛写进 JSON 的 bar 字段，页面文案据此显示，不假装还是原门槛。
+const FALLBACK_STARS = [1, 0.5, 0.25];
 
 // 分类规则：必须与 assets/app.js / trending.mjs 三处保持一致（check-build.ps1 校验前端与函数两处）
 const CATEGORIZE_RULES=[
@@ -65,10 +70,20 @@ async function gen(range) {
   const cfg = RANGES[range];
   const d = new Date();
   d.setDate(d.getDate() - cfg.days);
-  const q = `created:>${d.toISOString().slice(0, 10)} stars:>${cfg.stars}`;
-  const api = 'https://api.github.com/search/repositories?q=' + encodeURIComponent(q) + '&sort=stars&order=desc&per_page=60';
-  const data = await searchWithRetry(api, range);
-  const items = (data.items || []).map(r => ({
+  const since = d.toISOString().slice(0, 10);
+  let raw = [], bar = cfg.stars;
+  const tried = [];
+  for (const factor of FALLBACK_STARS) {
+    bar = Math.max(1, Math.round(cfg.stars * factor));
+    const q = `created:>${since} stars:>${bar}`;
+    const api = 'https://api.github.com/search/repositories?q=' + encodeURIComponent(q) + '&sort=stars&order=desc&per_page=60';
+    const data = await searchWithRetry(api, range);
+    raw = data.items || [];
+    tried.push(`${bar}★→${raw.length}`);
+    if (raw.length) break;
+  }
+  if (!raw.length) throw new Error(`${range}: ${tried.join(' ')} 都为空，拒绝覆盖旧快照`);
+  const items = raw.map(r => ({
     name: (r.full_name || '').split('/').pop() || '',
     full_name: r.full_name || '',
     desc: (r.description || '').slice(0, 140) || '暂无描述',
@@ -80,10 +95,10 @@ async function gen(range) {
     tags: (r.topics || []).slice(0, 4),
     live: true,
   }));
-  if (!items.length) throw new Error(`${range}: empty result, refuse to overwrite`);
-  const body = JSON.stringify({ ts: Date.now(), items, range });
+  // bar / wantBar：实际生效的门槛与原定门槛。让档是为了「天」不至于空页，但页面不能装作还是原门槛
+  const body = JSON.stringify({ ts: Date.now(), items, range, bar, wantBar: cfg.stars });
   fs.writeFileSync(path.join(OUT_DIR, `trending-${range}.json`), body, 'utf8');
-  console.log(`trending-${range}.json: ${items.length} items`);
+  console.log(`trending-${range}.json: ${items.length} 条（门槛 ${bar}★${bar !== cfg.stars ? `；原定 ${cfg.stars}★ 当次为空，试过的档位 ${tried.join(' ')}` : ''}）`);
 }
 
 // 只要有一个范围成功就退出 0：Commit 步骤照常提交，成功的那几个快照至少是新的；

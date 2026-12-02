@@ -45,7 +45,7 @@
       <p>网络和安全类的工具，最好趁没出事就装好、挨个跑一遍。真到断网那天再去搜命令，往往连该用哪个都想不起来。</p>
       <p>排查按「通不通 → 慢在哪 → 是什么流量」的顺序走：</p>
       <ul>
-        <li><strong>通不通</strong>：<a class="gl" href="/tools/ping.html">ping</a> 先探可达性，<span class="gl">traceroute</a> 和 <span class="gl">mtr</a> 看路径和每一跳的丢包，mtr 相当于连续跑的 traceroute，查运营商节点的问题特别好用。</li>
+        <li><strong>通不通</strong>：<a class="gl" href="/tools/ping.html">ping</a> 先探可达性，<a class="gl" href="/tools/traceroute.html">traceroute</a> 和 <a class="gl" href="/tools/mtr.html">mtr</a> 看路径和每一跳的丢包，mtr 相当于连续跑的 traceroute，查运营商节点的问题特别好用。</li>
         <li><strong>慢在哪</strong>：点对点带宽用 <a class="gl" href="/tools/iperf3.html">iperf3</a> 来测，<a class="gl" href="/tools/gping.html">gping</a> 给 ping 配上图形，谁在吃流量，<a class="gl" href="/tools/nethogs.html">nethogs</a> 一屏就能看清。</li>
         <li><strong>是什么流量</strong>：命令行抓包用 <a class="gl" href="/tools/tcpdump.html">tcpdump</a>，要逐层拆开看就换 <a class="gl" href="/tools/wireshark.html">Wireshark</a>；手工验证 HTTP 接口，先找 <a class="gl" href="/tools/curl.html">curl</a>。</li>
       </ul>

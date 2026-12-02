@@ -1,9 +1,10 @@
 ﻿# 更新 GitHub stars 快照 data/stars.js（数据构建流水线的一部分）
 #   powershell -ExecutionPolicy Bypass -File scripts/update-stars.ps1            # 全量重抓（逐个 REST）
 #   powershell -ExecutionPolicy Bypass -File scripts/update-stars.ps1 -FillOnly  # 只补缺失仓库
+#   powershell -ExecutionPolicy Bypass -File scripts/update-stars.ps1 -Prune     # 顺带删掉条目已不引用的旧键（不联网）
 # 用单仓库 REST API（GET /repos/{owner}/{repo}），受 core 限额约束：匿名 60/小时，配 GITHUB_TOKEN 5000/小时。
 # 脚本会在限额耗尽时停止并报告进度，下次再跑可继续（-FillOnly）。404/已改名仓库会记入缺失清单。
-param([switch]$FillOnly)
+param([switch]$FillOnly,[switch]$Prune)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $data=[IO.File]::ReadAllText((Join-Path $root 'data\tools-data.js'),[Text.Encoding]::UTF8)
@@ -31,6 +32,15 @@ foreach($m in [regex]::Matches($data,'\{[^{}]*name:"([^"]+)"[^{}]*\}')){
   [void]$starred.Add($repo)
 }
 $repos=@($starred | Select-Object -Unique)
+if($Prune){
+  # 孤儿键：条目改过 repo 或已清空后，快照里的旧键永远不会被读到（和 TAGS 孤儿键同一个毛病）。不联网，只删。
+  $keep=@{}
+  foreach($r in $repos){ $keep[$r]=1 }
+  $drop=@($starMap.Keys | Where-Object{ -not $keep.ContainsKey($_) })
+  foreach($k in $drop){ [void]$starMap.Remove($k) }
+  Write-Output ("pruned (条目已不引用的旧键): " + $drop.Count)
+  foreach($k in $drop){ Write-Output ("  DROP " + $k) }
+}
 if($FillOnly){ $repos=@($repos | Where-Object{-not $starMap.Contains($_)}) }
 Write-Output ("target repos: " + $repos.Count)
 Write-Output ("skipped (闭源/裸名 repo): " + $skipped.Count)

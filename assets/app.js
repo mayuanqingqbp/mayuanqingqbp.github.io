@@ -60,7 +60,11 @@ function altOf(d){
    实时热榜 —— 抓取 GitHub Search API（按 天 / 周 / 月 时间窗口新上榜）
    窗口与星数门槛必须与 netlify/functions/trending.mjs 的 RANGES 完全一致。
    ============================================================ */
-const TREND_RANGES={day:{days:1,stars:200},week:{days:7,stars:500},month:{days:30,stars:1500}};
+/* 时间窗口：前端与 netlify/functions/trending.mjs、scripts/gen-trending.mjs 三处必须一致（check-build.ps1 会校验）。
+   day 的门槛原先是 200★，实测 Search API 在「近 1 天新建」里一条都返回不出（200/100/50★ 都是 0 条，30★ 只有 2 条），
+   「天」这一档等于空页。2026-12-02 实测：>10★ 得 7 条、>5★ 得 11 条、>3★ 得 22 条（再低就混进批量刷星的垃圾仓库），
+   所以定 10★：数量小但真实非空。week/month 实测 34 条 / 60 条（上限 60），不动。 */
+const TREND_RANGES={day:{days:1,stars:10},week:{days:7,stars:500},month:{days:30,stars:1500}};
 const RANGE_KEY='osc-trend-range';
 function savedTrendRange(){try{const r=localStorage.getItem(RANGE_KEY);return TREND_RANGES[r]?r:'month';}catch(e){return 'month';}}
 function trendQuery(range){const r=TREND_RANGES[range]||TREND_RANGES.month;const d=new Date();d.setDate(d.getDate()-r.days);return `created:>${d.toISOString().slice(0,10)} stars:>${r.stars}`;}
@@ -142,6 +146,10 @@ function refreshTrending(force,range){
     // （url/desc/stars 现成），只有 GitHub API 直连兜底返回原始 item（html_url/stargazers_count）。
     // 对已对齐的 item 再 map 一遍会丢 url（href 变空、点击不跳转）、stars=0、desc 变「暂无描述」（2026-12-01 线上事故）。
     const out={ts:Date.now(), range, items:(data.items||[]).map(it=>it&&it.html_url?mapRepo(it):it)};
+    // 快照里带实际生效的门槛（bar）与原定门槛（wantBar）：某个窗口当次为空时抓取脚本会降档，
+    // 页面要把降档说清楚，不能继续按原门槛的文案显示。
+    if(typeof data.bar==='number') out.bar=data.bar;
+    if(typeof data.wantBar==='number') out.wantBar=data.wantBar;
     try{localStorage.setItem(cacheKeyOf(range),JSON.stringify(out));}catch(e){}
     return out;
   })().finally(()=>{trendInflight[range]=null;});
@@ -513,9 +521,12 @@ function render(){
   if(isTrend&&state.trending){
     const t=new Date(state.trending.ts);
     const hm=`${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}:${String(t.getSeconds()).padStart(2,'0')}`;
-    updatedEl.textContent=state.trending.offline
+    // 抓取脚本遇到窗口为空时会把门槛降档（并把 bar/wantBar 写进快照），这里如实说明，不假装还是原门槛
+    const b=state.trending.bar, wb=state.trending.wantBar;
+    const barNote=(typeof b==='number'&&typeof wb==='number'&&b<wb)?` · 本次抓取的门槛降到 ${b}★（原定 ${wb}★ 的窗口这一次没有结果）`:'';
+    updatedEl.textContent=(state.trending.offline
       ? `离线缓存 · ${hm}`
-      : (state.trending.stale ? `缓存 ${hm} · 刷新中…` : `热榜更新于 ${hm}`);
+      : (state.trending.stale ? `缓存 ${hm} · 刷新中…` : `热榜更新于 ${hm}`))+barNote;
   }
 
   // 排序选项随标签变化；重设 innerHTML 后必须把当前值写回，否则下拉框会跳回第一项
@@ -852,15 +863,22 @@ if(randomBtn)randomBtn.addEventListener('click',function(){
 })();
 
 // 指南内链 —— 点芯片直接打开对应编号标本卡的详情弹窗
-function openByRepo(repo,opener){
-  const ci=DATA.findIndex(d=>d.repo===repo);
+// repo 清空的条目（Gouache、mtr、traceroute、Forgejo 这类上游不在 GitHub 的）用 data-name 联接，
+// 否则正文里的链接显示得出、点了没反应（2026-12-02 实测有 6 处这么失效）。
+function openByRepo(repo,opener,name){
+  const find=arr=>{
+    let i=(repo?arr.findIndex(d=>d.repo===repo):-1);
+    if(i<0&&name)i=arr.findIndex(d=>d.name===name);
+    return i;
+  };
+  const ci=find(DATA);
   if(ci>-1){activateTab('curated',{silent:true});return openDetail(ci,{opener:opener});}
-  const ni=NICHE.findIndex(d=>d.repo===repo);
+  const ni=find(NICHE);
   if(ni>-1){activateTab('niche',{silent:true});return openDetail(ni,{opener:opener});}
 }
 guidesEl.addEventListener('click',e=>{
   const a=e.target.closest('a.gl');
-  if(a){e.preventDefault();openByRepo(a.dataset.repo,a);}
+  if(a){e.preventDefault();openByRepo(a.dataset.repo,a,a.dataset.name||(a.textContent||'').trim());}
 });
 
 // 深链：#tool=<slug> 直接打开对应详情（静态工具页 / 分享链接可用）

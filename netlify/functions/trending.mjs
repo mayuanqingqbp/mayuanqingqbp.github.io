@@ -4,7 +4,9 @@
 // 输出字段严格对齐前端 mapRepo：name / full_name / desc / cat / lang / stars / created / url / tags / live
 const TTL = 10 * 60 * 1000;
 const FORCE_MIN_GAP = 10 * 1000;
-const RANGES = { day: { days: 1, stars: 200 }, week: { days: 7, stars: 500 }, month: { days: 30, stars: 1500 } };
+// day 门槛 10★ 是实测定的：200★ 在「近 1 天新建」里返回 0 条（100★、50★ 也是 0），「天」这一档会是空页。
+// 2026-12-02 实测 >10★ 得 7 条 / >5★ 得 11 条 / >3★ 得 22 条（更低会混进批量刷星的垃圾仓库）。
+const RANGES = { day: { days: 1, stars: 10 }, week: { days: 7, stars: 500 }, month: { days: 30, stars: 1500 } };
 let lastForce = 0;
 const caches = {}; // { [range]: { t, d } }
 

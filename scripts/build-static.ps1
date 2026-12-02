@@ -110,13 +110,21 @@ foreach($d in $all){$nameToSlugBuild[[string]$d.name]=$d._slug}
 # repo → 工具页链接：把指南正文里 <a class="gl" data-repo="owner/name"> 换成静态链接
 $repoToSlug=@{}
 foreach($d in $all){ if($d.repo){$repoToSlug[[string]$d.repo]=$d._slug} }
+# 整段重写（连闭合标签一起），不是只换开标签：
+# 原先退化分支发的是 <span class="gl">，正文里原本的 </a> 留在原地 → 生成页里出现
+# <span class="gl">GIMP</a> 这种错配标签（2026-12-02 实测 HEAD 的 guides/g04.html 有 2 处）。
+# repo 清空的条目（Gouache、mtr、Forgejo 这类上游不在 GitHub 的）改用 data-name 联接。
 function LinkGlChips([string]$html){
-  return [regex]::Replace($html,'<a class="gl" data-repo="([^"]+)"( data-name="([^"]+)")?>',{
+  return [regex]::Replace($html,'<a class="gl"(?<attrs>[^>]*)>(?<text>.*?)</a>',{
     param($m)
-    $slug=$repoToSlug[$m.Groups[1].Value]
-    if(-not $slug -and $m.Groups[3].Value){ $slug=$nameToSlugBuild[$m.Groups[3].Value] }
-    if($slug){ '<a class="gl" href="/tools/'+(Url $slug)+'.html">' }
-    else{ '<span class="gl">' }  # 闭源/无工具页的条目退化为普通文本
+    $attrs=$m.Groups['attrs'].Value; $text=$m.Groups['text'].Value
+    $rp=''; if($attrs -match 'data-repo="([^"]*)"'){ $rp=$Matches[1] }
+    $nm=''; if($attrs -match 'data-name="([^"]*)"'){ $nm=$Matches[1] }
+    $slug=$null
+    if($rp){ $slug=$repoToSlug[$rp] }
+    if(-not $slug -and $nm){ $slug=$nameToSlugBuild[$nm] }
+    if($slug){ '<a class="gl" href="/tools/'+(Url $slug)+'.html">'+$text+'</a>' }
+    else{ '<span class="gl">'+$text+'</span>' }  # 闭源/无工具页的条目退化为普通文本
   })
 }
 
@@ -561,7 +569,13 @@ foreach($d in $all){
     if($ghUsable -and $rel -and $rel.assets -and @($rel.assets).Count -gt 0){
       $dlZone+='<div class="dl-assets">'
       foreach($a in (@($rel.assets)|Select-Object -First 3)){
+        # repos.js 不逐条存资产 URL（680 条全是 <repo>/releases/download/<tag>/<n>，光这项占 67KB）。
+        # 与 assets/repos.js 末尾给前端做的展开同一规则，这里按 repo+tag+文件名重建。
         $au=[string]$a.u
+        if(-not $au -and [string]$a.n -and [string]$rel.repo -and [string]$rel.tag){
+          $au='https://github.com/'+[string]$rel.repo+'/releases/download/'+[string]$rel.tag+'/'+[string]$a.n
+        }
+        if(-not $au){ continue }   # 拼不出真地址就不发镜像链接，不发 https://gh-proxy.com/ 这种空路径
         $assetName=[string]$a.n
         $dlZone+='<div class="dl-asset"><span>'+(Esc $assetName)+'</span>'
         $dlZone+='<a class="btn" href="https://gh-proxy.com/'+(Esc $au)+'" target="_blank" rel="noopener noreferrer">镜像线路1</a>'
