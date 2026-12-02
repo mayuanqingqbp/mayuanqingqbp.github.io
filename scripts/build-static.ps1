@@ -42,6 +42,17 @@ if($all.Count -lt 1){throw "data/tools-data.js 未解析到任何条目"}
 $starsMap=@{}
 $starsText=[IO.File]::ReadAllText((Join-Path $root 'data\stars.js'),[Text.Encoding]::UTF8)
 foreach($m in [regex]::Matches($starsText,'"([^"]+)"\s*:\s*(\d+)')){ $starsMap[$m.Groups[1].Value]=[int]$m.Groups[2].Value }
+# 星标显示口径：一位小数、整千去掉 .0；快照没覆盖到（0）返回空串，调用方据此不显示，而不是断言「★ 0」。
+# 用整数半上取整 Floor(n/100+0.5)，与前端 app.js 的 fmtStars 完全同一算法：
+# PowerShell 的 [math]::Round 是银行家舍入、JS 的 toFixed 看二进制表示，x.x5 处会分歧（实测 Anki 47150 曾一边 47.2k、一边 47.1k）
+function Format-StarCount([int]$n){
+  if($n -le 0){return ''}
+  if($n -lt 1000){return [string]$n}
+  $t=[int][math]::Floor($n/100+0.5)
+  $s=($t/10).ToString('0.0',[Globalization.CultureInfo]::InvariantCulture)
+  if($s.EndsWith('.0')){$s=$s.Substring(0,$s.Length-2)}
+  return $s+'k'
+}
 # 分类页卡片：构建期读头像映射，运行期零请求
 $iconMap=@{}
 $iconsText=[IO.File]::ReadAllText((Join-Path $root 'data\icons.js'),[Text.Encoding]::UTF8)
@@ -183,7 +194,6 @@ $pyJs='/* 由 build-static.ps1 生成：GB2312 常用汉字 → 拼音首字母�
 WriteUtf8 (Join-Path $root 'data\pinyin.js') $pyJs
 
 $today=(Get-Date).ToString('yyyy-MM-dd')
-$themeScript='try{var t=localStorage.getItem(''osc-theme'')||(window.matchMedia&&window.matchMedia(''(prefers-color-scheme: dark)'').matches?''dark'':''light'');document.documentElement.setAttribute(''data-theme'',t);}catch(e){}'
 
 # ---------- shared stylesheet ----------
 $css=@'
@@ -469,7 +479,8 @@ foreach($d in $all){
   $gh=if($hasRepo){'https://github.com/'+$d.repo}else{''}
   $starCount=0
   if($hasRepo -and $starsMap.ContainsKey([string]$d.repo)){$starCount=[int]$starsMap[[string]$d.repo]}
-  $starText=if($starCount -ge 1000){[math]::Round($starCount/1000,1).ToString('0.0')+'k'}else{[string]$starCount}
+  # 口径见 Format-StarCount：与前端 fmtStars 同一整数算法；快照未覆盖则留空，不写「★ 0」
+  $starText=Format-StarCount $starCount
   $rel=$null
   if($hasRepo -and $repoByFullName.ContainsKey([string]$d.repo.ToLowerInvariant())){$rel=$repoByFullName[[string]$d.repo.ToLowerInvariant()]}
   $version=if($rel -and $rel.tag){[string]$rel.tag}else{''}
@@ -515,7 +526,8 @@ foreach($d in $all){
   # 先取值再转义：直接写 (Esc [string]$d.lang) 会被 PowerShell 当成 "[string]$d" 再拼 ".lang"，
   # 把整个条目对象渲染进页面（实测 500 页全中招）
   $langText=[string]$d.lang
-  $strip='<div class="data-strip"><span class="stars">★ '+(Esc $starText)+'</span><span>'+(Esc $langText)+'</span><span>'+(Esc $(if($closed){'闭源对照'}else{$d.lic}))+'</span>'
+  $starChip=if($starText){'<span class="stars">★ '+(Esc $starText)+'</span>'}else{''}
+  $strip='<div class="data-strip">'+$starChip+'<span>'+(Esc $langText)+'</span><span>'+(Esc $(if($closed){'闭源对照'}else{$d.lic}))+'</span>'
   if($version){$strip+='<span>版本 '+(Esc $version)+'</span>'}
   $strip+='<span>更新 '+$pageDate+'</span></div>'
 
@@ -713,8 +725,8 @@ foreach($k in $CAT_ORDER){
     $star=''
     if($starsMap.ContainsKey([string]$d.repo)){
       $sc=[int]$starsMap[[string]$d.repo]
-      $sf=if($sc -ge 1000){[math]::Round($sc/1000,1).ToString('0.0',[Globalization.CultureInfo]::InvariantCulture)+'k'}else{$sc.ToString()}
-      $star='<span class="cat-card-star">★ '+$sf+'</span>'
+      $sf=Format-StarCount $sc
+      if($sf){$star='<span class="cat-card-star">★ '+$sf+'</span>'}
     }
     $cards+='<a class="cat-card" href="/tools/'+(Url $d._slug)+'.html" data-cat="'+$k+'">'+$ico+'<span class="cat-card-body"><span class="cat-card-head"><span class="cat-card-num">'+$d._num.ToString('000')+'</span><strong>'+(Esc $d.name)+'</strong>'+$star+'</span><span class="cat-card-desc">'+(Esc $d.desc)+'</span></span></a>'
   }

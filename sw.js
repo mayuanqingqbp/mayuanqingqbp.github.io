@@ -1,5 +1,5 @@
 /* 由 scripts/build-static.ps1 生成，请勿手改。PWA 离线缓存。 */
-const CACHE='kaibang-v2-eb1652d4412f';
+const CACHE='kaibang-v2-e78e92110ae0';
 const PRECACHE=[
   "/",
   "/index.html",
@@ -10,7 +10,7 @@ const PRECACHE=[
   "/favicon.svg",
   "/apple-touch-icon.png",
   "/assets/tools.css?v=367e6aed75",
-  "/assets/static.js?v=cc658340a8",
+  "/assets/static.js?v=c734ff661f",
   "/categories/ai.html",
   "/categories/design.html",
   "/categories/dev.html",
@@ -30,11 +30,11 @@ const PRECACHE=[
   "/guides/g09.html",
   "/guides/g10.html",
   "/guides/index.html",
-  "/assets/theme.js?v=6cd6f3c161",
+  "/assets/theme.js?v=822c48ddb4",
   "/fonts/archivo-latin-var.woff2?v=347eef1c29",
   "/fonts/jetbrains-mono-latin-var.woff2?v=30b3242294",
   "/fonts/noto-sc-display-900.woff2?v=bbcd246c94",
-  "/assets/app.js?v=244a001ed9",
+  "/assets/app.js?v=ccd1cdd200",
   "/assets/downloads.js?v=0d9d9c40e9",
   "/data/alternatives.js?v=212ae9a45d",
   "/data/pinyin.js?v=437acfb801",

@@ -41,8 +41,13 @@ NICHE.forEach((d,i)=>{d._i=i;d._niche=true;});
 /* 精选条目的星标数：来自构建期抓取的 data/stars.js 快照（full_name → stars）。
    闭源条目没有 repo、无星标，排序时按 0 处理排在末尾。STARS 未加载时全部降级为 0。 */
 const STAR_MAP=(typeof STARS!=='undefined'&&STARS)?STARS:{};
+/* stars.js 的键是从 GitHub 抓的（cloudreve/cloudreve），tools-data.js 里 repo 写的是 Cloudreve/Cloudreve。
+   构建脚本用 PowerShell 哈希表（大小写不敏感）能命中，JS 直查会漏，实测 5 个仓库因此「生成页有 ★、首页卡片没有」，
+   还连带影响按星标排序与星标筛选。这里加一张小写表兜底，让两端命中集合完全一致。 */
+const STAR_MAP_LC={};Object.keys(STAR_MAP).forEach(k=>{STAR_MAP_LC[k.toLowerCase()]=STAR_MAP[k];});
+function starOf(d){if(!d||!d.repo)return null;const a=STAR_MAP[d.repo];if(a!=null)return a;const b=STAR_MAP_LC[String(d.repo).toLowerCase()];return b==null?null:b;}
 const ALT_MAP=(typeof ALTERNATIVES!=='undefined'&&ALTERNATIVES)?ALTERNATIVES:{};
-DATA.concat(NICHE).forEach(d=>{ if(d.repo&&STAR_MAP[d.repo]!=null&&!d.live) d.stars=STAR_MAP[d.repo]; });
+DATA.concat(NICHE).forEach(d=>{ if(d.repo&&!d.live){const v=starOf(d);if(v!=null)d.stars=v;} });
 /* 闭源条目的开源替代：按名称找到替代品，返回 {name, slug} 或 null（NAME_TO_SLUG 在下方 SLUGS 循环后建立） */
 function altOf(d){
   if(!isClosed(d))return null;
@@ -242,7 +247,9 @@ function buildTagRow(){
   }
 }
 
-function fmtStars(n){return n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':String(n);}
+// 与 build-static.ps1 的 Format-StarCount 同一算法：整数半上取整，两端结果必然一致
+// （旧写法 (n/1000).toFixed(1) 与 PowerShell 的 [math]::Round 在 x.x5 处分歧：Anki 47150 一边 47.1k、一边 47.2k）
+function fmtStars(n){if(!(n>0))return '';if(n<1000)return String(n);const t=Math.floor(n/100+0.5);return (t/10).toFixed(1).replace(/\.0$/,'')+'k';}
 /* 语言色块：用类名代替运行时 style 属性，配合 CSP 去掉 style-src 'unsafe-inline' */
 const LANG_SLUG={TypeScript:'ts',Rust:'rs',Go:'go',Python:'py',C:'c','C++':'cpp',Clojure:'clj',Ruby:'rb',Zig:'zig',Swift:'swift',JavaScript:'js','C#':'cs',PHP:'php',Java:'java',Kotlin:'kt',Haskell:'hs','Objective-C':'objc',Erlang:'erl',Shell:'sh',Perl:'pl'};
 function swatchClass(l){return 'swatch--'+(LANG_SLUG[l]||'other');}
@@ -366,7 +373,7 @@ function rowHTML(d,rank){
       <span class="row-desc">${esc(d.desc)}</span>
     </span>
     <span class="row-side">
-      <span class="stars-count"><span class="star">★</span>${fmtStars(d.stars)}</span>
+      ${d.stars?`<span class="stars-count"><span class="star">★</span>${fmtStars(d.stars)}</span>`:''}
       <span class="lang"><span class="swatch ${swatchClass(d.lang)}"></span>${esc(d.lang)}</span>
       ${d.created?`<span class="made">新 · ${esc(d.created.slice(5))}</span>`:''}
     </span>
@@ -802,7 +809,7 @@ if(randomBtn)randomBtn.addEventListener('click',function(){
     elDesc.textContent=d.desc||'';
     const c=CATS[d.cat]||{label:'其他'};
     const bits=['<span class="badge '+esc(d.cat)+'"><span class="dot"></span>'+esc(c.label)+'</span>'];
-    if(d.stars!=null)bits.push('<span class="meta-chip">★ '+esc(fmtStars(d.stars))+'</span>');
+    if(d.stars)bits.push('<span class="meta-chip">★ '+esc(fmtStars(d.stars))+'</span>');
     if(d.lang)bits.push('<span class="meta-chip">'+esc(d.lang)+'</span>');
     if(d.lic)bits.push('<span class="meta-chip">'+esc(licLabel(d.lic))+'</span>');
     elMeta.innerHTML=bits.join('');
@@ -1011,10 +1018,11 @@ syncFavBtns();syncCompareUI();
 const themeBtn=document.getElementById('themeBtn'),themeIcon=document.getElementById('themeIcon'),themeLabel=document.getElementById('themeLabel');
 const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>';
-function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const dark=t==='dark';themeIcon.innerHTML=dark?MOON:SUN;themeLabel.textContent=dark?'亮色':'暗色';themeBtn.setAttribute('aria-label','切换明暗主题：'+(dark?'亮色':'暗色'));try{localStorage.setItem('osc-theme',t);}catch(e){}}
+function applyTheme(t,persist){document.documentElement.setAttribute('data-theme',t);const dark=t==='dark';themeIcon.innerHTML=dark?MOON:SUN;themeLabel.textContent=dark?'亮色':'暗色';themeBtn.setAttribute('aria-label','切换明暗主题：'+(dark?'亮色':'暗色'));if(persist){try{localStorage.setItem('osc-theme',t);}catch(e){}}}
 let saved=null;try{saved=localStorage.getItem('osc-theme');}catch(e){}
-applyTheme(saved||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'));
-themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+applyTheme(saved||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'),false); // 跟随系统时不写库，写库会把系统值永久钉死
+themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true);
+document.addEventListener('osc:theme',e=>{if(e&&e.detail)applyTheme(e.detail,false);}); // 系统深浅色变了，未手动选过的用户实时跟着变
 document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}));
 
 // 首次渲染放到 DOMContentLoaded：确保后面的 REPOS_DL 下载数据已经就绪，只渲染一次
