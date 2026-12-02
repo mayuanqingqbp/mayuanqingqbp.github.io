@@ -8,7 +8,7 @@
 - 分类：8 大类（开发 / AI / 设计 / 系统 / 效率 / 网络 / 媒体 / 自托管）
 - 部署：GitHub Pages（仓库 `mayuanqingqbp/mayuanqingqbp.github.io`，`main` 分支发布，自定义域名 kaibang.net）
 - 线上实测（2026-11-30 22:0x）：工具页 500、分类页 8、指南页 11、`sitemap.xml` 522 条 URL、
-  工具图标 390 个高清 WebP（12-02 起 200~460px 混合、3,541,094B；PNG 已全删）、`sw.js` CACHE=`kaibang-v2-eb1652d4412f`、仓库跟踪文件 976
+  工具图标 398 个高清 WebP（12-02 傍晚 1,217,142B；此前 390 个 / 3,541,094B，200~460px 混合；PNG 已全删）、`sw.js` CACHE=`kaibang-v2-4f8f753d51f5`、仓库跟踪文件 988
 - ⚠ Pages 不支持自定义响应头：线上**没有任何 CSP**（实测 `/_headers` 返回 404、`/_redirects` 只当普通文件返回不执行），
   缓存头也只有 GitHub 固定的 `Cache-Control: max-age=600`（HTML 与 JS/字体/图标一样，`netlify.toml` 里的分级缓存在 Pages 上不生效）。
   仓库里的 CSP 管线本身还在跑：`build-static.ps1` 把 CSP 写进
@@ -121,7 +121,7 @@ kaibang-v2/
 │  ├─ update-stars.ps1        # 更新 stars 快照（批量 GitHub API）
 │  ├─ gen-trending.mjs        # 生成 data/trending-day|week|month.json（11-30 起）
 │  ├─ fetch-icons.ps1         # 抓 64px 头像（旧管线）
-│  ├─ fetch-icons-hd.py       # 抓 128px WebP（现管线，390 个）
+│  ├─ fetch-icons-hd.py       # 抓 WebP（现管线，398 个）
 │  ├─ cjk-display.mjs         # 从文案生成中文用字表
 │  ├─ subset-cjk.py           # 用字表 → 字体子集
 │  ├─ cjk-title-charset.txt   # 中文用字表（现 302 字）
@@ -251,10 +251,10 @@ curl -sI https://kaibang.net/ | grep -i cache-control         # max-age=600（Gi
 
 - 线上 = `origin/main` = `e3bd8e2`；`index.html`、`sw.js`、`sponsor.html`、`sitemap.xml`、`tools/vs-code.html`、
   `all-tools.html`、`data/icons.js` 七个工作副本文件与线上 sha256 逐个一致。
-- 计数：工具页 500、分类页 8、指南 10 篇 + 索引、`sitemap.xml` 522 条 URL、图标 390 个 128px WebP
+- 计数：工具页 500、分类页 8、指南 10 篇 + 索引、`sitemap.xml` 522 条 URL、图标 398 个 WebP
   （PNG 已全删，合计 1,087,738B）、CJK 用字表 302 字、`fonts/noto-sc-display-900.woff2` 43,856B。
 - 响应头实测：**无 CSP**（22:2x 复核更正：原来写「无 Cache-Control」是错的 —— GitHub Pages 对所有响应发固定的 `Cache-Control: max-age=600`，缺的是 CSP 和分级缓存）；`/_headers` 404；`/_redirects` 返回 200 但不执行；`/api/trending` 404。
-- `sw.js` CACHE=`kaibang-v2-8e16361601a1`，PRECACHE 53 条，含 `data/trending-day|week|month.json`。
+- `sw.js` CACHE=`kaibang-v2-4f8f753d51f5`，PRECACHE 含 `data/trending-day|week|month.json`（当前值；`8e16361601a1` 是 11-30 那批的旧值）。
 - `sponsor.html` 四档 `2000.00 / 800.00 / 500.00 / 199.00`，两块 JSON-LD（OfferCatalog + BreadcrumbList）。
 - 收录推送：IndexNow 整站 522 条一次 POST → HTTP 200；百度当日配额用尽（`over quota`）；Bing 月额度 100 已用完。
 - 22:0x 复核（`60c95ec` 统一日期口径后）：`tools/vs-code.html` 可见「更新」= JSON-LD `dateModified` = sitemap `lastmod` = `2026-11-28`；
