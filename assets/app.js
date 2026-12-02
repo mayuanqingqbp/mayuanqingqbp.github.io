@@ -474,9 +474,26 @@ function filteredList(){
   return list;
 }
 
+/* 排序口径要在筛选之前定：filteredList 用的就是 state.sort，
+   放到渲染末尾写会慢一拍——首屏热榜按上一刻的 stars 排，下拉框却显示「按窗口内涨星」（实测过）。 */
+function syncSort(isTrend){
+  // 热榜默认按趋势榜口径排（窗口内涨星，与榜单序号一致）；退回兜底口径时没有 gain，只能按星标。
+  // 也不能用「此刻有没有 gain」反过来写死 state.sort：首次进热榜时数据还没到，
+  // 那样会把 stars 写进 state，数据到了也改不回来，所以用户是否手动选过单独记在 trendSortManual。
+  const hasGain=isTrend&&state.trending&&(state.trending.items||[]).some(d=>d.gain>0);
+  const wanted=isTrend?(hasGain?(trendSortManual?'stars':'gain'):'stars'):(state.sort==='stars'?'stars':'default');
+  state.sort=wanted;
+  // 排序选项随标签变化；重设 innerHTML 后必须把当前值写回，否则下拉框会跳回第一项
+  sortEl.innerHTML=isTrend
+    ? (hasGain?`<option value="gain">按窗口内涨星 ↑</option><option value="stars">按星标 ↓</option>`:`<option value="stars">按星标 ↓</option>`)
+    : `<option value="default">默认顺序</option><option value="stars">按星标 ↓</option>`;
+  sortEl.value=wanted;
+}
+
 function render(){
   const isTrend=state.tab==='trending';
   if(state.tab==='guides'||state.tab==='overview')return;
+  syncSort(isTrend);
 
   const list=filteredList();
   const total=list.length;
@@ -541,18 +558,7 @@ function render(){
       : (state.trending.stale ? `缓存 ${hm} · 刷新中…` : `热榜更新于 ${hm}`))+srcNote+barNote;
   }
 
-  // 排序选项随标签变化；重设 innerHTML 后必须把当前值写回，否则下拉框会跳回第一项
-  // 精选 / 小众也能按星标排序（快照数据来自 data/stars.js），无星标的闭源条目自然排末尾
-  // 热榜默认按趋势榜口径排（窗口内涨星，与榜单序号一致）；退回兜底口径时没有 gain，只能按星标。
-  // 注意不能用「此刻有没有 gain」反过来写死 state.sort：首次进热榜时数据还没到，
-  // 那样会把 stars 写进 state，数据到了也改不回来（实测过：首屏按星标、再点一次才按涨星）。
-  const hasGain=isTrend&&state.trending&&(state.trending.items||[]).some(d=>d.gain>0);
-  const wanted=isTrend?(hasGain?(trendSortManual?'stars':'gain'):'stars'):(state.sort==='stars'?'stars':'default');
-  state.sort=wanted;
-  sortEl.innerHTML=isTrend
-    ? (hasGain?`<option value="gain">按窗口内涨星 ↑</option><option value="stars">按星标 ↓</option>`:`<option value="stars">按星标 ↓</option>`)
-    : `<option value="default">默认顺序</option><option value="stars">按星标 ↓</option>`;
-  sortEl.value=wanted;
+  // 排序选项已在 render 开头由 syncSort 定好（必须早于 filteredList，否则排序口径慢一拍）
 }
 
 loadMore.addEventListener('click',()=>{state.limit+=pageSize();render();});
