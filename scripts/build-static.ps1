@@ -1100,6 +1100,7 @@ if(Test-Path $indexFile){
     '/data/affiliates.js'                   = 'data\affiliates.js'
     '/assets/monetize.js'                   = 'assets\monetize.js'
     '/assets/monetize.css'                  = 'assets\monetize.css'
+    '/assets/subscribe.js'                  = 'assets\subscribe.js'
     '/assets/repos.js'                      = 'assets\repos.js'
     '/assets/theme.js'                      = 'assets\theme.js'
     '/assets/app.js'                        = 'assets\app.js'

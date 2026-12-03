@@ -21,7 +21,7 @@
 <link rel="preload" href="/fonts/archivo-latin-var.woff2?v=347eef1c29" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-latin-var.woff2?v=30b3242294" as="font" type="font/woff2" crossorigin>
 <!-- 中文展示字（42 KB 子集）：h1 是首屏最大元素，不预载会先看到系统字再跳一次 -->
-<link rel="preload" href="/fonts/noto-sc-display-900.woff2?v=bbcd246c94" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sc-display-900.woff2?v=70c641bee3" as="font" type="font/woff2" crossorigin>
 <!-- 首屏渲染依赖这两份数据，提前发起请求，避免解析到 </body> 附近才被发现 -->
 <link rel="preload" href="/assets/app.js?v=d61df6b937" as="script">
 <link rel="preload" href="/assets/downloads.js?v=0d9d9c40e9" as="script">
@@ -82,8 +82,8 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=347dda8a31">
-<link rel="stylesheet" href="/assets/monetize.css?v=f8a4e1d8f9">
+<link rel="stylesheet" href="/assets/site.css?v=02f64c21aa">
+<link rel="stylesheet" href="/assets/monetize.css?v=31fa270838">
 
 <meta name="msvalidate.01" content="B8B350A589AEFA302AE4E5CC4FE7E058" />
 <meta name="baidu-site-verification" content="codeva-NlhjszvzWb" />
@@ -485,6 +485,17 @@
       <a href="/sponsor.html">赞助与合作 →</a>
       <span class="any-amt">金额随意，不设最低，打赏完全自愿</span>
     </div>
+    <div class="sub-block">
+      <form class="sub-form" id="subForm" novalidate>
+        <label class="sub-label" for="subEmail">订阅热榜周报</label>
+        <p class="sub-hint">每期热榜周报发到你的邮箱：本周涨星亮点、新收录条目，一期一封，不发广告，邮件底部一键退订。不想留邮箱就用 <a href="/feed.xml" type="application/rss+xml">RSS 订阅</a>。</p>
+        <div class="sub-row">
+          <input id="subEmail" name="email" type="email" placeholder="留下邮箱" autocomplete="email" spellcheck="false" required>
+          <button class="btn primary" type="submit">订阅</button>
+        </div>
+        <p class="sub-msg" id="subMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <p class="fineprint">不赞助也不附带任何权益，更不会因此影响你使用这份目录。所有软件版权归各自的仓库作者所有，本站仅做整理与介绍。</p>
   </section>
 </main>
@@ -570,6 +581,7 @@
 <script src="/data/affiliates.js?v=7b836a72a4"></script>
 <script src="/assets/monetize.js?v=b0a6d0ab7a"></script>
 <script src="/assets/app.js?v=d61df6b937"></script>
+<script src="/assets/subscribe.js?v=b5d19ddb6f"></script>
 
 <script src="/assets/repos.js?v=92d4794aca"></script>
 <script src="/assets/downloads.js?v=0d9d9c40e9"></script>

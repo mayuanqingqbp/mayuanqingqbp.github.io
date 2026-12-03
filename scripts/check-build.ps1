@@ -76,6 +76,7 @@ $assetMap=[ordered]@{
   '/data/affiliates.js'                   = 'data\affiliates.js'
   '/assets/monetize.js'                   = 'assets\monetize.js'
   '/assets/monetize.css'                  = 'assets\monetize.css'
+  '/assets/subscribe.js'                  = 'assets\subscribe.js'
   '/assets/repos.js'                      = 'assets\repos.js'
   '/assets/theme.js'                      = 'assets\theme.js'
   '/assets/app.js'                        = 'assets\app.js'
@@ -519,6 +520,42 @@ if($chipCount -ne $chipWant){ $fail.Add("工具页星标 chip $chipCount 个，�
 if(-not $ghBad -and -not $cloneBad -and -not $mirrorBad -and $chipCount -eq $chipWant){
   "下载区口径: 0 处越界 GitHub 链接、0 处不一致 clone、$mirrorCount 条镜像线路链接全部指向 Releases，星标 chip $chipCount 个与前端规则一致"
 }
+
+# ---------- 6b. out-map 点击跳转表 + 订阅表单接线（批次六④ 2026-12-03）----------
+# /api/out/<id> 由 CF Worker kaibang-api 提供：它抓站上 data/out-map.json 缓存进 CLICKS KV（24h），
+# id 命中即计数 +1 并 302 到目标。所以键必须适配 Worker 的正则 ^[a-z0-9._-]{1,80}$、目标必须 https，
+# 且每个键对应真实存在的工具页；闭源对照页（数据条写「闭源对照」）不得跳 github.com ——
+# 与第 6 节下载区白名单同一口径（第 6 节保证页面不发 GitHub 地址，out-map 也不能从侧门发）。
+$omPath=Join-Path $root 'data\out-map.json'
+if(-not (Test-Path $omPath)){
+  $fail.Add('缺 data/out-map.json：跑 scripts/gen-out-map.mjs（build-static.yml 已接入该步骤）')
+} else {
+  $om=Get-Content $omPath -Raw -Encoding UTF8 | ConvertFrom-Json
+  $omList=@($om.PSObject.Properties)
+  $omBad=@(); $omGhost=0; $omClosedGh=0
+  foreach($pr in $omList){
+    $k=[string]$pr.Name; $v=[string]$pr.Value
+    if($k -notmatch '^[a-z0-9._-]{1,80}$' -or $v -notmatch '^https://[^\s"]+$'){ if($omBad.Count -lt 4){$omBad+=$k}; continue }
+    $pf=Join-Path $root ('tools\'+$k+'.html')
+    if(-not (Test-Path -LiteralPath $pf)){ $omGhost++; if($omBad.Count -lt 4){$omBad+=$k+'（无对应工具页）'}; continue }
+    if([IO.File]::ReadAllText($pf,[Text.Encoding]::UTF8).Contains('闭源对照') -and $v.StartsWith('https://github.com')){ $omClosedGh++ }
+  }
+  if($omBad.Count){ $fail.Add("out-map 有键或目标不合规（例：$($omBad -join ', ')）") }
+  if($omGhost){ $fail.Add("out-map 有 $omGhost 个键找不到对应工具页（slug 口径与 build-static 漂了，重跑 gen-out-map.mjs）") }
+  if($omClosedGh){ $fail.Add("out-map 有 $omClosedGh 个闭源条目跳 github.com（gen-out-map.mjs 应只取官网）") }
+  if(-not $omBad.Count -and -not $omGhost -and -not $omClosedGh){ "out-map 跳转表: $($omList.Count) 条键/目标/闭源不发 GitHub 全部合规" }
+}
+# 订阅表单接线：index 与 sponsor 都要有 #subForm 并引用带指纹的 subscribe.js；
+# subscribe.js 必须真的 POST /api/subscribe；sw.js 必须保留 /api/ 不缓存旁路（Worker 路由的前提）
+foreach($pg in @('index.html','sponsor.html')){
+  $pt=[IO.File]::ReadAllText((Join-Path $root $pg),[Text.Encoding]::UTF8)
+  if(-not $pt.Contains('id="subForm"')){ $fail.Add("$pg 缺少订阅表单 #subForm") }
+  if(-not $pt.Contains('/assets/subscribe.js?')){ $fail.Add("$pg 未引用带指纹的 /assets/subscribe.js（重跑 build-static.ps1）") }
+}
+$subJs=Join-Path $root 'assets\subscribe.js'
+if(-not (Test-Path $subJs)){ $fail.Add('缺 assets/subscribe.js（订阅表单逻辑）') }
+elseif([IO.File]::ReadAllText($subJs,[Text.Encoding]::UTF8) -notmatch '/api/subscribe'){ $fail.Add('assets/subscribe.js 没有调用 /api/subscribe') }
+if(-not [IO.File]::ReadAllText((Join-Path $root 'sw.js'),[Text.Encoding]::UTF8).Contains("startsWith('/api/')")){ $fail.Add("sw.js 丢了 /api/ 不缓存旁路（build-static.ps1 的 SW 模板被覆盖？）") }
 
 # ---------- 7. 正文交叉链接：index.html 的芯片 + 生成出来的指南页链接 ----------
 # 两个实测过的静默缺陷都靠这一节兜：

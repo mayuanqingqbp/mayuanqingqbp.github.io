@@ -1,5 +1,5 @@
 /* 由 scripts/build-static.ps1 生成，请勿手改。PWA 离线缓存。 */
-const CACHE='kaibang-v2-4f8f753d51f5';
+const CACHE='kaibang-v2-3a7ec7608b89';
 const PRECACHE=[
   "/",
   "/index.html",
@@ -9,7 +9,7 @@ const PRECACHE=[
   "/manifest.webmanifest",
   "/favicon.svg",
   "/apple-touch-icon.png",
-  "/assets/tools.css?v=367e6aed75",
+  "/assets/tools.css?v=8a6ac59062",
   "/assets/static.js?v=c734ff661f",
   "/categories/ai.html",
   "/categories/design.html",
@@ -33,7 +33,7 @@ const PRECACHE=[
   "/assets/theme.js?v=822c48ddb4",
   "/fonts/archivo-latin-var.woff2?v=347eef1c29",
   "/fonts/jetbrains-mono-latin-var.woff2?v=30b3242294",
-  "/fonts/noto-sc-display-900.woff2?v=bbcd246c94",
+  "/fonts/noto-sc-display-900.woff2?v=70c641bee3",
   "/assets/app.js?v=d61df6b937",
   "/assets/downloads.js?v=0d9d9c40e9",
   "/data/alternatives.js?v=82a5892db4",
@@ -41,8 +41,8 @@ const PRECACHE=[
   "/data/stars.js?v=099004b316",
   "/data/tools-data.js?v=cab5c2e2d1",
   "/assets/repos.js?v=92d4794aca",
-  "/assets/site.css?v=347dda8a31",
-  "/assets/monetize.css?v=f8a4e1d8f9",
+  "/assets/site.css?v=02f64c21aa",
+  "/assets/monetize.css?v=31fa270838",
   "/assets/qr-wechat.avif?v=b61ca3b303",
   "/assets/qr-wechat.webp?v=de9c70e303",
   "/assets/qr-alipay.avif?v=3523d9bf3e",
@@ -51,6 +51,7 @@ const PRECACHE=[
   "/data/sponsors.js?v=dee67b95bb",
   "/data/affiliates.js?v=7b836a72a4",
   "/assets/monetize.js?v=b0a6d0ab7a",
+  "/assets/subscribe.js?v=b5d19ddb6f",
   "/data/trending-day.json",
   "/data/trending-month.json",
   "/data/trending-week.json"

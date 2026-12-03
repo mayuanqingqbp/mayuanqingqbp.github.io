@@ -53,3 +53,15 @@ a:hover .aff-tag{color:var(--accent);border-color:var(--accent)}
   .mz-band .wrap{gap:10px}
 }
 
+/* 热榜周报邮件订阅表单（index 关于区 + sponsor 第四节共用）——
+   按钮沿用各自样式表的 .btn 体系；输入框移动端够到 44px 触控口径 */
+.sub-block{margin:18px 0 6px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.sub-label{display:block;font-size:15px;font-weight:700;margin:0 0 4px}
+.sub-hint{margin:0 0 10px;font-size:13px;color:var(--ink-3);line-height:1.6;max-width:62ch}
+.sub-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.sub-row input[type=email]{flex:1 1 220px;min-width:0;min-height:44px;padding:0 12px;font-family:var(--body,inherit);font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:3px}
+.sub-row .btn{min-height:44px}
+.sub-msg{margin:8px 0 0;font-size:13px;color:var(--ink-3);min-height:1.4em}
+.sub-msg[data-err="1"]{color:#b3261e}
+[data-theme="dark"] .sub-msg[data-err="1"]{color:#ff8a80}
+

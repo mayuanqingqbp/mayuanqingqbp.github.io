@@ -22,6 +22,7 @@ on:
       - 'scripts/build-static.ps1'
       - 'scripts/check-build.ps1'
       - 'scripts/gen-feed.mjs'
+      - 'scripts/gen-out-map.mjs'
       - 'netlify.toml'
   workflow_dispatch:
 
@@ -45,6 +46,10 @@ jobs:
       - name: Generate RSS
         shell: pwsh
         run: node scripts\gen-feed.mjs
+
+      - name: Generate out-map
+        shell: pwsh
+        run: node scripts\gen-out-map.mjs
 
       - name: Verify
         shell: pwsh
