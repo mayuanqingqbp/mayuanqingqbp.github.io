@@ -1,8 +1,14 @@
 /* 邮件订阅表单（index.html 关于区 + sponsor.html 第四节共用）
    —— POST /api/subscribe：Cloudflare Worker kaibang-api，邮箱只存 SHA-256 前 16 位与时间戳，
-      不存明文；退订走邮件底部 /api/unsubscribe/<token> 链接。
+      不存明文；退订走邮件底部 /unsubscribe/<token> 链接。
+   —— 口径：灰云下主站流量 DNS 直指 GitHub，kaibang.net/api/* 只有强打 CF edge 才可达；
+      真实用户走的是橙云的 https://api.kaibang.net（批次六④修复 2026-12-03）。
+      后端单一真值 KB_SUB_BACKEND：host 命中 kaibang.net 时用绝对地址，本地预览回落同源路径。
    —— 样式钩子在 assets/monetize.css 的 .sub-*；不用内联事件属性（站点口径 + CSP script-src 'self'）。 */
 (function () {
+  var KB_SUB_BACKEND = location.hostname === "kaibang.net" || location.hostname === "www.kaibang.net"
+    ? "https://api.kaibang.net"
+    : "/api";
   var form = document.getElementById('subForm');
   if (!form) return;
   var input = document.getElementById('subEmail');
@@ -33,7 +39,7 @@
     if (btn) btn.disabled = true;
     msg.textContent = '提交中…';
     msg.removeAttribute('data-err');
-    fetch('/api/subscribe', {
+    fetch(KB_SUB_BACKEND + '/subscribe', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email })
