@@ -266,8 +266,11 @@ if($cats -ne 8){ $fail.Add("categories/ 下是 $cats 个页面，预期 8") }
 $guides=(Get-ChildItem (Join-Path $root 'guides') -Filter *.html -ErrorAction SilentlyContinue).Count
 $expectedGuides=([regex]::Matches($html,'<article class="guide([^"]*)" id="g\d+"')).Count+1
 if($guides -ne $expectedGuides){ $fail.Add("guides/ 下是 $guides 个页面，按 index.html 应为 $expectedGuides（文章数 + 索引）") }
-# 首页 + 全部工具索引 + 赞助页 + 分类页 + 指南页（含索引）+ 工具页
-$expectedLocs=3+$cats+$guides+$expectedTools
+# 首页 + 全部工具索引 + 赞助页 + 分类页 + 指南页（含索引）+ 工具页 + 开源替代总表 + 对比页
+$altDirChk=Join-Path $root 'alternatives'
+$altPages=@(Get-ChildItem $altDirChk -Filter *.html -ErrorAction SilentlyContinue)
+$altHub=0; if(Test-Path (Join-Path $root 'alternatives.html')){$altHub=1}
+$expectedLocs=3+$cats+$guides+$expectedTools+$altHub+$($altPages.Count)
 $locs=([regex]::Matches([IO.File]::ReadAllText((Join-Path $root 'sitemap.xml')),'<loc>')).Count
 if($locs -ne $expectedLocs){ $fail.Add("sitemap 里有 $locs 条 URL，按数据源应为 $expectedLocs") }
 foreach($f in @('all-tools.html','404.html','sponsor.html','manifest.webmanifest','_redirects','robots.txt')){
@@ -298,6 +301,26 @@ foreach($f in (Get-ChildItem (Join-Path $root 'tools') -Filter *.html)){
 }
 if($dateBad.Count){ $fail.Add("$dateChecked 个工具页里日期口径不一致（重跑 build-static.ps1），例：$($dateBad -join '; ')") }
 else { "日期口径: $dateChecked 个工具页 更新/dateModified/lastmod 三处一致" }
+
+# ---------- 3c. 开源替代对比页：canonical、双链、日期三处一致 ----------
+if(-not $altHub){ $fail.Add("缺少生成物 alternatives.html（重跑 build-static.ps1）") }
+if(-not $altPages.Count){ $fail.Add("alternatives/ 下没有对比页（重跑 build-static.ps1）") }
+$altDateBad=@()
+foreach($f in $altPages){
+  $t=[IO.File]::ReadAllText($f.FullName,[Text.Encoding]::UTF8)
+  $u='https://kaibang.net/alternatives/'+$f.BaseName+'.html'
+  if($t -notmatch ('rel="canonical" href="'+[regex]::Escape($u)+'"')){ $fail.Add("$($f.Name) 的 canonical 不是 $u") }
+  if([regex]::Matches($t,'href="/tools/').Count -lt 2){ $fail.Add("$($f.Name) 没链到闭源与开源两个工具档案页") }
+  if($t -match '\[string\]@|\[string\][A-Za-z_]+'){ $fail.Add("$($f.Name) 含未解析的 PowerShell 类型字面量") }
+  $vis=[regex]::Match($t,'更新 ([0-9-]{10})').Groups[1].Value
+  $ldm=[regex]::Match($t,'"dateModified":"([0-9-]{10})"').Groups[1].Value
+  $lm=$smDate[$u]
+  if(-not $vis -or -not $ldm -or -not $lm -or -not ($vis -eq $ldm -and $ldm -eq $lm)){
+    if($altDateBad.Count -lt 3){ $altDateBad.Add($f.Name+' 更新='+$vis+' dateModified='+$ldm+' lastmod='+$lm) }
+  }
+}
+if($altDateBad.Count){ $fail.Add("开源替代页日期口径不一致，例：$($altDateBad -join '; ')") }
+else { "开源替代对比页: $($altPages.Count) 页 canonical/双链/日期口径一致" }
 
 # ---------- 4. 热榜分类规则：前端与 Netlify 函数必须一致 ----------
 $appJs=[IO.File]::ReadAllText((Join-Path $root 'assets\app.js'),[Text.Encoding]::UTF8)

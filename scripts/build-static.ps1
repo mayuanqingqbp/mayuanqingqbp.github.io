@@ -106,6 +106,18 @@ $ALT=@{}
 foreach($m in [regex]::Matches($altText,'"([^"]+)"\s*:\s*"([^"]+)"')){$ALT[$m.Groups[1].Value]=$m.Groups[2].Value}
 $nameToSlugBuild=@{}
 foreach($d in $all){$nameToSlugBuild[[string]$d.name]=$d._slug}
+# 对比页试水清单（判据见运维速查第六节 11-30 17:55 条）：只挑中文搜索需求真实存在、
+# 且映射站得住脚的对照做整页对比。名字必须同时在 $ALT 映射与数据源里，缺一个就直接报错，
+# 不发半截页面；扩页只往这里加名字，模板不用动。
+$ALT_PILOT=@('Adobe Photoshop','Adobe Illustrator','Notion','Figma','Lucidchart','Miro','Plex','Microsoft 365')
+$ALT_PAGES=[ordered]@{}
+foreach($cn in $ALT_PILOT){
+  if(-not $ALT.ContainsKey($cn)){ throw "对比页清单里的「$cn」不在 data/alternatives.js 映射里" }
+  $on=[string]$ALT[$cn]
+  if(-not $nameToSlugBuild.ContainsKey($cn)){ throw "对比页需要「$cn」有站内条目" }
+  if(-not $nameToSlugBuild.ContainsKey($on)){ throw "对比页「$cn → $on」的开源替代「$on」没有站内条目" }
+  $ALT_PAGES[[string]$nameToSlugBuild[$cn]]=@{closed=$cn;open=$on}
+}
 
 # repo → 工具页链接：把指南正文里 <a class="gl" data-repo="owner/name"> 换成静态链接
 $repoToSlug=@{}
@@ -450,7 +462,7 @@ $COMMON_FOOTER=@"
 <footer>
   <div class="wrap foot-in">
     <div>GitHub 开源软件精选热榜 · 精选为人工整理，热榜为 GitHub 实时数据。<br>想收录某个软件？<a href="mailto:myq13263221790@qq.com">写邮件告诉我</a>，我帮你加进去。</div>
-    <div><a href="/all-tools.html">全部工具索引</a> &nbsp;·&nbsp; <a href="/guides/">使用指南</a> &nbsp;·&nbsp; <a href="/categories/dev.html">分类浏览</a> &nbsp;·&nbsp; <a href="/sponsor.html">赞助与合作</a> &nbsp;·&nbsp; <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ↗</a> &nbsp;·&nbsp; <a href="#top">回到顶部</a></div>
+    <div><a href="/all-tools.html">全部工具索引</a> &nbsp;·&nbsp; <a href="/guides/">使用指南</a> &nbsp;·&nbsp; <a href="/alternatives.html">开源替代</a> &nbsp;·&nbsp; <a href="/categories/dev.html">分类浏览</a> &nbsp;·&nbsp; <a href="/sponsor.html">赞助与合作</a> &nbsp;·&nbsp; <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ↗</a> &nbsp;·&nbsp; <a href="#top">回到顶部</a></div>
   </div>
   <div class="wrap note">说明：「精选」条目的主语言 / 许可证取自各项目仓库，仅供参考；「实时热榜」星标数为抓取时刻的实时数据，分类由关键词自动推断，个别可能不准。本站仅做数据整理与介绍，所有软件版权归原仓库作者所有。© 2026 GitHub 开源软件精选热榜</div>
 </footer>
@@ -619,7 +631,10 @@ foreach($d in $all){
   $altName=$ALT[[string]$d.name]
   if($closed -and $altName -and $nameToSlugBuild.ContainsKey($altName)){
     $altSlug=$nameToSlugBuild[$altName]
-    $altNote='<div class="alt-note"><span class="alt-kicker">开源替代建议</span><a href="/tools/'+(Url $altSlug)+'.html">'+(Esc $altName)+' ↗</a><span class="alt-hint">人工整理的主观建议，不一定一一对应</span></div>'
+    # 已经给这条做了整页对比的，再给一个直达入口（内链最强的位置就是它自己的档案页）
+    $cmpLink=''
+    if($ALT_PAGES.Contains([string]$d._slug)){$cmpLink='<a href="/alternatives/'+(Url $d._slug)+'.html">看对比页 ↗</a>'}
+    $altNote='<div class="alt-note"><span class="alt-kicker">开源替代建议</span><a href="/tools/'+(Url $altSlug)+'.html">'+(Esc $altName)+' ↗</a>'+$cmpLink+'<span class="alt-hint">人工整理的主观建议，不一定一一对应</span></div>'
   }
 
   $related=''
@@ -684,6 +699,209 @@ $COMMON_FOOTER
 "@
   WriteUtf8 (Join-Path $root ('tools\'+$d._slug+'.html')) $html
 }
+
+# ---------- 开源替代对比页（/alternatives/*.html）+ 总表 /alternatives.html ----------
+# 判据见运维速查第六节 11-30 17:55 条：中文 SERP 里「XX 开源替代 / 免费替代 XX」有真实竞争，
+# 而工具档案页形态打不过下载站，所以拿 data/alternatives.js 现成映射做整页对比。
+# 内容纪律：只写数据源里已有的字段（许可、语言、分类、功能清单、官网、仓库、星标）。
+# 「换过去之前先确认」一节全是条件句 —— 不声明某个产品一定支持或不支持什么，
+# 那是读者要自己核对的事，页面替他列出核对清单，不替他下结论。
+$altDir=Join-Path $root 'alternatives'
+if(-not (Test-Path -LiteralPath $altDir)){ New-Item -ItemType Directory -Path $altDir | Out-Null }
+# 页头直接取刚生成的工具页里那一段，保证导航 / 赞助弹窗 / 主题按钮与全站逐字节一致，
+# 避免在这里再抄一份超长字面量（抄过的一次就漏过 ?v= 指纹）
+$sampleText=[IO.File]::ReadAllText((Join-Path $root ('tools\'+$all[0]._slug+'.html')),[Text.Encoding]::UTF8)
+$TOP_HEADER=[regex]::Match($sampleText,'(?s)<header class="top">.*?</header>').Value
+if(-not $TOP_HEADER){ throw '对比页取不到页头：tools/ 生成页里没找到 <header class="top">' }
+$toolByName=@{}
+foreach($d in $all){$toolByName[[string]$d.name]=$d}
+function AltRow([string]$label,[string]$cVal,[string]$oVal){
+  return '<tr><th scope="row">'+(Esc $label)+'</th><td>'+$cVal+'</td><td>'+$oVal+'</td></tr>'
+}
+function Feats([object]$item){
+  $li=''
+  if($item.features){foreach($f in $item.features){$li+='<li>'+(Esc $f)+'</li>'}}
+  return $li
+}
+$altSlugs=@()
+foreach($cSlug in $ALT_PAGES.Keys){
+  $cn=[string]$ALT_PAGES[$cSlug].closed
+  $on=[string]$ALT_PAGES[$cSlug].open
+  $c=$toolByName[$cn]; $o=$toolByName[$on]
+  $catC=$CATS[$c.cat]; if(-not $catC){$catC=@{label='其他'}}
+  $catO=$CATS[$o.cat]; if(-not $catO){$catO=@{label='其他'}}
+  $oSlug=[string]$nameToSlugBuild[$on]
+  $canon='https://kaibang.net/alternatives/'+(Url $cSlug)+'.html'
+  $altSlugs+=$cSlug
+
+  $oLic=[string]$o.lic
+  $starTxt=''
+  if($o.repo -and $starsMap.ContainsKey([string]$o.repo)){$starTxt=Format-StarCount ([int]$starsMap[[string]$o.repo])}
+  $rows=''
+  $rows+=AltRow '收录类型' '闭源对照' '开源项目'
+  $rows+=AltRow '许可证' '专有（Proprietary）' ((Esc $oLic)+'（免费使用）')
+  $rows+=AltRow '主要语言' (Esc ([string]$c.lang)) (Esc ([string]$o.lang))
+  $rows+=AltRow '分类' ('<a href="/categories/'+(Esc $c.cat)+'.html">'+(Esc $catC.label)+'</a>') ('<a href="/categories/'+(Esc $o.cat)+'.html">'+(Esc $catO.label)+'</a>')
+  $rows+=AltRow '源代码' '不公开' $(if([string]$o.repo){'<a href="https://github.com/'+(Esc ([string]$o.repo))+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a>'}else{'在项目自有仓库维护'})
+  $rows+=AltRow '星标' '不计（仓库字段只作索引）' $(if($starTxt){'<span class="stars">★ '+(Esc $starTxt)+'</span>'}else{'星标快照未覆盖'})
+  $rows+=AltRow '官网' $(if([string]$c.official){'<a href="'+(Esc ([string]$c.official))+'" target="_blank" rel="noopener noreferrer">'+(Esc $cn)+' ↗</a>'}else{'—'}) $(if([string]$o.official){'<a href="'+(Esc ([string]$o.official))+'" target="_blank" rel="noopener noreferrer">'+(Esc $on)+' ↗</a>'}else{'—'})
+  $rows+=AltRow '站内档案页' ('<a href="/tools/'+(Url $cSlug)+'.html">'+(Esc $cn)+'</a>') ('<a href="/tools/'+(Url $oSlug)+'.html">'+(Esc $on)+'</a>')
+
+  $metaDesc="$cn 的开源替代对比：站内对得上的是 $on（$($catO.label)，$oLic 许可）。列出两边许可、语言、功能清单，以及换过去之前要自己核对的几件事。"
+  if($metaDesc.Length -gt 150){$metaDesc=$metaDesc.Substring(0,148)+'…'}
+  $title="$cn 的开源替代 · $on 对比 · GitHub 开源软件精选热榜"
+  $ld=@{'@context'='https://schema.org';'@type'='WebPage';name="$cn 的开源替代：$on";description=$metaDesc;url=$canon;inLanguage='zh-CN';dateModified=$toolDate}
+  $crumb=@{'@context'='https://schema.org';'@type'='BreadcrumbList';itemListElement=@(
+    @{'@type'='ListItem';position=1;name='首页';item='https://kaibang.net/'},
+    @{'@type'='ListItem';position=2;name='开源替代总表';item='https://kaibang.net/alternatives.html'},
+    @{'@type'='ListItem';position=3;name="$cn → $on";item=$canon}
+  )}
+
+  $check='<li>你现在依赖的功能，'+(Esc $on)+' 有没有对应能力 —— 拿上面两份功能清单逐条比，别只看名字像不像。</li>'
+  $check+='<li>历史文件能不能直接打开：先拿副本试，确认格式不丢再整体迁移。</li>'
+  $check+='<li>依赖的插件、模板、集成（尤其付费的那些）有没有替代路径，或者能不能用脚本顶上。</li>'
+  $check+='<li>'+(Esc $cn)+' 这类产品多是云端多人协作；如果 '+$on+' 走本地优先或自托管，部署与运维成本要一并算进账。</li>'
+  $check+='<li>团队里其他人的使用意愿与学习成本 —— 工具换了流程往往也要改。</li>'
+
+  $faq='<section class="faq"><h2>常见问题</h2><details open><summary>'+(Esc $on)+' 能完全替代 '+$cn+' 吗？</summary><p>不一定，这取决于你用 '+$cn+' 的哪一部分。上面两张功能清单是按各自档案页列的，逐条比对自己常用的那几项，比看任何「完胜 / 吊打」的结论都靠谱。替代建议本身是人工整理的，属主观参考。</p></details>'
+  $faq+='<details><summary>开源的是不是就完全免费？</summary><p>'+(Esc $on)+' 采用 '+(Esc $oLic)+' 许可，软件本身免费使用；自托管部署、域名、存储这类基础设施成本另算，如果用官方托管服务也可能收费，以项目官网为准。</p></details>'
+  $faq+='<details><summary>为什么站内只给了这一个替代？</summary><p>这一条映射的是站内已有条目里最贴近的一个。同一个需求往往还有别的选择，可以在<a href="/categories/'+(Esc $o.cat)+'.html">'+(Esc $catO.label)+'</a>分类页和<a href="/all-tools.html">全部工具索引</a>里接着找。</p></details></section>'
+
+  # 页尾互链：其余已出对比页的对照（内链要在一页生成时就确定，不能等下一轮）
+  $altMore=''
+  foreach($s2 in $ALT_PAGES.Keys){
+    if([string]$s2 -eq [string]$cSlug){continue}
+    $c2=[string]$ALT_PAGES[$s2].closed; $o2=[string]$ALT_PAGES[$s2].open
+    $altMore+='<li><a href="/alternatives/'+(Url $s2)+'.html">'+(Esc $c2)+' → '+(Esc $o2)+'<small>'+(Esc ([string]$toolByName[$o2].desc))+'</small></a></li>'
+  }
+
+  $page=@"
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/assets/theme.js?v=$themeVer"></script>
+<script src="/assets/static.js?v=$staticVer"></script>
+<title>$(Esc $title)</title>
+<meta name="description" content="$(Esc $metaDesc)">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="$(Esc $canon)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/tools.css?v=$cssVer">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="GitHub 开源软件精选热榜">
+<meta property="og:url" content="$(Esc $canon)">
+<meta property="og:title" content="$(Esc $title)">
+<meta property="og:description" content="$(Esc $metaDesc)">
+<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDEFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101511" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">$(J $ld)</script>
+<script type="application/ld+json">$(J $crumb)</script>
+</head>
+<body>
+$TOP_HEADER
+<main class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <a href="/alternatives.html">开源替代总表</a> / <span>$(Esc $cn) → $(Esc $on)</span></nav>
+<article>
+  <div class="meta"><span class="badge">$(Esc $catO.label)</span><span>开源替代对比</span><span>更新 $toolDate</span></div>
+  <h1>$(Esc $cn) 的开源替代：$(Esc $on)</h1>
+  <p class="lede">$(Esc ([string]$c.desc)) 想换一个不受订阅与专有格式约束的方案，站内对得上的是 <a href="/tools/$(Url $oSlug).html">$(Esc $on)</a>：$(Esc ([string]$o.desc))</p>
+  <section><h2>两者对比</h2>
+    <table class="alt-table">
+    <thead><tr><th scope="col">项目</th><th scope="col">$(Esc $cn)</th><th scope="col">$(Esc $on)</th></tr></thead>
+    <tbody>$rows</tbody></table>
+  </section>
+  <section><h2>$(Esc $on) 能做什么</h2><ul class="features">$(Feats $o)</ul></section>
+  <section><h2>$(Esc $cn) 现在给你什么</h2><ul class="features">$(Feats $c)</ul></section>
+  <section><h2>换过去之前，先确认这几件事</h2><ul class="features">$check</ul></section>
+  $faq
+  <div class="links">
+    <a class="btn primary" href="/tools/$(Url $oSlug).html">看 $(Esc $on) 的档案页</a>
+    <a class="btn" href="/tools/$(Url $cSlug).html">看 $(Esc $cn) 的档案页</a>
+    <a class="btn" href="/alternatives.html">全部开源替代对照</a>
+  </div>
+  <p class="note">替代建议为人工整理，属主观建议，不一定一一对应；功能与价格以各自官网为准。</p>
+</article>
+<section><h2>更多开源替代</h2><ul class="related">$altMore</ul></section>
+</main>
+$COMMON_FOOTER
+</body>
+</html>
+"@
+  WriteUtf8 (Join-Path $altDir ($cSlug+'.html')) $page
+}
+
+# ---------- 总表 /alternatives.html ----------
+# 63 组映射全部列出（只给已出对比页的挂对比页链接），这样总表本身就是可被抓取的完整内容页，
+# 以后补对比页只需要把名字加进 $ALT_PILOT，不用再动模板。
+$hubDesc="共 "+$ALT.Count+" 组「闭源软件 → 站内开源替代」对照，按开源方案的分类整理，人工维护。已出整页对比的会标出对比页链接。"
+$hubGroups=''
+foreach($k in $CAT_ORDER){
+  $pairs=@()
+  foreach($cn in ($ALT.Keys|Sort-Object)){
+    $on=[string]$ALT[$cn]
+    if(-not $toolByName.ContainsKey($cn) -or -not $toolByName.ContainsKey($on)){continue}
+    $o=$toolByName[$on]
+    if([string]$o.cat -ne $k){continue}
+    $cSlug=[string]$nameToSlugBuild[$cn]; $oSlug=[string]$nameToSlugBuild[$on]
+    $cell='<a href="/tools/'+(Url $cSlug)+'.html">'+(Esc $cn)+'</a> → <a href="/tools/'+(Url $oSlug)+'.html">'+(Esc $on)+'</a>'
+    if($ALT_PAGES.Contains($cSlug)){$cell+=' <a class="tag" href="/alternatives/'+(Url $cSlug)+'.html">对比页 ↗</a>'}
+    $pairs+='<li>'+$cell+' <small>'+(Esc ([string]$o.desc))+'</small></li>'
+  }
+  if(-not $pairs){continue}
+  $catLabel=[string]$CATS[$k].label
+  $hubGroups+='<section class="idx-group" id="'+(Esc $k)+'"><h2>'+(Esc $catLabel)+'</h2><ul class="idx-list">'+$pairs+'</ul></section>'
+}
+$hubCanon='https://kaibang.net/alternatives.html'
+$hubLd=@{'@context'='https://schema.org';'@type'='CollectionPage';name='开源替代对照总表';description=$hubDesc;url=$hubCanon;inLanguage='zh-CN';dateModified=$toolDate}
+$hub=@"
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/assets/theme.js?v=$themeVer"></script>
+<script src="/assets/static.js?v=$staticVer"></script>
+<title>开源替代对照总表 · $($ALT.Count) 组闭源到开源映射 · GitHub 开源软件精选热榜</title>
+<meta name="description" content="$(Esc $hubDesc)">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="$(Esc $hubCanon)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/tools.css?v=$cssVer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="GitHub 开源软件精选热榜">
+<meta property="og:url" content="$(Esc $hubCanon)">
+<meta property="og:title" content="开源替代对照总表 · $($ALT.Count) 组闭源到开源映射">
+<meta property="og:description" content="$(Esc $hubDesc)">
+<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDEFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101511" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">$(J $hubLd)</script>
+</head>
+<body>
+$TOP_HEADER
+<main class="wrap">
+<div class="idx-head">
+<nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <span>开源替代总表</span></nav>
+<h1>开源替代对照总表</h1>
+<p class="lede">$(Esc $hubDesc) 替代建议属人工整理的主观建议，不一定一一对应；能不能真替，看各自对比页里的功能清单自己判断。</p>
+</div>
+$hubGroups
+</main>
+$COMMON_FOOTER
+</body>
+</html>
+"@
+WriteUtf8 (Join-Path $root 'alternatives.html') $hub
+
 
 # ---------- all tools index ----------
 $groups=''
@@ -971,6 +1189,11 @@ foreach($a in $articles){
 }
 foreach($d in $all){
   [void]$sb.Append("  <url><loc>$($d._canon)</loc><lastmod>$toolDate</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`n")
+}
+# 开源替代：总表 + 已生成的对比页（lastmod 同 $toolDate，与页内可见「更新」同源）
+[void]$sb.Append("  <url><loc>https://kaibang.net/alternatives.html</loc><lastmod>$toolDate</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`n")
+foreach($s in $altSlugs){
+  [void]$sb.Append("  <url><loc>https://kaibang.net/alternatives/$s.html</loc><lastmod>$toolDate</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`n")
 }
 [void]$sb.Append('</urlset>'+"`n")
 WriteUtf8 (Join-Path $root 'sitemap.xml') $sb.ToString()
