@@ -7,8 +7,8 @@
 - 收录条目：**500**（常用精选 221 + 小众优选 279；编号冻结，后续只做同编号替换）
 - 分类：8 大类（开发 / AI / 设计 / 系统 / 效率 / 网络 / 媒体 / 自托管）
 - 部署：GitHub Pages（仓库 `mayuanqingqbp/mayuanqingqbp.github.io`，`main` 分支发布，自定义域名 kaibang.net）
-- 线上实测（2026-11-30 22:0x）：工具页 500、分类页 8、指南页 11、`sitemap.xml` 522 条 URL、
-  工具图标 398 个高清 WebP（12-02 傍晚 1,217,142B；此前 390 个 / 3,541,094B，200~460px 混合；PNG 已全删）、`sw.js` CACHE=`kaibang-v2-4f8f753d51f5`、仓库跟踪文件 988
+- 线上实测（2026-12-04 19:4x）：工具页 500、分类页 8、指南页 11、开源替代对比页 8 + 总表、`sitemap.xml` 531 条 URL、
+  工具图标 398 个高清 WebP（12-02 傍晚 1,217,142B；此前 390 个 / 3,541,094B，200~460px 混合；PNG 已全删）、`sw.js` CACHE=`kaibang-v2-96d6b43c2dad`、仓库跟踪文件 991
 - ⚠ Pages 不支持自定义响应头：线上**没有任何 CSP**（实测 `/_headers` 返回 404、`/_redirects` 只当普通文件返回不执行），
   缓存头也只有 GitHub 固定的 `Cache-Control: max-age=600`（HTML 与 JS/字体/图标一样，`netlify.toml` 里的分级缓存在 Pages 上不生效）。
   仓库里的 CSP 管线本身还在跑：`build-static.ps1` 把 CSP 写进
@@ -61,7 +61,10 @@
 - 修正标题 / description / canonical / OG / Twitter 卡片，统一指向 `https://kaibang.net/`，数量口径与数据源一致（现 500 条）。
 - **500 个独立工具页**：`/tools/<slug>.html`，每页含 `SoftwareApplication` + `BreadcrumbList` 结构化数据、canonical、OG、同类工具内链。
 - **`all-tools.html`**：全部工具的分类索引，含 `CollectionPage` + `ItemList`（500 项）。
-- **`sitemap.xml`**：522 条 URL（首页 + 全工具索引 + 赞助页 + 8 分类页 + 指南索引 + 10 篇指南页 + 500 工具页），`lastmod` 按内容来源文件的最后一次 Git 提交日生成，与页面可见的「更新」日期同源（见「维护约定」）。
+- **`/alternatives/`**：闭源 → 开源替代的整页对比（现 8 页：Photoshop / Illustrator / Notion / Figma / Lucidchart / Miro / Plex / Microsoft 365），
+  每页只列数据源已有字段（许可 / 语言 / 分类 / 功能清单 / 官网 / 仓库 / 星标），「换过去之前先确认」一律写成条件句，不做无法核验的功能断言；
+  `/alternatives.html` 总表列出全部 63 组映射（人工维护的映射来自 `data/alternatives.js`）。
+- **`sitemap.xml`**：531 条 URL（首页 + 全工具索引 + 赞助页 + 替代总表 + 8 分类页 + 指南索引 + 10 篇指南页 + 500 工具页 + 8 个对比页），`lastmod` 按内容来源文件的最后一次 Git 提交日生成，与页面可见的「更新」日期同源（见「维护约定」）。
 - `robots.txt` 指向 sitemap 并 `Disallow: /api/`；`404.html`、`manifest.webmanifest`、重绘的 `og-cover.png`（1200×630）。
 - 首页补 `FAQPage` 结构化数据；404 页带搜索框，首页读 `?q=` 预填——搜索链接可分享，坏链接也有自救路径。
 
@@ -124,7 +127,7 @@ kaibang-v2/
 │  ├─ fetch-icons-hd.py       # 抓 WebP（现管线，398 个）
 │  ├─ cjk-display.mjs         # 从文案生成中文用字表
 │  ├─ subset-cjk.py           # 用字表 → 字体子集
-│  ├─ cjk-title-charset.txt   # 中文用字表（现 302 字）
+│  ├─ cjk-title-charset.txt   # 中文用字表（现 304 字）
 │  └─ serve.ps1               # 无 Node/Python 时的本地静态服务器
 ├─ .github/workflows/
 │  ├─ build-static.yml        # 推送时自动重建并提交（GitHub Actions）
@@ -133,7 +136,7 @@ kaibang-v2/
 ├─ netlify.toml               # ⚠ 旧 Netlify 配置（路由 / 安全头 / 缓存头），GitHub Pages 不读它
 ├─ _redirects                 # 旧域名 301 + 旧 slug 映射（生成）；⚠ Pages 不执行，线上只当普通文件返回
 ├─ robots.txt
-├─ sitemap.xml                # 生成（现 522 条 URL）
+├─ sitemap.xml                # 生成（现 531 条 URL）
 ├─ manifest.webmanifest       # 生成
 ├─ og-cover.png               # 1200×630 社交分享封面
 ├─ apple-touch-icon.png
@@ -235,7 +238,7 @@ Netlify → Site configuration → Environment variables，加 `GITHUB_TOKEN`（
 curl -sI https://kaibang.net/ | grep -i content-security-policy   # 现在：空——Pages 不发 CSP
 curl -i https://kaibang.net/api/trending | head -5                # 现在：404（无 serverless）
 curl -i https://kaibang.net/not-a-real-page | head -5             # 404
-curl -s https://kaibang.net/sitemap.xml | grep -c '<loc>'         # 522
+curl -s https://kaibang.net/sitemap.xml | grep -c '<loc>'         # 531（12-04 起；/alternatives 前是 522）
 curl -s https://kaibang.net/sw.js | grep -o "CACHE='[^']*'"       # kaibang-v2-<12 位哈希>
 curl -sI https://kaibang.net/_headers | head -3                   # 404（Pages 不读 _headers）
 curl -sI https://kaibang.net/ | grep -i cache-control         # max-age=600（GitHub Pages 固定值，assets 也只有 600）
