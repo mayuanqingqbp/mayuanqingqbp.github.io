@@ -304,6 +304,12 @@ else { "日期口径: $dateChecked 个工具页 更新/dateModified/lastmod 三�
 
 # ---------- 3c. 开源替代对比页：canonical、双链、日期三处一致 ----------
 if(-not $altHub){ $fail.Add("缺少生成物 alternatives.html（重跑 build-static.ps1）") }
+# 首页页脚是手写的（不像生成页共用 $COMMON_FOOTER），漏了就少一条全站入口
+if(Test-Path (Join-Path $root 'index.html')){
+  if((([IO.File]::ReadAllText((Join-Path $root 'index.html'),[Text.Encoding]::UTF8)) -split 'href="/alternatives\.html"').Count -lt 2){
+    $fail.Add("index.html 没有指向 /alternatives.html 的链接（总表只能靠页脚被找到）")
+  }
+}
 if(-not $altPages.Count){ $fail.Add("alternatives/ 下没有对比页（重跑 build-static.ps1）") }
 $altDateBad=@()
 foreach($f in $altPages){
