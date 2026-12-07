@@ -174,7 +174,8 @@ a.gl:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);border-bo
 .guide.faq summary::before{content:"+";font-family:var(--mono);color:var(--ink-3);margin-right:10px}
 .guide.faq details[open] summary::before{content:"–"}
 .guide.faq details p{padding:0 16px 16px;margin:0;font-size:14px;line-height:1.9;color:var(--ink-2)}
-.guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.guide-nav{display:flex;flex-wrap:nowrap;gap:8px;margin:0 0 26px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.guide-nav::-webkit-scrollbar{display:none}
 .guide-nav a,.cat-nav a{font-size:13px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:var(--r-control);padding:6px 11px;min-height:var(--ctl-h);display:inline-flex;align-items:center;background:var(--surface);white-space:nowrap}
 .guide-nav a:hover,.cat-nav a:hover{border-color:var(--accent);color:var(--accent)}
 /* 分类切换条：与首页筛选带同一族。窄屏保持换行（一行横滑会把后半截分类藏起来，

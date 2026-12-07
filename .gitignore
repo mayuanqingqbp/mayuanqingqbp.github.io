@@ -14,3 +14,6 @@ desktop.ini
 # 设计审计的原始报告与截图（体积大、可重建，不入库）
 .taste-skill/
 qa/
+
+# SDD 执行工作区（账本/简报/审查包），草稿区不入库
+.superpowers/
