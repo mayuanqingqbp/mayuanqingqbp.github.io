@@ -635,6 +635,13 @@ foreach($f in @(Get-ChildItem (Join-Path $root 'guides') -Filter *.html -EA Sile
 if($gdBad -or $gdUnbal){ $fail.Add("指南页芯片有问题：$gdBad 个 a.gl 没有 href / $gdUnbal 处 span 与 </a> 错配，例：$($gdSamples -join '; ')") }
 else { "指南页芯片: $gdN 个 a.gl 全部是静态工具页链接，0 处标签错配" }
 
+# 结构平衡断言（审查 2026-12-08 Important#4）：index.html 的 div/section 开闭计数必须相等
+$ihRaw=[IO.File]::ReadAllText((Join-Path $root 'index.html'),[Text.Encoding]::UTF8)
+$od=([regex]::Matches($ihRaw,'<div')).Count; $cd=([regex]::Matches($ihRaw,'</div>')).Count
+if($od -ne $cd){ $fail.Add("index.html div 不平衡: 开 $od 闭 $cd") }
+$os=([regex]::Matches($ihRaw,'<section')).Count; $cs=([regex]::Matches($ihRaw,'</section>')).Count
+if($os -ne $cs){ $fail.Add("index.html section 不平衡: 开 $os 闭 $cs") }
+
 if($fail.Count){
   ''
   '❌ 自检未通过：'

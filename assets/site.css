@@ -8,7 +8,7 @@
      刻意不写 unicode-range：子集只含清单里的字，写了 range 浏览器会以为整段都覆盖，
      清单外的汉字会出豆腐块；不写则缺字自动回落系统字。字表与字体由
      scripts/cjk-display.mjs + scripts/subset-cjk.py 生成，check-build.ps1 会校验覆盖。 */
-  @font-face{font-family:'Kaibang Display SC';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/noto-sc-display-900.woff2?v=f670290bc3') format('woff2');}
+  @font-face{font-family:'Kaibang Display SC';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/noto-sc-display-900.woff2?v=b5f266a222') format('woff2');}
   /* ============================================================
      开源软件图鉴 · Field Guide —— 纸墨视觉系统
      纸墨配色 · 编号标本卡 · 分类色脊 · 印刷硬阴影
@@ -618,7 +618,7 @@
   .cat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));grid-auto-rows:1fr;align-items:stretch;gap:var(--gap-grid);}
   .cat-card{--acc:var(--ink);display:flex;flex-direction:column;height:100%;box-sizing:border-box;min-width:0;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-card);padding:16px 16px 14px;min-height:var(--ov-card-h,341px);transition:transform .16s,border-color .16s,box-shadow .16s;}
   /* 与工具卡同一套悬停：同一位移、同一硬阴影，不再一个软投影一个硬阴影 */
-  .cat-card:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-card);}
+  .cat-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-card);}
   .cat-card .cc-accent{display:block;height:3px;width:40px;border-radius:var(--r-card);background:var(--acc);margin-bottom:12px;}
   .cat-card .cc-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
   .cat-card .cc-ico{font-size:24px;line-height:1;flex:0 0 auto;}

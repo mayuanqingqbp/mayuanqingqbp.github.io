@@ -185,8 +185,13 @@ const mqEl=document.getElementById('mq');
 function syncMob(){
   if(!mobEl)return;
   const fs=document.querySelector('.filter-sticky');
+  // 与筛选带互斥：桌面档位筛选带是 sticky（fixed 搜索条会被它盖住），只在带变 static 的手机档出现
+  const sticky=!!fs&&getComputedStyle(fs).position==='sticky';
   const th=(fs?fs.offsetTop+fs.offsetHeight:600)+120;
-  mobEl.hidden=!(window.innerWidth<=900&&window.scrollY>th);
+  const tabOk=state.tab==='curated'||state.tab==='trending';
+  const show=!sticky&&tabOk&&window.scrollY>th;
+  if(show&&mobEl.hidden&&document.activeElement!==mqEl)mqEl.value=qEl.value;
+  mobEl.hidden=!show;
 }
 window.addEventListener('scroll',syncMob,{passive:true});
 window.addEventListener('resize',syncMob);
@@ -311,7 +316,7 @@ function insertThemeBand(dv){
   if(!dv||!dayTrend||!dayTrend.length)return;
   if(grid.querySelector('.theme-band'))return;
   const band=document.createElement('div');band.className='theme-band';
-  band.innerHTML=`<div class="tb-title">本周热 · 涨星榜</div>`+dayTrend.slice(0,3).map(t=>{const slug=REPO2SLUG[String(t.full_name||'').toLowerCase()];return `<a class="tb-item" href="${slug?'/tools/'+slug+'.html':(t.url||'#')}">${esc(t.name||t.full_name)}<span class="tb-gain">+${t.gain||0}★</span></a>`;}).join('')+`<a class="tb-more" href="#">看完整热榜 →</a>`;
+  band.innerHTML=`<div class="tb-title">今日热 · 涨星榜</div>`+dayTrend.slice(0,3).map(t=>{const slug=REPO2SLUG[String(t.full_name||'').toLowerCase()];return `<a class="tb-item" href="${slug?'/tools/'+slug+'.html':(t.url||'#')}">${esc(t.name||t.full_name)}<span class="tb-gain">+${t.gain||0}★</span></a>`;}).join('')+`<a class="tb-more" href="#">看完整热榜 →</a>`;
   const more=band.querySelector('.tb-more');
   if(more)more.onclick=e=>{e.preventDefault();const t=document.getElementById('tab-trending');if(t)t.click();};
   const anchor=grid.children[15];
