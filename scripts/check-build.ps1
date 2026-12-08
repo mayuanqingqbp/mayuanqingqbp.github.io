@@ -642,5 +642,11 @@ if($fail.Count){
   exit 1
 }
 ''
+'Measured sizes (this run):'
+foreach($sf in @('index.html','assets/app.js','assets/site.css','assets/tools.css','data/tools-data.js','feed.xml')){
+  $sp=Join-Path $root $sf
+  if(Test-Path $sp){ '{0,-24} {1,8:N0} B' -f $sf,(Get-Item $sp).Length }
+}
+''
 '✅ 自检通过'
 exit 0

@@ -1,0 +1,26 @@
+name: indexnow
+
+# 每日把 sitemap 全量 URL 推给 IndexNow（Bing 端点）。
+# key 文件 indexnow-key.txt 按协议公开驻留在站点根目录（keyLocation 要可爬取）。
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit sitemap to IndexNow
+        run: |
+          URLS=$(grep -oP '(?<=<loc>)[^<]+' sitemap.xml)
+          printf '%s\n' $URLS | jq -R . | jq -s . > /tmp/urls.json
+          jq -n --rawfile key indexnow-key.txt --slurpfile urls /tmp/urls.json \
+            '{host:"kaibang.net",key:($key|rtrimstr("\n")),keyLocation:"https://kaibang.net/indexnow-key.txt",urlList:$urls[0]}' > /tmp/payload.json
+          CODE=$(curl -s -o /tmp/resp.txt -w '%{http_code}' -X POST 'https://www.bing.com/indexnow' -H 'Content-Type: application/json; charset=utf-8' --data-binary @/tmp/payload.json)
+          echo "bing indexnow -> $CODE"
+          head -c 200 /tmp/resp.txt; echo
+          [ "$CODE" = "200" ] || [ "$CODE" = "226" ]
