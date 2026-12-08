@@ -259,7 +259,9 @@
   .focus-dots button::after{content:"";position:absolute;left:5px;top:5px;width:14px;height:14px;border:1px solid var(--ink-3);background:var(--surface);border-radius:1px;}
   .focus-dots button[aria-pressed="true"]::after{background:var(--spine);border-color:var(--ink);}
   .focus-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-left:1px solid var(--line);background:color-mix(in srgb, var(--spine) 7%, var(--surface));}
-  .focus-tile{width:96px;height:96px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:var(--r-control);background:var(--surface);box-shadow:5px 5px 0 0 var(--spine);}
+  .focus-tile{position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:var(--r-control);background:var(--surface);box-shadow:5px 5px 0 0 var(--spine);}
+  /* 图鉴 Stamp 母题：内圈虚线齿孔感，强化"标本"记忆点 */
+  .focus-tile::after{content:"";position:absolute;inset:4px;border:1px dashed color-mix(in srgb, var(--ink) 40%, transparent);border-radius:2px;pointer-events:none;}
   .focus-tile .specimen{width:72px;height:72px;font-size:34px;border:0;border-radius:0;background:transparent;box-shadow:none;}
   .focus-no{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink-3);}
   @media (max-width:900px){.focus{grid-template-columns:minmax(0,1fr) 170px;}.focus-tile{width:104px;height:104px;box-shadow:5px 5px 0 0 var(--spine);}.focus-tile .specimen{width:72px;height:72px;font-size:32px;}.focus-copy{padding:16px 22px 14px;}}
@@ -340,7 +342,7 @@
 .card[data-cat="media"] .specimen,.row[data-cat="media"] .specimen{--spine:var(--cat-media);--spine-text:var(--cat-media-text);}
 .card[data-cat="host"] .specimen,.row[data-cat="host"] .specimen{--spine:var(--cat-host);--spine-text:var(--cat-host-text);}
   .row .specimen{width:26px;height:26px;font-size:13px;border-radius:var(--r-card);}
-  .card:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-card);}
+  .card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-card);}
   .card:active{transform:translate(1px,1px);box-shadow:none;}
   .card.clickable{cursor:pointer;}
   .card.clickable:focus-visible{outline-offset:3px;}
