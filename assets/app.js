@@ -180,6 +180,17 @@ const grid=document.getElementById('grid');
 const mainEl=document.getElementById('main');
 const pillsEl=document.getElementById('pills');
 const qEl=document.getElementById('q');
+const mobEl=document.getElementById('mobSearch');
+const mqEl=document.getElementById('mq');
+function syncMob(){
+  if(!mobEl)return;
+  const fs=document.querySelector('.filter-sticky');
+  const th=(fs?fs.offsetTop+fs.offsetHeight:600)+120;
+  mobEl.hidden=!(window.innerWidth<=900&&window.scrollY>th);
+}
+window.addEventListener('scroll',syncMob,{passive:true});
+window.addEventListener('resize',syncMob);
+if(mqEl)mqEl.addEventListener('input',()=>{qEl.value=mqEl.value;qEl.dispatchEvent(new Event('input',{bubbles:true}));});
 const sortEl=document.getElementById('sort');
 const langEl=document.getElementById('lang');
 const starsEl=document.getElementById('stars');
@@ -189,7 +200,7 @@ const refreshEl=document.getElementById('refresh');
 const tagRowEl=document.getElementById('tagRow');
 const trRangeEl=document.getElementById('trRange');
 
-const state={tab:'curated',cat:'all',q:'',lang:'all',minStars:0,sort:'default',trending:null,limit:0,favOnly:false,trendRange:savedTrendRange(),tags:{plat:[],feat:[],lic:[]}};
+const state={tab:'curated',cat:'all',q:'',lang:'all',minStars:0,sort:'default',trending:null,limit:0,favOnly:false,platOpen:false,trendRange:savedTrendRange(),tags:{plat:[],feat:[],lic:[]}};
 // 用户在热榜里手动选过「按星标」才按星标排；否则按趋势榜的窗口内涨星排（与榜单序号一致）
 let trendSortManual=false;
 
@@ -239,7 +250,14 @@ function buildLangOptions(){
 function buildTagRow(){
   tagRowEl.innerHTML='';
   const hasSel=state.tags.plat.length||state.tags.feat.length||state.tags.lic.length;
+  const tgMore=document.createElement('button');tgMore.type='button';
+  tgMore.className='tg tg-more'+(state.tags.plat.length?' active':'');
+  tgMore.textContent=state.platOpen?'平台 ▾':(state.tags.plat.length?'平台 · 已选 '+state.tags.plat.length+' ▸':'平台 ▸');
+  tgMore.setAttribute('aria-expanded',String(state.platOpen));
+  tgMore.onclick=()=>{state.platOpen=!state.platOpen;buildTagRow();};
+  tagRowEl.appendChild(tgMore);
   TAG_GROUPS.forEach(g=>{
+    if(g.key==='plat'&&!state.platOpen)return;
     const grp=document.createElement('span');grp.className='tg-group';
     const lb=document.createElement('span');lb.className='tg-label';lb.textContent=g.label;grp.appendChild(lb);
     g.tokens.forEach(([tok,label])=>{
@@ -285,6 +303,21 @@ function extAttr(u){return /^https?:/i.test(String(u||''))?' target="_blank" rel
 function extUrl(d){return d.official||ghUrl(d);}
 function slugify(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g,'-').replace(/^-+|-+$/g,'').slice(0,64)||'tool';}
 const SLUGS=new Set(); DATA.concat(NICHE).forEach(d=>{let s=slugify(d.name),base=s,n=2;while(SLUGS.has(s)){s=base+'-'+n++;}SLUGS.add(s);d._slug=s;});
+const REPO2SLUG={};DATA.concat(NICHE).forEach(d=>{if(d.repo)REPO2SLUG[String(d.repo).toLowerCase()]=d._slug;});
+let dayTrend=null;
+function trendChip(t){const slug=REPO2SLUG[String(t.full_name||'').toLowerCase()];const href=slug?'/tools/'+slug+'.html':(t.url||'#');return `<a class="tr-item" href="${href}">${esc(t.name||t.full_name)}<span class="tr-gain">+${t.gain||0}★</span></a>`;}
+function renderTrendStrip(){const el=document.getElementById('trendStrip');if(!el)return;if(!dayTrend||!dayTrend.length){el.hidden=true;return;}el.hidden=false;el.innerHTML=dayTrend.map(trendChip).join('');}
+function insertThemeBand(dv){
+  if(!dv||!dayTrend||!dayTrend.length)return;
+  if(grid.querySelector('.theme-band'))return;
+  const band=document.createElement('div');band.className='theme-band';
+  band.innerHTML=`<div class="tb-title">本周热 · 涨星榜</div>`+dayTrend.slice(0,3).map(t=>{const slug=REPO2SLUG[String(t.full_name||'').toLowerCase()];return `<a class="tb-item" href="${slug?'/tools/'+slug+'.html':(t.url||'#')}">${esc(t.name||t.full_name)}<span class="tb-gain">+${t.gain||0}★</span></a>`;}).join('')+`<a class="tb-more" href="#">看完整热榜 →</a>`;
+  const more=band.querySelector('.tb-more');
+  if(more)more.onclick=e=>{e.preventDefault();const t=document.getElementById('tab-trending');if(t)t.click();};
+  const anchor=grid.children[15];
+  if(anchor)anchor.after(band);else grid.appendChild(band);
+}
+function loadDayTrend(){fetch('data/trending-day.json').then(r=>r.json()).then(d=>{dayTrend=(d.items||[]).slice(0,5);renderTrendStrip();if(state.tab!=='trending')render();}).catch(()=>{});}
 const NAME_TO_SLUG={}; DATA.concat(NICHE).forEach(d=>{NAME_TO_SLUG[d.name]=d._slug;});
 function toolSlug(d){return d._slug||slugify(d.name);}
 const GH_ARROW='<svg class="gh" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
@@ -532,6 +565,9 @@ function render(){
           &&!state.minStars&&state.sort==='default'&&!state.favOnly
           &&!(state.tags.plat.length||state.tags.feat.length||state.tags.lic.length)
       });
+      insertThemeBand(state.tab==='curated'&&state.cat==='all'&&!state.q.trim()&&state.lang==='all'
+          &&!state.minStars&&state.sort==='default'&&!state.favOnly
+          &&!(state.tags.plat.length||state.tags.feat.length||state.tags.lic.length));
     }
     countEl.textContent=`共 ${total} 个软件`;
     syncOverviewHeight();
@@ -1090,6 +1126,7 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
 
 // 首次渲染放到 DOMContentLoaded：确保后面的 REPOS_DL 下载数据已经就绪，只渲染一次
 document.addEventListener('DOMContentLoaded',()=>{
+  loadDayTrend();
   buildPills();buildLangOptions();buildTagRow();
   openFromHash();
   // /?q=关键词 直接带搜索词进入（404 页的搜索框、以及分享搜索链接）

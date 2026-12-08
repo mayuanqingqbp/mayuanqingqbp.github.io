@@ -1,5 +1,5 @@
 /* 由 scripts/build-static.ps1 生成，请勿手改。PWA 离线缓存。 */
-const CACHE='kaibang-v2-5d4237c0790b';
+const CACHE='kaibang-v2-fa51e7f985d1';
 const PRECACHE=[
   "/",
   "/index.html",
@@ -9,7 +9,7 @@ const PRECACHE=[
   "/manifest.webmanifest",
   "/favicon.svg",
   "/apple-touch-icon.png",
-  "/assets/tools.css?v=881dd6c7d7",
+  "/assets/tools.css?v=e57e0df61f",
   "/assets/static.js?v=c734ff661f",
   "/categories/ai.html",
   "/categories/design.html",
@@ -33,15 +33,15 @@ const PRECACHE=[
   "/assets/theme.js?v=822c48ddb4",
   "/fonts/archivo-latin-var.woff2?v=347eef1c29",
   "/fonts/jetbrains-mono-latin-var.woff2?v=30b3242294",
-  "/fonts/noto-sc-display-900.woff2?v=70c641bee3",
-  "/assets/app.js?v=d61df6b937",
+  "/fonts/noto-sc-display-900.woff2?v=f670290bc3",
+  "/assets/app.js?v=84f6b45eb0",
   "/assets/downloads.js?v=0d9d9c40e9",
   "/data/alternatives.js?v=82a5892db4",
   "/data/pinyin.js?v=437acfb801",
   "/data/stars.js?v=099004b316",
   "/data/tools-data.js?v=cab5c2e2d1",
   "/assets/repos.js?v=92d4794aca",
-  "/assets/site.css?v=958de253fc",
+  "/assets/site.css?v=475e710c5f",
   "/assets/monetize.css?v=baa386ce34",
   "/assets/qr-wechat.avif?v=b61ca3b303",
   "/assets/qr-wechat.webp?v=de9c70e303",

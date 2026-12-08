@@ -330,6 +330,8 @@ footer .note{font-family:var(--mono);font-size:11px;color:var(--ink-4);margin-to
 .idx-head{margin:34px 0 16px}
 .idx-head h1{font-size:var(--fs-2)}
 .idx-group{margin:0 0 20px;background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px 0}
+.cat-spine{display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:2px;vertical-align:-1px}
+.cat-spine--dev{background:#2B59C3}.cat-spine--ai{background:#6D4AE0}.cat-spine--design{background:#C2255C}.cat-spine--sys{background:#D97706}.cat-spine--prod{background:#16A34A}.cat-spine--net{background:#0891B2}.cat-spine--media{background:#E11D48}.cat-spine--host{background:#CA8A04}
 .idx-group h2{font-size:var(--fs-3);margin:0 0 14px}
 .list-card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:24px 0}
 .idx-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:8px 24px}
@@ -913,7 +915,7 @@ foreach($k in $CAT_ORDER){
   foreach($d in $items){
     $lis+='<li><a href="/tools/'+(Url $d._slug)+'.html">'+(Esc $d.name)+'</a> <span>'+$d._num.ToString('000')+'</span><small>'+(Esc $d.desc)+'</small></li>'
   }
-  $groups+="<section class=`"idx-group`" id=`"$k`"><h2>$($CATS[$k].label) <span class=`"idx-count`">$($items.Count)</span></h2><ul class=`"idx-list`">$lis</ul></section>"
+  $groups+="<section class=`"idx-group`" id=`"$k`"><h2><span class=`"cat-spine cat-spine--$k`" aria-hidden=`"true`"></span>$($CATS[$k].label) <span class=`"idx-count`">$($items.Count)</span></h2><ul class=`"idx-list`">$lis</ul></section>"
 }
 $allDesc="GitHub 开源软件精选热榜的完整索引：$($all.Count) 个人工精选工具，按开发、AI、设计、系统、效率、网络、媒体、自托管 8 大类整理，每个工具都有独立介绍页。"
 $listItems=New-Object System.Collections.ArrayList
