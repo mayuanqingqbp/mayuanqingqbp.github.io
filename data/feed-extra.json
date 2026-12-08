@@ -1,8 +1,14 @@
 [
   {
+    "title": "kaibang 热榜周报 | 第 2 期（2026-12-08）",
+    "link": "https://github.com/mayuanqingqbp/kaibang-directory/discussions/2",
+    "description": "41 条上榜仓库里 19 条是 agent skills 与插件规范，7 条是把大模型拉回本机的推理引擎。本期三家 anthropics/skills、pingdotgg/t3code、Niko1221/Strata，另附主题速览与站内精选；人工剔除 3 条并写明判据。全文见 Discussion，投稿走 kaibang-directory issue。",
+    "pubDate": "2026-12-08T10:30:00+08:00"
+  },
+  {
     "title": "kaibang 热榜周报 | 第 1 期（2026-12-01）",
     "link": "https://github.com/mayuanqingqbp/kaibang-directory/discussions/1",
-    "description": "本周新仓库集中在 AI agent 工具链与本地运行时：游戏 agent 接进 Unity/Unreal、Rust 渐进式迁移、更小的容器 runtime。本期三家 + 快讯 + 站内精选；人工剔除 20+ 刷星农场号。全文见 Discussion，投稿走 kaibang-directory issue。",
+    "description": "本周新仓库集中在 AI agent 工具链与本地运行时：游戏 agent 接进 Unity/Unreal、Rust 渐进式迁移、更小的容器 runtime。本期三家 + 主题速览 + 站内精选；人工剔除 19 条模板农场与挂名号。全文见 Discussion，投稿走 kaibang-directory issue。",
     "pubDate": "2026-12-01T10:30:00+08:00"
   }
 ]
