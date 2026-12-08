@@ -225,7 +225,7 @@ $css=@'
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/jetbrains-mono-latin-var.woff2') format('woff2');unicode-range:U+0020-007E,U+00A9,U+00B7,U+00D7,U+2013-2014,U+201C-201D,U+2026,U+2193;}
 @font-face{font-family:'Kaibang Display SC';font-style:normal;font-weight:900;font-display:swap;src:url('/fonts/noto-sc-display-900.woff2') format('woff2');}
 :root{color-scheme:light;--content-w:1386px;--gap-grid:18px;--gap-grid-sm:14px;--paper:#EDEFE9;--surface:#fff;--surface-2:#F2F3EA;--ink:#1B211C;--ink-2:#41473F;--ink-3:#555C52;--ink-4:#656C62;--dot:rgba(27,33,28,.05);--line:rgba(27,33,28,.16);--line-2:rgba(27,33,28,.07);--ring:rgba(27,33,28,.22);--accent:#1E7A4C;--focus:#1E7A4C;--on-accent:#FFFFFF;--r-card:2px;--r-control:3px;--r-pill:99px;--shadow-card:5px 5px 0 0 var(--ink);--shadow-pop:10px 10px 0 0 color-mix(in srgb, var(--ink) 18%, transparent);--shadow-soft:0 4px 20px color-mix(in srgb, var(--ink) 3%, transparent);--header-h:58px;--fs-1:clamp(32px,4.4vw,44px);--fs-2:clamp(24px,3.2vw,32px);--fs-3:21px;--fs-4:19px;--fs-5:16px;--ctl-h:38px;--body:-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;--display:'Archivo','Kaibang Display SC',var(--body);--mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Monaco,Consolas,'Courier New',monospace;--cat-dev:#2B59C3;--cat-ai:#6D4AE0;--cat-des:#C2255C;--cat-sys:#D97706;--cat-prod:#16A34A;--cat-net:#0891B2;--cat-media:#E11D48;--cat-host:#CA8A04;--star-text:#9A5B04}
-[data-theme="dark"]{color-scheme:dark;--paper:#101511;--surface:#1A211B;--surface-2:#1C1F18;--ink:#E7ECE4;--ink-2:#BCC4B6;--ink-3:#98A392;--ink-4:#939D8E;--dot:rgba(231,236,228,.045);--line:rgba(231,236,228,.16);--line-2:rgba(231,236,228,.07);--ring:rgba(231,236,228,.24);--accent:#43C082;--focus:#43C082;--on-accent:#101511;--cat-dev:#7AA0F0;--cat-ai:#A28BF5;--cat-des:#F07CA8;--cat-sys:#F0A454;--cat-prod:#4ADE80;--cat-net:#22D3EE;--cat-media:#FB7185;--cat-host:#FACC15;--star-text:#F0A454}
+[data-theme="dark"]{color-scheme:dark;--paper:#101511;--surface:#1F2820;--surface-2:#1C1F18;--ink:#E7ECE4;--ink-2:#BCC4B6;--ink-3:#98A392;--ink-4:#939D8E;--dot:rgba(231,236,228,.045);--line:rgba(231,236,228,.16);--line-2:rgba(231,236,228,.07);--ring:rgba(231,236,228,.24);--accent:#43C082;--focus:#43C082;--on-accent:#101511;--cat-dev:#7AA0F0;--cat-ai:#A28BF5;--cat-des:#F07CA8;--cat-sys:#F0A454;--cat-prod:#4ADE80;--cat-net:#22D3EE;--cat-media:#FB7185;--cat-host:#FACC15;--star-text:#F0A454}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 1px,transparent 1.5px);background-size:24px 24px;color:var(--ink);font-family:var(--body);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -282,7 +282,10 @@ h2{font-size:var(--fs-3);margin:30px 0 12px;padding-bottom:6px;border-bottom:1px
 .dl-zone{margin:24px 0;padding:18px 20px;background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-control);box-shadow:4px 4px 0 0 color-mix(in srgb,var(--ink) 8%,transparent)}
 .dl-zone h2{margin:0 0 12px;padding:0;border:0;font-size:var(--fs-4)}
 .dl-cmd{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:12px}
-.dl-cmd code{flex:1;min-width:0;overflow:auto;font-family:var(--mono);font-size:12px;white-space:nowrap}
+.dl-cmd code{flex:1;min-width:0;font-family:var(--mono);font-size:12px;white-space:normal;word-break:break-all}
+/* 宽表横滚兜底（赞助页价格表等）：窄屏不挤压列，改横向滚动 */
+.table-scroll{overflow-x:auto}
+@media(max-width:600px){.table-scroll table{min-width:600px}}
 .dl-assets{display:grid;gap:8px;margin-bottom:12px}
 .dl-asset{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--ink-3)}
 .dl-asset span{flex:1 1 180px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -296,7 +299,7 @@ p{margin:0 0 12px}
 /* 连续正文用中文 40 字宽（≈68ch）约束，标题/数据条/下载区仍全宽 */
 .lede,article>p,ul.features li,.doc-sub,.guide p,.guide ul li{max-width:62ch;max-width:36ic}
 ul.features{margin:0;padding-left:0;list-style:none}
-ul.features li{position:relative;padding-left:18px;margin:0 0 8px}
+ul.features li{position:relative;padding-left:18px;margin:0 0 14px}
 ul.features li::before{content:"";position:absolute;left:0;top:.78em;width:6px;height:6px;background:var(--accent);border-radius:1px;transform:rotate(45deg)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tag{font-size:12px;border:1px solid var(--line);border-radius:var(--r-card);padding:3px 9px;color:var(--ink-2)}
@@ -326,7 +329,7 @@ footer{border-top:1px solid var(--ink);padding:28px 0 44px;font-size:13px;color:
 .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
 .foot-in a{color:var(--ink-2)}
 .foot-in a:hover{color:var(--accent)}
-footer .note{font-family:var(--mono);font-size:11px;color:var(--ink-4);margin-top:12px;max-width:none;line-height:1.7;border:0;padding:0 clamp(16px,3vw,44px)}
+footer .note{font-family:var(--body);font-size:11px;color:var(--ink-4);margin-top:12px;max-width:62ch;max-width:36ic;line-height:1.7;border:0;padding:0 clamp(16px,3vw,44px)}
 .idx-head{margin:34px 0 16px}
 .idx-head h1{font-size:var(--fs-2)}
 .idx-group{margin:0 0 20px;background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px 0}
@@ -344,22 +347,22 @@ footer .note{font-family:var(--mono);font-size:11px;color:var(--ink-4);margin-to
 .cat-card{position:relative;display:flex;gap:12px;align-items:flex-start;min-width:0;padding:14px 16px 14px 20px;background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-card);text-decoration:none;color:var(--ink);transition:transform .16s,box-shadow .16s}
 .cat-card::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:5px;background:var(--accent);border-radius:1px 0 0 1px}
 .cat-card[data-cat="dev"]::before{background:var(--cat-dev)}.cat-card[data-cat="ai"]::before{background:var(--cat-ai)}.cat-card[data-cat="design"]::before{background:var(--cat-des)}.cat-card[data-cat="sys"]::before{background:var(--cat-sys)}.cat-card[data-cat="prod"]::before{background:var(--cat-prod)}.cat-card[data-cat="net"]::before{background:var(--cat-net)}.cat-card[data-cat="media"]::before{background:var(--cat-media)}.cat-card[data-cat="host"]::before{background:var(--cat-host)}
-.cat-card:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-card)}
+.cat-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-card)}
 .cat-ico{width:34px;height:34px;flex:0 0 auto;object-fit:contain;border:1px solid var(--line);border-radius:var(--r-control);background:var(--surface-2)}
 span.cat-ico{display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent)}
 .cat-card-body{display:flex;flex-direction:column;gap:6px;min-width:0}
 .cat-card-head{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:nowrap}
 .cat-card-num{font-family:var(--mono);font-size:11.5px;color:var(--ink-4)}
-.cat-card-head strong{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-card-head strong{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cat-card-star{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-left:auto;white-space:nowrap;flex:0 0 auto}
-.cat-card-desc{font-size:13px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(1.55em * 2)}
+.cat-card-desc{font-size:13px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:640px){.cat-cards{grid-template-columns:1fr;gap:var(--gap-grid-sm)}}
 /* 320 一类极窄屏：名称不再省略号截断（「Jupyter Notebo…」丢内容、也会被检查器判为碰撞），
    改成允许换行；卡片高度仍由 grid-auto-rows:1fr 统一 */
 @media(max-width:400px){.cat-card-head{flex-wrap:wrap;row-gap:2px}.cat-card-head strong{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}}
 .error{text-align:center;padding:80px 0}
 .error .code{font-size:80px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.search404{display:flex;gap:0;max-width:none;margin:26px 0 0}
+.search404{display:flex;gap:0;max-width:min(560px,100%);margin:26px 0 0}
 .search404 input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--ink);border-right:0;border-radius:var(--r-card) 0 0 0}
 .search404 input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .search404 button{font:inherit;font-size:14px;padding:10px 18px;border:1px solid var(--ink);border-radius:0 var(--r-card) var(--r-card) 0;background:var(--ink);color:var(--paper);cursor:pointer}
@@ -369,7 +372,7 @@ span.cat-ico{display:inline-flex;align-items:center;justify-content:center;font-
 #nl-badge-frame{display:none!important;position:static!important;width:0!important;height:0!important;pointer-events:none!important}
 @media(max-width:640px){.wrap{padding:0 16px}.top .wrap{padding:8px 16px}article{padding:22px 18px 26px}.related,.idx-list{grid-template-columns:1fr}.brand{font-size:13px}.brand .mark{width:20px;height:20px}}
 /* 手机统一：与首页同为「品牌 + 动作 / 导航」两行，不再叠一条站点页面条 */
-@media(max-width:600px){.site-nav{display:none}.top .wrap{min-height:0;padding:9px 0;gap:8px 10px}.top nav{order:3;flex:1 1 100%;justify-content:flex-start;gap:0;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{padding:7px 8px;font-size:12.5px;white-space:nowrap}.top .top-actions{margin-left:auto;gap:8px}}
+@media(max-width:600px){.site-nav{display:none}.top .wrap{min-height:0;padding:9px 0;gap:8px 10px}.top nav{order:3;flex:1 1 100%;justify-content:flex-start;gap:0;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{padding:7px 8px;font-size:12.5px;white-space:nowrap}.top .top-actions{margin-left:auto;gap:8px}.sponsor-wrap{position:static}.sponsor-pop{left:8px;right:8px;top:calc(100% + 6px);width:auto}.sponsor-pop::before{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.001s!important}html{scroll-behavior:auto}}
 @media(prefers-reduced-transparency:reduce){.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}.sponsor-pop{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-contrast:more){:root{--line:rgba(27,33,28,.34);--line-2:rgba(27,33,28,.2);--ring:rgba(27,33,28,.42);--ink-2:#252B24;--ink-3:#333A32;--ink-4:#3E453D}[data-theme="dark"]{--line:rgba(231,236,228,.34);--line-2:rgba(231,236,228,.2);--ring:rgba(231,236,228,.42);--ink-2:#F1F4EE;--ink-3:#DCE2D7;--ink-4:#CFD6C9}}
@@ -381,6 +384,8 @@ span.cat-ico{display:inline-flex;align-items:center;justify-content:center;font-
 .doc-head .doc-sub{font-size:16px;line-height:1.8;color:var(--ink-2);margin:0;max-width:68ch;max-width:40ic}
 .guide{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-control);box-shadow:var(--shadow-soft);padding:30px 34px;margin-bottom:22px}
 .guide h2{font-size:var(--fs-3);letter-spacing:-.01em;margin:12px 0 20px;color:var(--ink)}
+.guide h1.guide-title{font-family:var(--display);font-size:var(--fs-3);font-weight:800;letter-spacing:-.01em;margin:0 0 20px;color:var(--ink)}
+@media(min-width:901px){.guide{max-width:880px}}
 .guide p{font-size:15px;line-height:1.95;color:var(--ink-2);margin:0 0 18px;max-width:68ch;max-width:40ic}
 .guide p:last-child{margin-bottom:0}
 .guide strong{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--accent) 20%,transparent);border-radius:var(--r-card);padding:1px 5px}
@@ -405,7 +410,7 @@ a.gl:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);border-bo
    页头高度由 .doc-head/.cat-cards 的外边距控制，不靠压缩这里） */
 .cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}
 @media(max-width:640px){.cat-nav{gap:6px}.cat-nav a{padding:5px 9px}}
-@media(max-width:600px){.guide{padding:20px 18px}.guide h2{font-size:19px}}
+@media(max-width:600px){.guide{padding:20px 18px}.guide h2,.guide h1.guide-title{font-size:19px}.guide-nav,.cat-nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.theme-btn,.sponsor-btn,.top nav a,.guide-nav a,.cat-nav a{min-height:44px}}
 /* 开源替代建议 */
 .alt-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);border-radius:var(--r-control);background:color-mix(in srgb,var(--accent) 5%,transparent);font-size:13px}
 .alt-note .alt-kicker{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
@@ -739,7 +744,7 @@ foreach($cSlug in $ALT_PAGES.Keys){
 
   $oLic=[string]$o.lic
   $starTxt=''
-  if($o.repo -and $starsMap.ContainsKey([string]$o.repo)){$starTxt=Format-StarCount ([int]$starsMap[[string]$o.repo])}
+  if($o.repo -and $starsMap.ContainsKey([string]$o.repo) -and [int]$starsMap[[string]$o.repo] -ge 100){$starTxt=Format-StarCount ([int]$starsMap[[string]$o.repo])}
   $rows=''
   $rows+=AltRow '收录类型' '闭源对照' '开源项目'
   $rows+=AltRow '许可证' '专有（Proprietary）' ((Esc $oLic)+'（免费使用）')
@@ -793,6 +798,7 @@ foreach($cSlug in $ALT_PAGES.Keys){
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/tools.css?v=$cssVer">
+<link rel="stylesheet" href="/assets/monetize.css?v=$mzCssVer">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="GitHub 开源软件精选热榜">
@@ -808,6 +814,7 @@ foreach($cSlug in $ALT_PAGES.Keys){
 </head>
 <body>
 $TOP_HEADER
+$(SiteNav '')
 <main class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <a href="/alternatives.html">开源替代总表</a> / <span>$(Esc $cn) → $(Esc $on)</span></nav>
 <article>
@@ -986,7 +993,8 @@ foreach($k in $CAT_ORDER){
     if(-not ([string]$d.lic -eq 'Proprietary') -and $starsMap.ContainsKey([string]$d.repo)){
       $sc=[int]$starsMap[[string]$d.repo]
       $sf=Format-StarCount $sc
-      if($sf){$star='<span class="cat-card-star">★ '+$sf+'</span>'}
+      # 星标 <100 视为抓取失配坏值（如 Emacs ★3），整体省略——与闭源对照同口径的降级
+      if($sf -and $sc -ge 100){$star='<span class="cat-card-star">★ '+$sf+'</span>'}
     }
     $cards+='<a class="cat-card" href="/tools/'+(Url $d._slug)+'.html" data-cat="'+$k+'">'+$ico+'<span class="cat-card-body"><span class="cat-card-head"><span class="cat-card-num">'+$d._num.ToString('000')+'</span><strong>'+(Esc $d.name)+'</strong>'+$star+'</span><span class="cat-card-desc">'+(Esc $d.desc)+'</span></span></a>'
   }
@@ -1067,7 +1075,10 @@ foreach($a in $articles){
   $gid=$a.Groups[2].Value
   $titleM=[regex]::Match($a.Groups[3].Value,'<h2>(.*?)</h2>')
   $gTitle=$titleM.Groups[1].Value
-  $articleHtml=(LinkGlChips $a.Value) -replace '\sid="g\d+"',''
+  $articleHtml=(LinkGlChips $a.Value) -replace '\sid="g\d+"','' -replace '<h2>([\s\S]*?)</h2>','<h1 class="guide-title">$1</h1>'
+  # 单篇页导航：当前篇标 aria-current="page"（共享 $guidesNav 构建时无当前上下文，这里逐篇重建）
+  $navThis='<a href="/guides/">全部指南</a>'
+  foreach($b in $articles){$bid=$b.Groups[2].Value;$bgt=[regex]::Match($b.Groups[3].Value,'<h2>(.*?)</h2>').Groups[1].Value;$battr=if($bid -eq $gid){' aria-current="page"'}else{''};$navThis+='<a href="/guides/'+$bid+'.html"'+$battr+'>'+(Esc $bgt)+'</a>'}
   $canon='https://kaibang.net/guides/'+$gid+'.html'
   $metaDesc='GitHub 开源软件精选热榜使用指南：'+$gTitle+'。'+$articles.Count+' 篇选型与使用指南之一，帮你在开源工具里做出选择。'
   $ld=@{'@context'='https://schema.org';'@type'='Article';headline=$gTitle;description=$metaDesc;url=$canon;inLanguage='zh-CN';isPartOf=@{'@type'='WebSite';name='GitHub 开源软件精选热榜';url='https://kaibang.net/'}}
@@ -1108,7 +1119,7 @@ foreach($a in $articles){
 $(SiteNav '')
 <main class="wrap">
 <nav class="crumbs" aria-label="面包屑"><a href="/">首页</a> / <a href="/guides/">指南</a> / <span>$(Esc $gTitle)</span></nav>
-<nav class="guide-nav" aria-label="全部指南">$guidesNav</nav>
+<nav class="guide-nav" aria-label="全部指南">$navThis</nav>
 $articleHtml
 </main>
 $COMMON_FOOTER

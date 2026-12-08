@@ -47,7 +47,7 @@ const STAR_MAP=(typeof STARS!=='undefined'&&STARS)?STARS:{};
 const STAR_MAP_LC={};Object.keys(STAR_MAP).forEach(k=>{STAR_MAP_LC[k.toLowerCase()]=STAR_MAP[k];});
 function starOf(d){if(!d||!d.repo||isClosed(d))return null;const a=STAR_MAP[d.repo];if(a!=null)return a;const b=STAR_MAP_LC[String(d.repo).toLowerCase()];return b==null?null:b;}
 const ALT_MAP=(typeof ALTERNATIVES!=='undefined'&&ALTERNATIVES)?ALTERNATIVES:{};
-DATA.concat(NICHE).forEach(d=>{ if(d.repo&&!d.live){const v=starOf(d);if(v!=null)d.stars=v;} });
+DATA.concat(NICHE).forEach(d=>{ if(d.repo&&!d.live){const v=starOf(d);if(v!=null){if(v>=100)d.stars=v;else delete d.stars;}} });
 /* 闭源条目的开源替代：按名称找到替代品，返回 {name, slug} 或 null（NAME_TO_SLUG 在下方 SLUGS 循环后建立） */
 function altOf(d){
   if(!isClosed(d))return null;
@@ -177,7 +177,7 @@ function fetchTrending(force){
    渲染与交互
    ============================================================ */
 const grid=document.getElementById('grid');
-const mainEl=document.getElementById('main');
+const mainEl=document.getElementById('mainPanel')||document.getElementById('main');
 const pillsEl=document.getElementById('pills');
 const qEl=document.getElementById('q');
 const mobEl=document.getElementById('mobSearch');
@@ -1133,6 +1133,8 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
 document.addEventListener('DOMContentLoaded',()=>{
   loadDayTrend();
   buildPills();buildLangOptions();buildTagRow();
+  // 手机端默认收起「更多筛选」，压缩 h1→首卡 动线（桌面 details 常开、summary 隐藏）
+  if(window.matchMedia('(max-width:600px)').matches)document.querySelectorAll('.tag-fold').forEach(d=>{d.open=false;});
   openFromHash();
   // /?q=关键词 直接带搜索词进入（404 页的搜索框、以及分享搜索链接）
   let uq='';

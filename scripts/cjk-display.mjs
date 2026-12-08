@@ -5,9 +5,8 @@
  * 字面存在，所以用字表要从「真正加载这套字体的页面」里取，而不是从源数据猜：
  *   - index.html / sponsor.html（手写页，site.css 里才有 @font-face）
  *   - assets/app.js、assets/tools.js、assets/monetize.js 里写死在展示类上的中文短串
- * 生成页（tools/、categories/、guides/、all-tools.html、404.html）的 --display 目前是
- * var(--body)（build-static.ps1 里的 :root），不加载该字体，故不计入；若以后把展示字
- * 也铺到生成页，必须把那些页面加进本脚本并重新生成字体与清单。
+ * 生成页（tools/、categories/、guides/、all-tools.html、404.html）通过 tools.css 的
+@font-face 加载同一套子集（h1/h2/分类卡名都走展示字），所以生成页标题类文案同样计入扫描。
  *
  * 用法：
  *   node scripts/cjk-display.mjs            # 打印统计，写 scripts/cjk-title-charset.txt
@@ -34,9 +33,15 @@ const isCJK = (ch) => {
 };
 
 const htmlFiles = [];
-for (const f of ['index.html', 'sponsor.html']) {
+for (const f of ['index.html', 'sponsor.html', 'all-tools.html', '404.html', 'alternatives.html']) {
   const p = path.join(ROOT, f);
   if (fs.existsSync(p)) htmlFiles.push(p);
+}
+// 生成页同样加载展示字（"全部开源工具索引"的「引」曾漏出子集）：逐目录扫描标题类文案
+for (const dir of ['tools', 'categories', 'guides', 'alternatives']) {
+  const d = path.join(ROOT, dir);
+  if (!fs.existsSync(d)) continue;
+  for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) htmlFiles.push(path.join(d, f));
 }
 
 const found = new Set();

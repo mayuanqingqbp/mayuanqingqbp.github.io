@@ -21,9 +21,9 @@
 <link rel="preload" href="/fonts/archivo-latin-var.woff2?v=347eef1c29" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-latin-var.woff2?v=30b3242294" as="font" type="font/woff2" crossorigin>
 <!-- 中文展示字（42 KB 子集）：h1 是首屏最大元素，不预载会先看到系统字再跳一次 -->
-<link rel="preload" href="/fonts/noto-sc-display-900.woff2?v=b5f266a222" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sc-display-900.woff2?v=e681fc00a8" as="font" type="font/woff2" crossorigin>
 <!-- 首屏渲染依赖这两份数据，提前发起请求，避免解析到 </body> 附近才被发现 -->
-<link rel="preload" href="/assets/app.js?v=2b98b6e83f" as="script">
+<link rel="preload" href="/assets/app.js?v=614d6c9127" as="script">
 <link rel="preload" href="/assets/downloads.js?v=0d9d9c40e9" as="script">
 <link rel="preload" href="/data/alternatives.js?v=82a5892db4" as="script">
 <link rel="preload" href="/data/pinyin.js?v=437acfb801" as="script">
@@ -82,7 +82,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=238482e908">
+<link rel="stylesheet" href="/assets/site.css?v=cd3b9741a6">
 <link rel="stylesheet" href="/assets/monetize.css?v=baa386ce34">
 
 <meta name="msvalidate.01" content="B8B350A589AEFA302AE4E5CC4FE7E058" />
@@ -99,11 +99,11 @@
       <span class="brand-name" translate="no">GitHub 开源软件精选热榜</span>
     </div>
     <div class="tabs" role="tablist" aria-label="内容视图">
-      <button class="tab" type="button" data-tab="overview" id="tab-overview" role="tab" aria-selected="false" aria-controls="main" tabindex="-1">分类总览</button>
-      <button class="tab active" type="button" data-tab="curated" id="tab-curated" role="tab" aria-selected="true" aria-controls="main" tabindex="0">常用精选</button>
-      <button class="tab" type="button" data-tab="niche" id="tab-niche" role="tab" aria-selected="false" aria-controls="main" tabindex="-1">小众优选</button>
-      <button class="tab" type="button" data-tab="trending" id="tab-trending" role="tab" aria-selected="false" aria-controls="main" tabindex="-1"><span class="live-dot"></span>实时热榜</button>
-      <button class="tab" type="button" data-tab="guides" id="tab-guides" role="tab" aria-selected="false" aria-controls="main" tabindex="-1">指南</button>
+      <button class="tab" type="button" data-tab="overview" id="tab-overview" role="tab" aria-selected="false" aria-controls="mainPanel" tabindex="-1">分类总览</button>
+      <button class="tab active" type="button" data-tab="curated" id="tab-curated" role="tab" aria-selected="true" aria-controls="mainPanel" tabindex="0">常用精选</button>
+      <button class="tab" type="button" data-tab="niche" id="tab-niche" role="tab" aria-selected="false" aria-controls="mainPanel" tabindex="-1">小众优选</button>
+      <button class="tab" type="button" data-tab="trending" id="tab-trending" role="tab" aria-selected="false" aria-controls="mainPanel" tabindex="-1"><span class="live-dot"></span>实时热榜</button>
+      <button class="tab" type="button" data-tab="guides" id="tab-guides" role="tab" aria-selected="false" aria-controls="mainPanel" tabindex="-1">指南</button>
     </div>
     <div class="spacer"></div>
     <button class="sponsor-btn" id="qrBtnTop" type="button">
@@ -132,7 +132,8 @@
   </div>
 </nav>
 
-<main class="wrap" id="main" role="tabpanel" aria-labelledby="tab-curated">
+<main class="wrap" id="main">
+  <div id="mainPanel" role="tabpanel" aria-labelledby="tab-curated">
   <section class="intro">
     <div class="intro-main">
     <div class="intro-left">
@@ -206,9 +207,9 @@
 
   <div class="pills" id="pills" role="group" aria-label="分类筛选"></div>
   </div><!-- /.filter-sticky -->
-  <div class="tag-row" id="tagRow" role="group" aria-label="标签筛选"></div>
+  <details class="tag-fold" open><summary class="tag-fold-sum">更多筛选 <span class="tag-fold-caret" aria-hidden="true">▾</span></summary><div class="tag-row" id="tagRow" role="group" aria-label="标签筛选"></div></details>
   <div class="meta-row">
-    <div class="trend-strip" id="trendStrip" hidden aria-label="今日热榜前五"></div>
+    <div class="trend-strip" id="trendStrip" role="group" hidden aria-label="今日热榜前五"></div>
     <span class="result-count" id="count" role="status" aria-live="polite"></span>
     <span class="updated" id="updated" hidden></span>
     <span class="tr-range" id="trRange" role="group" aria-label="热榜时间窗口" hidden>
@@ -505,6 +506,7 @@
     </div>
     <p class="fineprint">不赞助也不附带任何权益，更不会因此影响你使用这份目录。所有软件版权归各自的仓库作者所有，本站仅做整理与介绍。</p>
   </section>
+  </div>
 </main>
 
 <footer>
@@ -587,7 +589,7 @@
 <script src="/data/sponsors.js?v=dee67b95bb"></script>
 <script src="/data/affiliates.js?v=7b836a72a4"></script>
 <script src="/assets/monetize.js?v=b0a6d0ab7a"></script>
-<script src="/assets/app.js?v=2b98b6e83f"></script>
+<script src="/assets/app.js?v=614d6c9127"></script>
 <script src="/assets/subscribe.js?v=bf70ea705f"></script>
 
 <script src="/assets/repos.js?v=92d4794aca"></script>
