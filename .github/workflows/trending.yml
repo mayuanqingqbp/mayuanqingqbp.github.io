@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/trending-day.json data/trending-week.json data/trending-month.json
+          git add data/trending-day.json data/trending-week.json data/trending-month.json data/trending-repo-meta.json
           if git diff --cached --quiet; then
             echo "No snapshot changes"
             exit 0

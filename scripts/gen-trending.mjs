@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseTrendingHtml } from './trending-parse.mjs';
+import { evalFlags } from './trending-flags.mjs';
+import { enrichMeta } from './trending-meta.mjs';
 
 // 主数据源：github.com/trending 的日/周/月榜单（GitHub 官方对「热」的定义：窗口内涨星）。
 // 原先只用 Search API 的「窗口内新建 + 当前星标」，实测「天」档最高只能设到 10★，
@@ -123,6 +125,26 @@ async function fetchTrending(range, attempt = 1) {
   return [];
 }
 
+// 刷星 / 异常标记：给每条打 flags（判据见 scripts/trending-flags.mjs，与周报共用同一份）。
+// 只加字段，不改排序、不删条目；C/D 两条判据要 API 回查（trending-meta 缓存 + 限次），失败即跳过（fail-open）。
+async function applyFlags(items) {
+  let meta = {};
+  try {
+    meta = await enrichMeta(items.map(i => ({ full_name: i.full_name, stars: i.stars })), headers, { log: console.log });
+  } catch (e) {
+    console.log('  刷星标记 meta 回查失败，仅按快照字段出标记：' + String(e && e.message || e).slice(0, 80));
+  }
+  let n = 0;
+  for (const it of items) {
+    const m = meta[it.full_name] || {};
+    if (!m.created_at && it.created) m.created_at = it.created + 'T00:00:00Z'; // 兜底 Search 口径已带创建日期，省一次回查
+    it.flags = evalFlags(it, m);
+    it.flagged = it.flags.length > 0;
+    if (it.flagged) n++;
+  }
+  console.log(`  刷星标记: ${n}/${items.length} 条命中`);
+}
+
 async function gen(range) {
   const cfg = RANGES[range];
   // 1) 主源：GitHub 趋势榜。拿到结果就用它——榜单直接给「窗口内涨了多少星」，这是真正的「热」。
@@ -144,6 +166,7 @@ async function gen(range) {
       tags: [],
       live: true,
     }));
+    await applyFlags(items);
     const gains = items.map(i => i.gain);
     const body = JSON.stringify({
       ts: Date.now(), items, range, source: 'trending', since: SINCE[range],
@@ -179,10 +202,13 @@ async function gen(range) {
     lang: r.language || '—',
     stars: r.stargazers_count || 0,
     created: (r.created_at || '').slice(0, 10),
+    gain: 0, // 兜底口径没有「窗口内涨星」，判据 D 靠 created + API created_at，不依赖 gain
+    forks: r.forks_count || 0,
     url: r.html_url,
     tags: (r.topics || []).slice(0, 4),
     live: true,
   }));
+  await applyFlags(items);
   // bar / wantBar：实际生效的门槛与原定门槛。让档是为了「天」不至于空页，但页面不能装作还是原门槛
   const body = JSON.stringify({ ts: Date.now(), items, range, source: 'search', bar, wantBar: cfg.stars });
   fs.writeFileSync(path.join(OUT_DIR, `trending-${range}.json`), body, 'utf8');
@@ -191,6 +217,21 @@ async function gen(range) {
 
 // 只要有一个范围成功就退出 0：Commit 步骤照常提交，成功的那几个快照至少是新的；
 // 三个范围全失败才让工作流变红，排班记录里一眼能看到。
+// 离线重烘焙：不重新抓趋势榜，只读现有 data/trending-<档>.json，补刷星标记后原样写回（条目与排序不变）。
+// 用途：判据上线时把已有快照补上标记；或本地无 GITHUB_TOKEN 时用 meta 缓存复现 CI 的标记结果。
+if (process.argv.includes('--rebake')) {
+  for (const range of Object.keys(RANGES)) {
+    const f = path.join(OUT_DIR, `trending-${range}.json`);
+    if (!fs.existsSync(f)) { console.log(`  ${range}: 无快照，跳过`); continue; }
+    const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (!Array.isArray(d.items)) { console.log(`  ${range}: 无 items，跳过`); continue; }
+    await applyFlags(d.items);
+    fs.writeFileSync(f, JSON.stringify(d), 'utf8');
+    console.log(`trending-${range}.json: 已补刷星标记（${d.items.length} 条，排序不变）`);
+  }
+  process.exit(0);
+}
+
 const only = process.argv.slice(2).filter(r => RANGES[r]); // 可指定范围重试：node scripts/gen-trending.mjs month
 const targets = only.length ? only : Object.keys(RANGES);
 let ok = 0, bad = 0;

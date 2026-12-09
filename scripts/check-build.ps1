@@ -454,6 +454,67 @@ if($appJs -notmatch 'osc-trending-v4'){ $fail.Add('app.js 热榜缓存键不是 
 if($appJs -notmatch "typeof data\.ts==='number'\?data\.ts"){ $fail.Add('app.js 把快照 ts 覆盖成 Date.now()：热榜的「更新于」要按快照自己的抓取时间显示') }
 if($trendShapeOk -and $appJs -match 'html_url\?mapRepo'){ "热榜数据形状: 3 个快照 JSON 的 items 均带 url，source/gain 齐，app.js 带原始 item 守卫" }
 
+# ---------- 4d. 热榜刷星标记：判据自检 + 快照标记自洽 ----------
+# 判据落在 scripts/trending-flags.mjs（线上快照与《热榜周报》共用这一份）。这里守三件事：
+#  (1) 判据自检 --selftest 必须通过（内含「fork/star=0.8 必被报出」等负向用例）——判据被改坏即红。
+#  (2) 三个快照每条都带 flags 数组、flagged===(flags 非空)、标记名在白名单内（旧代码或手改的快照没标记即红）。
+#  (3) 用模块里的阈值 + 豁免名单，按快照自身 stars/forks 复算 fork_ratio_abnormal，与快照记的要一致
+#      （生成代码漏标，或有人把 fork/star=0.8 的假数据塞进快照又不打标记，即红。该判据只用快照字段，可离线复算）。
+$flagJsPath=Join-Path $root 'scripts\trending-flags.mjs'
+if(-not (Test-Path $flagJsPath)){
+  $fail.Add('缺 scripts/trending-flags.mjs：热榜刷星判据（线上快照与周报共用）')
+} else {
+  $flagJs=[IO.File]::ReadAllText($flagJsPath,[Text.Encoding]::UTF8)
+  $frMin=[regex]::Match($flagJs,'forkRatioMin:\s*([0-9.]+)').Groups[1].Value
+  $frMax=[regex]::Match($flagJs,'forkRatioMax:\s*([0-9.]+)').Groups[1].Value
+  if(-not $frMin -or -not $frMax){ $fail.Add('trending-flags.mjs 里读不到 forkRatioMin/forkRatioMax 阈值') }
+  # 豁免名单（bitcoin 那类「结构越界但非刷星」），与模块同源，避免在 PS 里另写一份口径
+  $exemptSet=@{}
+  $exBlock=[regex]::Match($flagJs,'const FLAG_EXEMPT\s*=\s*new Set\(\[([\s\S]*?)\]\)')
+  foreach($m in [regex]::Matches($exBlock.Groups[1].Value,"'([^']+)'")){ $exemptSet[$m.Groups[1].Value.ToLower()]=$true }
+  # (1) 判据自检（node 找不到时沿用本脚本既有的兜底安装路径）
+  $nodeExe=$null
+  $gcNode=Get-Command node -ErrorAction SilentlyContinue
+  $nodeCands=@()
+  if($gcNode){ $nodeCands+=,@($gcNode.Source) }
+  $nodeCands+=,@((Join-Path $env:USERPROFILE '.local\tools\node\node.exe'),'C:\Program Files\nodejs\node.exe',(Join-Path $env:LOCALAPPDATA 'Programs\nodejs\node.exe'))
+  foreach($cand in $nodeCands){ if($cand -and (Test-Path -LiteralPath $cand)){ $nodeExe=$cand; break } }
+  if($nodeExe){
+    & $nodeExe $flagJsPath --selftest 2>&1 | ForEach-Object { "$_" }
+    if($LASTEXITCODE -ne 0){ $fail.Add("热榜刷星判据自检失败（trending-flags.mjs --selftest 退出 $LASTEXITCODE）：判据被改坏，或负向用例（fork/star=0.8 等）没被报出") }
+  } else { '提示: 未找到 node，跳过热榜刷星判据自检' }
+  # (2)(3) 快照标记自洽 + fork/star 离线复算
+  $allowed=@('archived','fork_ratio_abnormal','few_contributors','steep_growth')
+  $flagBad=New-Object System.Collections.Generic.List[string]
+  $flagTotal=0; $flagItems=0
+  foreach($range in @('day','week','month')){
+    $jf=Join-Path $root "data\trending-$range.json"
+    if(-not (Test-Path $jf)){ continue }
+    $tj=Get-Content $jf -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach($it in $tj.items){
+      $flagItems++
+      $fnLc=([string]$it.full_name).ToLower(); $nm=if($fnLc){$fnLc}else{$it.name}
+      $props=@($it.PSObject.Properties.Name)
+      if($props -notcontains 'flags'){ if($flagBad.Count -lt 6){ $flagBad.Add("$range/$nm 没有 flags 字段（快照由打标记前的旧代码生成）") }; continue }
+      if($props -notcontains 'flagged'){ if($flagBad.Count -lt 6){ $flagBad.Add("$range/$nm 没有 flagged 字段") }; continue }
+      $fl=@($it.flags)
+      if([bool]$it.flagged -ne ($fl.Count -gt 0)){ if($flagBad.Count -lt 6){ $flagBad.Add("$range/$nm flagged=$($it.flagged) 与 flags[$($fl -join ',')] 不符") } }
+      foreach($f in $fl){ if($allowed -notcontains $f){ if($flagBad.Count -lt 6){ $flagBad.Add("$range/$nm 未知标记 $f") } } }
+      if($fl.Count){ $flagTotal++ }
+      if($frMin -and $frMax){
+        $stars=[double]$it.stars; $forks=[double]$it.forks
+        $isEx=$exemptSet.ContainsKey($fnLc)
+        $ratio=if($stars){$forks/$stars}else{0}
+        $want=($stars -gt 0) -and (-not $isEx) -and (($ratio -lt [double]$frMin) -or ($ratio -gt [double]$frMax))
+        $got=($fl -contains 'fork_ratio_abnormal')
+        if($want -ne $got){ if($flagBad.Count -lt 6){ $flagBad.Add("$range/$nm fork/star=$([math]::Round($ratio,3)) 应$(if($want){'有'}else{'无'}) fork_ratio_abnormal，快照=$got") } }
+      }
+    }
+  }
+  if($flagBad.Count){ $fail.Add("热榜刷星标记不自洽（$flagItems 条里，例）：$($flagBad -join '; ')") }
+  else { "热榜刷星标记: $flagItems 条快照带 flags/flagged、fork/star 复算一致，$flagTotal 条命中判据" }
+}
+
 # ---------- 5. releases.mjs 的仓库清单须与 REPOS_DL(type=A) 一致 ----------
 $rTxt=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)
 $rm=[regex]::Match($rTxt,'const REPOS_DL\s*=\s*(\[.*\])\s*;')
