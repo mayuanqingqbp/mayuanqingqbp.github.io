@@ -485,6 +485,9 @@ function renderTrendRows(shown){
   });
 }
 const loadMoreWrap=document.getElementById('loadMoreWrap');
+  // P1-B（REPORT §6.1）：不再用 hidden 让容器突然出现（那一次位移占桌面 CLS 的 26%），
+  // 改为预先占位、用 visibility 切换。upgrade.css 里 .load-more-wrap{min-height:114px}。
+  const setLoadMore=off=>{loadMoreWrap.classList.toggle('is-off',!!off);};
 const loadMore=document.getElementById('loadMore');
 const loadMoreInfo=document.getElementById('loadMoreInfo');
 const modalPage=document.getElementById('modalPage');
@@ -544,7 +547,7 @@ function render(){
     grid.dataset.mode='cards';
     grid.innerHTML=`<div class="loading"><div class="spinner"></div>正在抓取 GitHub 实时热榜…</div>`;
     countEl.textContent='正在加载热榜…';
-    loadMoreWrap.hidden=true;
+    setLoadMore(true);
   }else if(total===0){
     if(isTrend){
       const tr=TREND_RANGES[state.trendRange]||TREND_RANGES.month;
@@ -554,7 +557,7 @@ function render(){
       grid.innerHTML=`<div class="empty"><div class="big">没有匹配的软件</div>换个关键词，或清除分类 / 语言 / 标签筛选试试。<div class="empty-actions"><button class="empty-reset" type="button">清除全部筛选</button></div></div>`;
       countEl.textContent='共 0 个软件';
     }
-    loadMoreWrap.hidden=true;
+    setLoadMore(true);
   }else{
     const shown=list.slice(0,state.limit);
     if(isTrend){
@@ -577,7 +580,7 @@ function render(){
     countEl.textContent=`共 ${total} 个软件`;
     syncOverviewHeight();
     const more=list.length-shown.length;
-    loadMoreWrap.hidden=more<=0;
+    setLoadMore(more<=0);
     if(more>0)loadMoreInfo.textContent=`已显示 ${shown.length} / ${total}`;
     else loadMoreInfo.textContent='';
   }
@@ -771,7 +774,7 @@ async function loadTrending(force){
     }
     grid.innerHTML=`<div class="empty"><div class="big">热榜加载失败</div>可能是网络问题，或服务端热榜函数暂时不可用（本地直接打开这份 HTML 时还会受 GitHub 未登录每分钟 10 次的限流）。稍后再点“刷新热榜”试试。</div>`;
     countEl.textContent='加载失败';
-    loadMoreWrap.hidden=true;
+    setLoadMore(true);
   }
 }
 
@@ -789,7 +792,7 @@ function activateTab(tab,opts){
   if(isFull)syncOverviewHeight(); // 趁工具卡还可见，把实测高度传给总览卡，保证两边同尺寸
   controlsEl.hidden=isFull;pillsEl.hidden=isFull;metaRowEl.hidden=isFull;
   tagRowEl.hidden=isFull||tab==='trending';
-  loadMoreWrap.hidden=isFull;
+  setLoadMore(isFull);
   grid.hidden=isFull;
   guidesEl.hidden=tab!=='guides';overviewEl.hidden=tab!=='overview';introEl.hidden=isFull;
   if(isFull)return;

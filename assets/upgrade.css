@@ -1,0 +1,94 @@
+/* ==========================================================================
+   upgrade.css — kaibang.net 升级批次样式层（P1-B / P2-A / P2-B / §6.7）
+   --------------------------------------------------------------------------
+   设计约束：本站 site.css / monetize.css 为既有资产，本文件只做「叠加覆盖」，
+   不修改任何既有文件。加载顺序必须排在 site.css 与 monetize.css 之后。
+   每条规则后标注 REPORT.md 的出处，便于回滚时按批次剥离。
+   ========================================================================== */
+
+/* ---------- P1-B｜§6.1 CLS 兜底：为 JS 注入区预留高度 ---------- */
+
+/* 空网格占位：卡片由 app.js 渲染，渲染前按 2 行（桌面 3 列）撑住，
+   避免网格从 0 高长到 ~6000px 时把下方整页推下去。 */
+#grid:empty{min-height:calc(var(--grid-row-h,148px) * 2 + 16px);}
+@media (max-width:900px){#grid:empty{min-height:calc(var(--grid-row-h,148px) * 6 + 16px);}}
+
+/* 精选标本卡：site.css:234/552 当前 min-height:0，回填实测内容高度。 */
+.focus{min-height:220px;}
+@media (max-width:900px){.focus{min-height:280px;}}
+
+/* 折叠区跳过屏外布局。刻意不含 section.support：
+   content-visibility 隐含 contain:paint，会裁切赞助区的 absolute 收款码浮层
+   （REPORT.md §6.1 末尾的同文警告优先于同节代码块）。 */
+.guides,.overview-view{content-visibility:auto;contain-intrinsic-size:auto 720px;}
+
+/* 「显示更多」容器不再用 hidden 突现，改为预留空间的 visibility 切换。 */
+.load-more-wrap{min-height:114px;}
+.load-more-wrap.is-off{visibility:hidden;pointer-events:none;}
+
+/* ---------- P2-A｜§6.6 字阶重排 ---------- */
+
+/* hero 尺度抬到 rubric 目标区间：44/17=2.6× → 64/17=3.8× */
+:root{--fs-1:clamp(40px,5.6vw,64px);}
+
+/* 编号退回元数据层：16 → 11px 等宽 + 字距 + 降透明度。
+   卡内比由 编号16/卡名19=1.19× 变成 11/21=1.9×。 */
+.card-top{font-size:11px;font-family:var(--mono);letter-spacing:.06em;
+  color:color-mix(in srgb,var(--ink) 55%,var(--surface));min-height:0;}
+/* 卡名成为唯一入口：19 → 21（site.css:368 用 var(--fs-4) 之外的显式 19px） */
+.card-name{font-size:21px;font-weight:700;}
+
+/* browse 控件板建立主次：搜索是唯一强控件，其余降级。 */
+.search input#search,#search{min-height:44px;border-color:var(--ink);}
+.select,.pill{border-color:color-mix(in srgb,var(--ink) 25%,var(--surface));
+  color:var(--ink-2);font-size:13px;}
+.pill.active{border-color:var(--ink);color:var(--ink);}
+
+/* ---------- P2-B｜§6.5 分类三重编码收敛（方案 B） ---------- */
+
+/* 色脊 5px → 2px 并去饱和：保留分类节奏，去掉彩虹感。 */
+.card::before{width:2px;border-radius:1px 0 0 1px;}
+.card[data-cat="dev"]::before{background:color-mix(in oklab,var(--cat-dev) 55%,var(--ink));}
+.card[data-cat="ai"]::before{background:color-mix(in oklab,var(--cat-ai) 55%,var(--ink));}
+.card[data-cat="design"]::before{background:color-mix(in oklab,var(--cat-des) 55%,var(--ink));}
+.card[data-cat="sys"]::before{background:color-mix(in oklab,var(--cat-sys) 55%,var(--ink));}
+.card[data-cat="prod"]::before{background:color-mix(in oklab,var(--cat-prod) 55%,var(--ink));}
+.card[data-cat="net"]::before{background:color-mix(in oklab,var(--cat-net) 55%,var(--ink));}
+.card[data-cat="media"]::before{background:color-mix(in oklab,var(--cat-media) 55%,var(--ink));}
+.card[data-cat="host"]::before{background:color-mix(in oklab,var(--cat-host) 55%,var(--ink));}
+
+/* 文字胶囊退回中性墨色：分类色只在 .pill .dot（分类导航）保留。
+   必须重复分类变体，否则 .badge.dev{…}（0,2,0）压过 .badge{…}（0,1,0）。 */
+.badge,.badge.dev,.badge.ai,.badge.design,.badge.sys,
+.badge.prod,.badge.net,.badge.media,.badge.host{
+  background:color-mix(in srgb,var(--ink) 6%,var(--surface));color:var(--ink-2);}
+.badge .dot{display:none;}
+
+/* 近似色相合并：卡区实测三个琥珀 rgb(154,91,4)/rgb(138,84,5)/rgb(138,75,3)
+   即 --star-text / --cat-host-text / --cat-sys-text，统一到 #9A5B04；
+   两个近似蓝 --cat-dev-text #244CB0 与色脊 --cat-dev #2B59C3 统一到后者。
+   保留 8 档色脊/色点不合并：REPORT §6.5 同时要求「分类色只在 .pill .dot 保留，
+   那里色是唯一线索」，8→4 会削弱这条被保护的线索，属于报告内部冲突，
+   本次取保守解（详见 docs/CHANGELOG.md 偏离说明）。 */
+:root{--cat-sys-text:#9A5B04;--cat-host-text:#9A5B04;--cat-dev-text:#2B59C3;}
+[data-theme="dark"]{--cat-sys-text:#F0A454;--cat-host-text:#F0A454;--cat-dev-text:#A9C4F7;}
+
+/* ---------- P0-C｜§6.7 订阅表单比例（1197px : 31px → 可读宽度 + 正常按钮） ---------- */
+.sub-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;}
+.sub-row input[type=email]{flex:1 1 260px;min-width:0;max-width:34ch;min-height:44px;padding:0 12px;}
+.sub-row .btn{flex:0 0 auto;min-width:104px;padding:0 18px;min-height:44px;}
+
+/* ---------- 降级与安全边界 ---------- */
+
+/* 高对比 / 强制颜色模式：色脊与中性胶囊的 color-mix 全部交给系统色，
+   不因本次改动丢失描边。 */
+@media (forced-colors:active){
+  .card::before{background:CanvasText;}
+  .badge,.badge.dev,.badge.ai,.badge.design,.badge.sys,
+  .badge.prod,.badge.net,.badge.media,.badge.host{background:Canvas;color:CanvasText;}
+  #search,.select,.pill{border-color:CanvasText;}
+}
+
+/* 视口足够窄时 hero 字号抬升不应挤占正文：单列下 40px 已够，
+   这里只把 clamp 下限再收 2px，避免 320px 设备标题换行成 3 行。 */
+@media (max-width:400px){:root{--fs-1:clamp(34px,8.4vw,40px);}}

@@ -1,5 +1,5 @@
 /* 由 scripts/build-static.ps1 生成，请勿手改。PWA 离线缓存。 */
-const CACHE='kaibang-v2-a36e0c25e59d';
+const CACHE='kaibang-v2-a67817d62613';
 const PRECACHE=[
   "/",
   "/index.html",
@@ -34,7 +34,7 @@ const PRECACHE=[
   "/fonts/archivo-latin-var.woff2?v=347eef1c29",
   "/fonts/jetbrains-mono-latin-var.woff2?v=30b3242294",
   "/fonts/noto-sc-display-900.woff2?v=e681fc00a8",
-  "/assets/app.js?v=f2ab9f06f6",
+  "/assets/app.js?v=d7df9f71c3",
   "/assets/downloads.js?v=0d9d9c40e9",
   "/data/alternatives.js?v=82a5892db4",
   "/data/pinyin.js?v=437acfb801",
@@ -43,6 +43,7 @@ const PRECACHE=[
   "/assets/repos.js?v=92d4794aca",
   "/assets/site.css?v=cd3b9741a6",
   "/assets/monetize.css?v=baa386ce34",
+  "/assets/upgrade.css?v=94310c30d6",
   "/assets/qr-wechat.avif?v=b61ca3b303",
   "/assets/qr-wechat.webp?v=de9c70e303",
   "/assets/qr-alipay.avif?v=3523d9bf3e",
