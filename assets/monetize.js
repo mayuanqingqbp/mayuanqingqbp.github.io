@@ -188,9 +188,19 @@
      （monetize.js 是普通脚本，app.js 是 module，普通脚本先执行）。 */
   window.KB_GRID_HOOK = gridHook;
 
+    /* P1-C: 变现注入不占首屏关键路径。KB_GRID_HOOK 仍在顶层同步挂好（app.js 首次渲染要用）；
+     init 挪到浏览器空闲时段执行，3s 兜底。默认配置（赞助/返佣全关）下页面无任何可见变化。 */
+  function scheduleInit() {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(init, { timeout: 3000 });
+    } else {
+      init();
+    }
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', scheduleInit);
   } else {
-    init();
+    scheduleInit();
   }
 })();

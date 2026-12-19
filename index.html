@@ -23,13 +23,7 @@
 <!-- 中文展示字（42 KB 子集）：h1 是首屏最大元素，不预载会先看到系统字再跳一次 -->
 <link rel="preload" href="/fonts/noto-sc-display-900.woff2?v=e681fc00a8" as="font" type="font/woff2" crossorigin>
 <!-- 首屏渲染依赖这两份数据，提前发起请求，避免解析到 </body> 附近才被发现 -->
-<link rel="preload" href="/assets/app.js?v=d7df9f71c3" as="script">
-<link rel="preload" href="/assets/downloads.js?v=0d9d9c40e9" as="script">
-<link rel="preload" href="/data/alternatives.js?v=82a5892db4" as="script">
-<link rel="preload" href="/data/pinyin.js?v=437acfb801" as="script">
-<link rel="preload" href="/data/stars.js?v=099004b316" as="script">
 <link rel="preload" href="/data/tools-data.js?v=cab5c2e2d1" as="script">
-<link rel="preload" href="/assets/repos.js?v=92d4794aca" as="script">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="GitHub 开源软件精选热榜">
@@ -871,22 +865,22 @@
   </div>
 </div>
 
-<script src="/data/tools-data.js?v=cab5c2e2d1"></script>
-<script src="/data/stars.js?v=099004b316"></script>
-<script src="/data/alternatives.js?v=82a5892db4"></script>
-<script src="/data/pinyin.js?v=437acfb801"></script>
+<script defer src="/data/tools-data.js?v=cab5c2e2d1"></script>
+<script defer src="/data/stars.js?v=099004b316"></script>
+<script defer src="/data/alternatives.js?v=82a5892db4"></script>
+<script defer src="/data/pinyin.js?v=437acfb801"></script>
 <!-- 仓库头像清单（scripts/fetch-icons.ps1 生成）：卡片标本格优先用真实图标 -->
-<script src="/data/icons.js?v=1aa3a6152f"></script>
+<script defer src="/data/icons.js?v=1aa3a6152f"></script>
 <!-- 变现模块必须排在 app.js 之前：app.js 渲染卡片列表时要调 window.KB_GRID_HOOK
      把赞助位插进列表固定位置，钩子晚挂就漏掉首次渲染。 -->
-<script src="/data/sponsors.js?v=dee67b95bb"></script>
-<script src="/data/affiliates.js?v=7b836a72a4"></script>
-<script src="/assets/monetize.js?v=b0a6d0ab7a"></script>
-<script src="/assets/app.js?v=d7df9f71c3"></script>
-<script src="/assets/subscribe.js?v=bf70ea705f"></script>
+<script defer src="/data/sponsors.js?v=dee67b95bb"></script>
+<script defer src="/data/affiliates.js?v=7b836a72a4"></script>
+<script defer src="/assets/monetize.js?v=a9864c50e3"></script>
+<script defer src="/assets/app.js?v=d7df9f71c3"></script>
+<script defer src="/assets/subscribe.js?v=bf70ea705f"></script>
 
-<script src="/assets/repos.js?v=92d4794aca"></script>
-<script src="/assets/downloads.js?v=0d9d9c40e9"></script>
+<script defer src="/assets/repos.js?v=92d4794aca"></script>
+<script defer src="/assets/downloads.js?v=0d9d9c40e9"></script>
 
 </body>
 </html>
