@@ -548,221 +548,88 @@
     <div class="doc-head">
       <div class="kicker">文档 · 使用与选型指南</div>
       <h2>指南</h2>
-      <p class="doc-sub">十篇，从「怎么用这份目录」到「常见问题」，主题都是你会真正碰到的选择：编辑器怎么挑、数据库怎么选、AI 工具配什么壳、免费额度怎么算。点目录直接跳到对应章节；正文里的等宽芯片就是标本卡编号，点一下，那个软件的完整档案就弹出来，读完直接对照着挑。</p>
+      <p class="doc-sub">十篇指南，从「怎么用这份目录」到「常见问题」，点开任意一篇读全文。卡片下方的等宽芯片是各篇正文里的代表工具，点一下，那个软件的完整档案就弹出来，读完直接对照着挑。</p>
     </div>
-    <nav class="guide-toc" aria-label="指南目录">
-        <div class="toc-label">目录</div>
-        <ol>
-          <li><a href="#g01">怎么用这份目录</a></li>
-          <li><a href="#g02">代码编辑器怎么选</a></li>
-          <li><a href="#g03">开源 AI 工具：本地跑起来的路线</a></li>
-          <li><a href="#g04">设计工具：从修图到协作画布</a></li>
-          <li><a href="#g05">终端工具箱：把命令行变成工作台</a></li>
-          <li><a href="#g06">常见问题</a></li>
-          <li><a href="#g07">效率与办公：串起笔记、任务和文档</a></li>
-          <li><a href="#g08">网络与安全：排查故障到加固边界</a></li>
-          <li><a href="#g09">媒体与娱乐：播放器、剪辑和音频</a></li>
-          <li><a href="#g10">自托管：从一台机器到一套服务</a></li>
-        </ol>
-    </nav>
-    <article class="guide" id="g01">
-      <div class="kicker">01 · 入门</div>
-      <h2>怎么用这份目录</h2>
-      <p>三个入口，按顺序看：</p>
-      <ul>
-        <li><strong>常用精选</strong>：放的是基本天天都在用的工具。</li>
-        <li><strong>小众优选</strong>：没什么名气，东西是真有用。</li>
-        <li><strong>实时热榜</strong>：GitHub 数据自己抓，分天 / 周 / 月三个窗口，只看新上榜的仓库（天 10 星、周 500 星、月 1500 星起步），星标实时排序。</li>
-      </ul>
-      <p>编号标本卡随便点一张，弹窗里就是完整介绍和功能特点。</p>
-      <p>顶部工具栏有五样东西：</p>
-      <ul>
-        <li><strong>搜索</strong>：名字、用途、标签都能模糊查，输「终端」或「图像生成」就行。</li>
-        <li><strong>分类</strong>：开发、AI、设计、系统、效率、网络、媒体、主机八个大类，按色脊筛。</li>
-        <li><strong>标签</strong>：平台、特性、授权三组交叉筛。一组里可以多选，组与组之间取交集。</li>
-        <li><strong>语言</strong>：按仓库的主语言筛。</li>
-        <li><strong>排序</strong>：默认走精选顺序，也可以按星标从高到低；想按名字找，直接在搜索框里输就行。</li>
-      </ul>
-      <p>热榜页会多出「时间窗口（天 / 周 / 月）」「星标门槛」和「刷新」三个控件。</p>
-      <p>编号这么分：常用精选占 001–221，小众优选 222–500，热榜实时条目一律标 LIVE。星标数是抓取那一刻的 GitHub 读数，本站不维护它；你看到时它早成了「昨天的新闻」，别较真。</p>
-      <p>每张标本卡只说清几件事：</p>
-      <ul>
-        <li><strong>编号</strong>：它的身份标识。发现错误或者想建议收录，直接报编号——「022 GIMP 的许可证写错了」——比贴截图清楚得多。</li>
-        <li><strong>左侧色脊</strong>：它属于哪一类。</li>
-        <li><strong>卡底的星标 / 语言 / 许可证</strong>：都来自项目的 GitHub 仓库，当参考就行。</li>
-        <li><strong>查看介绍</strong>：点一下，完整介绍、功能特点、仓库链接全出来了。</li>
-      </ul>
-      <p>搜索和筛选，各有各的用法：</p>
-      <ul>
-        <li><strong>搜索</strong>：适合「大概知道要什么」。叫不出工具名，只清楚它干什么，先把用途丢进搜索框。</li>
-        <li><strong>筛选</strong>：适合「明确知道要什么」。心里有个谱，想在同类里比比看，先按分类筛，再挨个点开。</li>
-      </ul>
-      <p>两条路都找不到，多半是你的措辞跟站内标签对不上。换个词再试一遍。</p>
-    </article>
-
-    <article class="guide" id="g02">
-      <div class="kicker">02 · 开发</div>
-      <h2>挑代码编辑器</h2>
-      <p>编辑器是你天天盯着的东西，选错了，一周就够把耐心磨没。路大概三条，各要你在学费上押不同的注：</p>
-      <ul>
-        <li><strong>装好就能用</strong>：<a class="gl" href="/tools/vs-code.html" data-repo="microsoft/vscode">VS Code</a>。插件生态数它最全，Git、调试、终端都自带，不知道该选什么时就选它。</li>
-        <li><strong>键盘流</strong>：<a class="gl" href="/tools/neovim.html" data-repo="neovim/neovim">Neovim</a>。用 Lua 配置，LSP 是一等公民，启动毫秒级；学习曲线陡是它的价。跟 <a class="gl" href="/tools/fzf.html" data-repo="junegunn/fzf">fzf</a>、<a class="gl" href="/tools/mise.html" data-repo="jdx/mise">mise</a> 这类工具搭着用是常规操作。</li>
-        <li><strong>速度和协作</strong>：<a class="gl" href="/tools/zed.html" data-repo="zed-industries/zed">Zed</a>。Rust 加 GPU 渲染，招牌是多人实时协作，自称「下一代编辑器」，生态还在成长期。</li>
-      </ul>
-      <p>或者你只想「打开就改文件」，配置一概不碰：<a class="gl" href="/tools/micro.html" data-repo="micro-editor/micro">micro</a> 差不多是终端里的记事本，Ctrl+S 保存，鼠标能点，没有模态编辑那道坎。</p>
-      <p>对着自己的场景对号入座，更快：</p>
-      <ul>
-        <li>刚学编程，想一打开就有产出 → VS Code。扩展市场几万个，缺什么装什么；只是别头一天就装二十个，多一个扩展，就多一分启动延迟和注意力干扰。</li>
-        <li>整天泡在终端里，手不想离开键盘 → Neovim。模态编辑的适应期按周算，练成肌肉记忆后就很难回头；内置 <code>:help</code> 加官方快速入门，从头读一遍比刷碎片教程省事。</li>
-        <li>需要多人实时编辑，或者更在乎快 → Zed。多人实时协作这一项，另外两家眼下追不上；但它的生态比 VS Code 年轻，个别语言的支持还差一截。</li>
-        <li>偶尔改一个配置文件，不想装任何大件 → micro，装完就可以忘掉它。</li>
-      </ul>
-      <p>三家各一句话：VS Code 是「工具链平台」，Neovim 是「效率系统」，Zed 是「性能赌注」。先想清楚你要哪个，再装。</p>
-    </article>
-
-    <article class="guide" id="g03">
-      <div class="kicker">03 · AI</div>
-      <h2>开源 AI 工具：把它们在本地跑起来的路子</h2>
-      <p>要用 AI，又不想把一切交给闭源 API，本地这套栈按层搭：</p>
-      <ul>
-        <li><strong>推理层</strong>：本地大模型先试 <a class="gl" href="/tools/ollama.html" data-repo="ollama/ollama">Ollama</a>，一条命令把模型拉下来跑。想把硬件榨到最后一滴，再去看 <a class="gl" href="/tools/llama-cpp.html" data-repo="ggml-org/llama.cpp">llama.cpp</a>（量化推理）和 <a class="gl" href="/tools/vllm.html" data-repo="vllm-project/vllm">vLLM</a>（高吞吐服务）。</li>
-        <li><strong>应用层</strong>：应用框架交给 <a class="gl" href="/tools/langchain.html" data-repo="langchain-ai/langchain">LangChain</a>；给模型套界面用 <a class="gl" href="/tools/gradio.html" data-repo="gradio-app/gradio">Gradio</a>，十分钟的事。</li>
-        <li><strong>图像层</strong>：<a class="gl" href="/tools/comfyui.html" data-repo="Comfy-Org/ComfyUI">ComfyUI</a> 走节点式的 Stable Diffusion 工作流；<a class="gl" href="/tools/diffusers.html" data-repo="huggingface/diffusers">diffusers</a> 在库的层面搭管道。</li>
-        <li><strong>语音层</strong>：转写这一项，<a class="gl" href="/tools/whisper.html" data-repo="openai/whisper">Whisper</a> 基本没有对手：多语言，鲁棒性高，社区还做了更快的 faster-whisper。</li>
-      </ul>
-      <p>先看硬件：Ollama 的模型个个几个 GB 起，你能跑多大，取决于显存或统一内存。Mac 内存 16GB 往上，7B–13B 量化跑得很顺；PC 显存 8GB，7B 量化没问题，再往上就吃力——数字是粗略的，具体还得看量化档位和模型结构。别追最大的，跑得稳的小模型，比卡死的 70B 值钱。</p>
-      <p>推理工具按需求对号：</p>
-      <ul>
-        <li>就在本地聊天 → Ollama，<code>ollama run</code> 一条命令搞定。</li>
-        <li>要一个 OpenAI 兼容 API 喂给别的应用 → <a class="gl" href="/tools/localai.html" data-repo="mudler/LocalAI">LocalAI</a>，账号不用注册，密钥也省了。</li>
-        <li>多人用、吞吐要高 → vLLM，它的快来自 PagedAttention。</li>
-        <li>只有 CPU，没有 GPU → llama.cpp，GGUF 量化，常用档位 Q4_K_M，轻量硬件也转得动。</li>
-      </ul>
-      <p>向量检索，这三家里挑：</p>
-      <ul>
-        <li><a class="gl" href="/tools/qdrant.html" data-repo="qdrant/qdrant">Qdrant</a>：独立服务，查询能带过滤，生产项目选它。</li>
-        <li><a class="gl" href="/tools/lancedb.html" data-repo="lancedb/lancedb">LanceDB</a>：嵌在应用里，不用起服务，数据就是本地文件。</li>
-        <li><a class="gl" href="/tools/chroma.html" data-repo="chroma-core/chroma">Chroma</a>：轻，原型期用它最方便。</li>
-      </ul>
-      <p>嵌入模型接 <a class="gl" href="/tools/sentence-transformers.html" data-repo="huggingface/sentence-transformers">sentence-transformers</a>。</p>
-      <p>别第一天就把全家桶搭齐。先装 Ollama，跑通一个对话，确认硬件扛得住，再按需一层层加。全家桶是能跑，维护起来麻烦——真坏了，你连它坏在哪一层都说不清。</p>
-    </article>
-
-    <article class="guide" id="g04">
-      <div class="kicker">04 · 设计</div>
-      <h2>设计工具：先定产出物，再挑软件</h2>
-      <p>头一个问题不是用哪个软件，是你要画出来的东西长什么样：</p>
-      <ul>
-        <li><strong>位图修图</strong>：<a class="gl" href="/tools/gimp.html" data-repo="GNOME/gimp">GIMP</a> 对标 Photoshop，功能齐全，界面老了点；<a class="gl" href="/tools/krita.html" data-repo="KDE/krita">Krita</a> 偏数字绘画，笔刷手感好得多。</li>
-        <li><strong>矢量</strong>：<a class="gl" href="/tools/inkscape.html" data-repo="inkscape/inkscape">Inkscape</a> 对应 Illustrator；<a class="gl" href="/tools/gouache.html" data-name="Gouache">Gouache</a> 跑在浏览器里，轻，改 UI、调品牌物料很顺手。</li>
-        <li><strong>快速草图</strong>：要个白板，<a class="gl" href="/tools/excalidraw.html" data-repo="excalidraw/excalidraw">Excalidraw</a> 的手绘风正合适，产品讨论、头脑风暴都用它；<a class="gl" href="/tools/tldraw.html" data-repo="tldraw/tldraw">tldraw</a> 则是白板引擎，能嵌进你自己的产品。</li>
-        <li><strong>图表与原型</strong>：画架构图找 <a class="gl" href="/tools/draw-io.html" data-repo="jgraph/drawio">draw.io</a>；做团队 UI 设计看 <a class="gl" href="/tools/penpot.html" data-repo="penpot/penpot">Penpot</a>，开源 Figma 的正面竞争者，浏览器里多人协作，还能自托管。</li>
-        <li><strong>三维</strong>：这块是 <a class="gl" href="/tools/blender.html" data-repo="blender/blender">Blender</a> 的地盘，建模、渲染、动画、剪辑全包。</li>
-        <li><strong>视频剪辑</strong>：<a class="gl" href="/tools/kdenlive.html" data-repo="KDE/kdenlive">Kdenlive</a> 是非线性剪辑器，多轨、滤镜、关键帧动画都齐。</li>
-      </ul>
-      <p>按产出物对号入座：</p>
-      <ul>
-        <li>照片处理、截图标注、界面稿 → GIMP</li>
-        <li>插画、概念图、分镜 → Krita，笔刷引擎和洋葱皮动画是它的强项</li>
-        <li>Logo、图标、任何要无限放大的品牌资产 → Inkscape，产出是 SVG</li>
-        <li>会议白板、流程草图、不要求好看 → Excalidraw，手绘风就是它的卖点</li>
-        <li>架构图、时序图、UML → draw.io，可以导出图片，也可以当 diagram-as-code 用</li>
-        <li>团队 UI 设计、实时协作、设计交付 → Penpot，开源、可自托管</li>
-        <li>建模、渲染、动画、视频 → Blender，一个工具管全流程</li>
-      </ul>
-      <p>常见的错法是拿 GIMP 画插画、拿 Inkscape 修照片。工具没毛病，场景选错了而已。先确认产出物是位图、矢量还是白板，工具自然就定了。</p>
-    </article>
-
-    <article class="guide" id="g05">
-      <div class="kicker">05 · 系统</div>
-      <h2>终端工具箱：把命令行变成工作台</h2>
-      <p>这套终端配置可以直接抄，分四块：</p>
-      <ul>
-        <li><strong>查</strong>：搜内容用 <a class="gl" href="/tools/ripgrep.html" data-repo="BurntSushi/ripgrep">ripgrep</a>（尊重 .gitignore、并行搜、大仓库也是毫秒级），找文件用 <a class="gl" href="/tools/fd.html" data-repo="sharkdp/fd">fd</a>；<a class="gl" href="/tools/fzf.html" data-repo="junegunn/fzf">fzf</a> 能把列表变成模糊过滤，文件、历史、进程都行；<a class="gl" href="/tools/zoxide.html" data-repo="ajeetdsouza/zoxide">zoxide</a> 替掉 cd，按使用频率智能跳目录。</li>
-        <li><strong>看</strong>：看文件用带高亮的 <a class="gl" href="/tools/bat.html" data-repo="sharkdp/bat">bat</a>（行号、感知 git 状态），看进程用 <a class="gl" href="/tools/btop.html" data-repo="aristocratos/btop">btop</a> 或 <a class="gl" href="/tools/htop.html" data-repo="htop-dev/htop">htop</a>，磁盘占用看 <a class="gl" href="/tools/duf.html" data-repo="muesli/duf">duf</a>，哪个目录最占地方，<a class="gl" href="/tools/dust.html" data-repo="bootandy/dust">dust</a> 的树形视图一眼看出。</li>
-        <li><strong>管</strong>：会话交给 <a class="gl" href="/tools/tmux.html" data-repo="tmux/tmux">tmux</a>（ssh 断了会话不死，detach 之后随时回来）；Git 和 Docker 有 TUI 版的 <a class="gl" href="/tools/lazygit.html" data-repo="jesseduffield/lazygit">lazygit</a> 和 <a class="gl" href="/tools/lazydocker.html" data-repo="jesseduffield/lazydocker">lazydocker</a>，暂存、提交、rebase、容器、镜像，全程键盘。</li>
-        <li><strong>运维</strong>：监控告警是 <a class="gl" href="/tools/uptime-kuma.html" data-repo="louislam/uptime-kuma">Uptime Kuma</a>（多渠道通知、公开状态页）；网盘同步交给 <a class="gl" href="/tools/rclone.html" data-repo="rclone/rclone">rclone</a>，各家云存储都能搬的瑞士军刀；备份用 <a class="gl" href="/tools/restic.html" data-repo="restic/restic">restic</a> 或 <a class="gl" href="/tools/borg.html" data-repo="borgbackup/borg">Borg</a>，加密、去重、增量都有，restic 可选的云端后端更多。</li>
-      </ul>
-      <p>还有两个少有人提的 shell 升级：<a class="gl" href="/tools/atuin.html" data-repo="atuinsh/atuin">atuin</a> 把 shell 历史变成可搜索、可跨机器同步的库，不用再拿方向键翻半天；<a class="gl" href="/tools/nushell.html" data-repo="nushell/nushell">Nushell</a> 是结构化数据的 shell，表格和对象直接过管道，思路跟 bash 完全是两回事，值得抽一天试。</p>
-      <p>不用一口气全装。先上 ripgrep、fd、fzf、bat 四件套，命令行立刻快一个量级，之后缺什么再补 tmux 和 lazygit。配置成本就一份 dotfile：全放进 <code>~/.config</code>，用 git 管起来，换机器时整个工作台打包搬走。</p>
-    </article>
-
-    <article class="guide faq" id="g06">
-      <div class="kicker">06 · 问答</div>
-      <h2>常见问题</h2>
-      <details open><summary>「常用精选」和「小众优选」到底差在哪？</summary><p>常用精选是天天上手的高频工具，小众优选名气不大，但各自解决某个具体问题。两者不分高下，编号只为引用方便（001–221 / 222–500）。反馈问题时直接报编号，比贴截图清楚得多。</p></details>
-      <details><summary>星标数、语言、许可证这些数据哪来的？</summary><p>精选条目的主语言和许可证来自各项目的 GitHub 仓库，LICENSE 文件或仓库页面，参考用，可能落后于仓库现状。热榜的星标数是抓取那一刻的实时值，本站不参与维护。分类按条目内容人工标注，个别可能标错。</p></details>
-      <details><summary>热榜的入选规则是什么？</summary><p>主数据源是 GitHub 趋势榜：官方按「窗口内涨了多少星」排的日 / 周 / 月三档榜单，热榜页点「窗口 天 / 周 / 月」切换就是换这三档，条目名后面的徽章写的就是它在这个窗口里涨的星数，写法是 +1,587★/24h（24 小时 / 7 天 / 30 天三档）。线上访问时读的是 GitHub Actions 每 4 小时抓一次生成的快照，浏览器不直接连 GitHub，不占直连额度；页面自带缓存，按「刷新热榜」就强制重取快照。趋势榜页面偶尔抓不到（被挡、改版），脚本会退回兜底口径：Search API 的「窗口内新建 + 星标门槛」（天 10 星、周 500 星、月 1500 星），退回时页面顶上会标出「本次为兜底口径」，两种口径不是一回事，不会混着糊弄你。只有本地打开这份 HTML 预览、快照取不到时，才退回浏览器直连——未登录限每分钟 10 次，刷太勤会失败。失败不是页面坏了，等一会儿再刷。</p></details>
-      <details><summary>想推荐收录一个软件，或发现介绍写错了，找谁说？</summary><p>发封邮件到 <a href="mailto:myq13263221790@qq.com">myq13263221790@qq.com</a>，附上仓库地址、问题出在哪、建议排第几号。收录的门槛是「本人装过、用过」，纯投稿一律不收——介绍和功能特点，得真用过才写得出。</p></details>
-      <details><summary>为什么没有广告和埋点？</summary><p>全站没有第三方脚本，没有分析，也没有用户追踪，统计跑在自己的服务端。「赞助商 / 推广 · 返佣」链接不多，每一处都标明是付费合作，目录排序和内容不受影响；不赞助也不会被降级或变慢。微信 / 支付宝 / 爱发电的赞助，只用来撑住更新的动力。</p></details>
-      <details><summary>站上这些软件的版权归谁？</summary><p>版权归原仓库作者所有，本站只整理数据、写介绍。每个软件遵循自己的开源许可证，MIT、GPL、Apache 都常见，一切以仓库为准。卡片上的许可证标注只是参考，要商用就去读仓库里 LICENSE 的原文。</p></details>
-    </article>
-
-    <article class="guide" id="g07">
-      <div class="kicker">07 · 效率</div>
-      <h2>效率与办公：把笔记、任务和文档串成一条线</h2>
-      <p>效率工具的坑不是不好用，是装了一堆互不相干：笔记归 A，任务归 B，文档归 C，到头来什么都找不到。先弄清自己的链路是「随手记 → 整理 → 产出」还是「协作 → 交付」，再一个环节一个环节地配工具。</p>
-      <p>要本地优先的笔记，三条路线各有各的脾气：</p>
-      <ul>
-        <li><strong>双链与知识网络</strong>：<a class="gl" href="/tools/logseq.html" data-repo="logseq/logseq">Logseq</a> 靠块引用和大纲理思路，适合边读边拆；<a class="gl" href="/tools/siyuan.html" data-repo="siyuan-note/siyuan">思源笔记</a> 是国产块级编辑器，块引用、数据库、本地存储都抠得很细。</li>
-        <li><strong>传统文件夹 + Markdown</strong>：<a class="gl" href="/tools/joplin.html" data-repo="laurent22/joplin">Joplin</a> 用起来最省事：同步支持 WebDAV、Nextcloud、S3，导出纯 Markdown，数据不会被锁死；<a class="gl" href="/tools/notesnook.html" data-repo="streetwriters/notesnook">Notesnook</a> 的卖点是端到端加密，私密内容放它更放心。</li>
-        <li><strong>协作与数据库</strong>：<a class="gl" href="/tools/appflowy.html" data-repo="AppFlowy-IO/AppFlowy">AppFlowy</a> 和 <a class="gl" href="/tools/affine.html" data-repo="toeverything/AFFiNE">AFFiNE</a> 都想当 Notion 的开源替代：前者偏文档 + 数据库，后者更接近在无限画布上做块编辑。</li>
-      </ul>
-      <p>任务管理别急着上团队级看板。一个人用，<a class="gl" href="/tools/taskwarrior.html" data-repo="GothenburgBitFactory/taskwarrior">taskwarrior</a> 就够，命令行的瑞士军刀；再配一个 <a class="gl" href="/tools/timewarrior.html" data-repo="GothenburgBitFactory/timewarrior">timewarrior</a>，时间账也顺手记了。想要图形界面和看板，<a class="gl" href="/tools/vikunja.html" data-repo="go-vikunja/vikunja">Vikunja</a> 自己托管，数据不进别人的机房。</p>
-      <p>文档产出这块，幻灯片可以交给 <a class="gl" href="/tools/marp.html" data-repo="marp-team/marp">Marp</a>，Markdown 写的，改完当场导出 PDF。PDF 本身要折腾，就装一个本地工具箱 <a class="gl" href="/tools/stirling-pdf.html" data-repo="Stirling-Tools/Stirling-PDF">Stirling-PDF</a>：合并、拆分、压缩、OCR 都在本机做，文件不必传到在线站点。</p>
-      <p>最后一条建议：笔记工具只养一个，用满三个月再谈换。迁移的成本远大于工具之间的差距。资料可检索，靠的是稳定的标签和命名习惯，而不是软件里哪个「杀手级功能」。</p>
-    </article>
-
-    <article class="guide" id="g08">
-      <div class="kicker">08 · 网络</div>
-      <h2>网络与安全：从排查故障到加固边界</h2>
-      <p>网络和安全类的工具，最好趁没出事就装好、挨个跑一遍。真到断网那天再去搜命令，往往连该用哪个都想不起来。</p>
-      <p>排查按「通不通 → 慢在哪 → 是什么流量」的顺序走：</p>
-      <ul>
-        <li><strong>通不通</strong>：<a class="gl" href="/tools/ping.html" data-repo="iputils/iputils">ping</a> 先探可达性，<a class="gl" href="/tools/traceroute.html" data-name="traceroute">traceroute</a> 和 <a class="gl" href="/tools/mtr.html" data-name="mtr">mtr</a> 看路径和每一跳的丢包，mtr 相当于连续跑的 traceroute，查运营商节点的问题特别好用。</li>
-        <li><strong>慢在哪</strong>：点对点带宽用 <a class="gl" href="/tools/iperf3.html" data-repo="esnet/iperf">iperf3</a> 来测，<a class="gl" href="/tools/gping.html" data-repo="orf/gping">gping</a> 给 ping 配上图形，谁在吃流量，<a class="gl" href="/tools/nethogs.html" data-repo="raboof/nethogs">nethogs</a> 一屏就能看清。</li>
-        <li><strong>是什么流量</strong>：命令行抓包用 <a class="gl" href="/tools/tcpdump.html" data-repo="the-tcpdump-group/tcpdump">tcpdump</a>，要逐层拆开看就换 <a class="gl" href="/tools/wireshark.html" data-repo="wireshark/wireshark">Wireshark</a>；手工验证 HTTP 接口，先找 <a class="gl" href="/tools/curl.html" data-repo="curl/curl">curl</a>。</li>
-      </ul>
-      <p>主动扫描和渗透测试，前提是目标归你所有，或拿到了书面授权：</p>
-      <ul>
-        <li>端口与服务识别，<a class="gl" href="/tools/nmap.html" data-repo="nmap/nmap">Nmap</a> 是事实标准；要极快速扫完整个网段，用 <a class="gl" href="/tools/masscan.html" data-repo="robertdavidgraham/masscan">masscan</a>。</li>
-        <li><a class="gl" href="/tools/owasp-zap.html" data-repo="zaproxy/zaproxy">OWASP ZAP</a> 和 <a class="gl" href="/tools/nikto.html" data-repo="sullo/nikto">Nikto</a> 主要检查 Web 应用和服务器配置；想要一套完整的漏洞管理框架，是 <a class="gl" href="/tools/openvas.html" data-repo="greenbone/gvmd">OpenVAS</a>。</li>
-        <li>无线这边是 <a class="gl" href="/tools/aircrack-ng.html" data-repo="aircrack-ng/aircrack-ng">Aircrack-ng</a>、<a class="gl" href="/tools/kismet.html" data-repo="kismetwireless/kismet">Kismet</a>；恢复密码用 <a class="gl" href="/tools/hashcat.html" data-repo="hashcat/hashcat">Hashcat</a> 或 <a class="gl" href="/tools/john-the-ripper.html" data-repo="openwall/john">John the Ripper</a>。</li>
-      </ul>
-      <p>日常加固反而朴素：DNS 层拿 <a class="gl" href="/tools/adguard-home.html" data-repo="AdguardTeam/AdGuardHome">AdGuard Home</a> 或 <a class="gl" href="/tools/pi-hole.html" data-repo="pi-hole/pi-hole">Pi-hole</a> 拦掉广告和跟踪；远程访问用 <a class="gl" href="/tools/tailscale.html" data-repo="tailscale/tailscale">Tailscale</a> 或 <a class="gl" href="/tools/wireguard.html" data-repo="WireGuard/wireguard-linux">WireGuard</a> 组个虚拟网络，管理端口别裸暴露到公网；要做内网穿透，常见的是 <a class="gl" href="/tools/frp.html" data-repo="fatedier/frp">frp</a> 和 <a class="gl" href="/tools/sing-box.html" data-repo="SagerNet/sing-box">sing-box</a>。密码统一放进 <a class="gl" href="/tools/keepassxc.html" data-repo="keepassxreboot/keepassxc">KeePassXC</a> 或 <a class="gl" href="/tools/bitwarden.html" data-repo="bitwarden/server">Bitwarden</a>，想自己托管可以看看 <a class="gl" href="/tools/vaultwarden.html" data-repo="dani-garcia/vaultwarden">Vaultwarden</a>。</p>
-      <p>最后提醒：工具越强，越要有边界感。扫描、爆破、抓包，只对自家的或明确授权过的目标动手。</p>
-    </article>
-
-    <article class="guide" id="g09">
-      <div class="kicker">09 · 媒体</div>
-      <h2>媒体与娱乐：播放器、剪辑和音频工作台</h2>
-      <p>挑媒体工具，别看功能表有多长，先想清楚你的产出物：看片、剪片、做字幕，还是做音乐。场景定了，工具才好配。</p>
-      <p>只想看片的话，按平台挑：</p>
-      <ul>
-        <li><strong>本地万能播放</strong>：<a class="gl" href="/tools/mpv.html" data-repo="mpv-player/mpv">mpv</a> 轻量、脚本能力强，键盘用户多半偏爱它；格式再刁钻，找 <a class="gl" href="/tools/vlc.html" data-repo="videolan/vlc">VLC</a>，它的格式支持最广；macOS 上的 <a class="gl" href="/tools/iina.html" data-repo="iina/iina">IINA</a> 等于给 mpv 套了层原生壳。</li>
-        <li><strong>家庭影音中心</strong>：本地媒体库交给 <a class="gl" href="/tools/kodi.html" data-repo="xbmc/xbmc">Kodi</a>；要多端串流，用 <a class="gl" href="/tools/jellyfin.html" data-repo="jellyfin/jellyfin">Jellyfin</a>，完全开源；<a class="gl" href="/tools/plex.html" data-repo="plexinc/pms">Plex</a> 体验成熟，代价是掺着闭源组件。</li>
-      </ul>
-      <p>视频这条链上，<a class="gl" href="/tools/ffmpeg.html" data-repo="FFmpeg/FFmpeg">ffmpeg</a> 是底层引擎，几乎所有图形工具背后都在调它。裁剪不想重编码，<a class="gl" href="/tools/losslesscut.html" data-repo="mifi/lossless-cut">LosslessCut</a> 几秒就能搞定；要做完整剪辑，<a class="gl" href="/tools/shotcut-2.html" data-repo="mltframework/shotcut">Shotcut</a> 跨平台，多轨和滤镜都齐；录屏、直播推流用 <a class="gl" href="/tools/obs-studio.html" data-repo="obsproject/obs-studio">OBS Studio</a>，压制输出再配一个 <a class="gl" href="/tools/handbrake.html" data-repo="HandBrake/HandBrake">HandBrake</a>。</p>
-      <p>音频这边：录音、降噪、剪切这类轻量编辑，<a class="gl" href="/tools/audacity.html" data-repo="audacity/audacity">Audacity</a> 就够用；做音乐得上正经的多轨 DAW，用 <a class="gl" href="/tools/ardour.html" data-repo="Ardour/ardour">Ardour</a>；打碟是 <a class="gl" href="/tools/mixxx.html" data-repo="mixxxdj/mixxx">Mixxx</a>，双 decks、效果器都支持；音乐库让 <a class="gl" href="/tools/picard.html" data-repo="metabrainz/picard">Picard</a> 自动抓专辑元数据；语音合成试试 <a class="gl" href="/tools/piper.html" data-repo="rhasspy/piper">Piper</a>，本地就能跑，不用联网。</p>
-      <p>字幕和图片容易被漏掉：时间轴校对找 <a class="gl" href="/tools/subtitle-edit.html" data-repo="SubtitleEdit/subtitleedit">Subtitle Edit</a>，特效字幕用 <a class="gl" href="/tools/aegisub.html" data-repo="Aegisub/Aegisub">Aegisub</a>；图片批量处理是 <a class="gl" href="/tools/imagemagick.html" data-repo="ImageMagick/ImageMagick">ImageMagick</a> 的活，日常看图换个轻快的 <a class="gl" href="/tools/nomacs.html" data-repo="nomacs/nomacs">Nomacs</a>。</p>
-      <p>说到底：怎么看，是播放器的事；怎么改，归 ffmpeg 和剪辑器；怎么做出来，那是 DAW 的活。三件事，别指望一个工具全包。</p>
-    </article>
-
-    <article class="guide" id="g10">
-      <div class="kicker">10 · 自托管</div>
-      <h2>自托管：从一台机器到一套服务</h2>
-      <p>自托管最容易劝退人的，是第一天就想搭「全家桶」。慢一点反而稳：先有一台常开的机器，把一个真正用得上的服务跑通，再加监控和备份，编排和多节点是以后的事。</p>
-      <p>底座先选好。轻量场景 <a class="gl" href="/tools/docker.html" data-repo="moby/moby">Docker</a> 就够；介意守护进程就换 <a class="gl" href="/tools/podman.html" data-repo="podman-container-tools/podman">Podman</a>，不用 root，跟 systemd 也更贴；机器数量上来了，再谈 <a class="gl" href="/tools/kubernetes.html" data-repo="kubernetes/kubernetes">Kubernetes</a>。运维要图形界面，用 <a class="gl" href="/tools/portainer.html" data-repo="portainer/portainer">Portainer</a>；反向代理和自动 HTTPS，交给 <a class="gl" href="/tools/traefik.html" data-repo="traefik/traefik">Traefik</a>。虚拟化这一块，<a class="gl" href="/tools/proxmox.html" data-repo="proxmox/pve-manager">Proxmox VE</a> 是一套成熟的一体化方案。</p>
-      <p>第一批值得上的服务，按用途挑：</p>
-      <ul>
-        <li><strong>文件与同步</strong>：网盘加协作套件，<a class="gl" href="/tools/nextcloud.html" data-repo="nextcloud/server">Nextcloud</a> 的地盘；点对点同步有 <a class="gl" href="/tools/syncthing.html" data-repo="syncthing/syncthing">Syncthing</a>；对接各家云存储用 <a class="gl" href="/tools/rclone.html" data-repo="rclone/rclone">rclone</a>；想搭自己的文件中转站，<a class="gl" href="/tools/cloudreve.html" data-repo="Cloudreve/Cloudreve">Cloudreve</a> 正合适。</li>
-        <li><strong>备份</strong>：<a class="gl" href="/tools/restic.html" data-repo="restic/restic">Restic</a> 和 <a class="gl" href="/tools/borg.html" data-repo="borgbackup/borg">Borg</a> 都把加密、去重、增量做齐了；要紧的是异地存一份，没有异地副本的备份不能叫备份。</li>
-        <li><strong>媒体与订阅</strong>：影音归 <a class="gl" href="/tools/jellyfin.html" data-repo="jellyfin/jellyfin">Jellyfin</a> 管；读 RSS，用 <a class="gl" href="/tools/freshrss.html" data-repo="FreshRSS/FreshRSS">FreshRSS</a>。</li>
-        <li><strong>监控</strong>：<a class="gl" href="/tools/uptime-kuma.html" data-repo="louislam/uptime-kuma">Uptime Kuma</a> 盯着服务活没活，出事多渠道报警；指标和面板，<a class="gl" href="/tools/prometheus.html" data-repo="prometheus/prometheus">Prometheus</a> + <a class="gl" href="/tools/grafana.html" data-repo="grafana/grafana">Grafana</a>。</li>
-        <li><strong>代码与密钥</strong>：私有 Git 用 <a class="gl" href="/tools/gitea.html" data-repo="go-gitea/gitea">Gitea</a> 或 <a class="gl" href="/tools/forgejo.html" data-name="Forgejo">Forgejo</a>；密钥交给 <a class="gl" href="/tools/vault.html" data-repo="hashicorp/vault">Vault</a>；容器镜像仓库是 <a class="gl" href="/tools/harbor.html" data-repo="goharbor/harbor">Harbor</a> 的活。</li>
-      </ul>
-      <p>几条经验：管理后台别裸奔在公网，走 VPN 或反向代理加认证。升级之前先备份配置和卷，滚动更新翻车是常态。先跑两周，再决定要不要长期维护——自托管的成本不在部署那一小时，在之后的每一次升级和排障。</p>
-    </article>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <a class="gcard-main" href="/guides/g01.html">
+          <span class="gid">G01</span>
+          <strong>怎么用这份目录</strong>
+          <span class="gsub">三个入口怎么逛、搜索和筛选怎么分工；编号规则（001–221 / 222–500），热榜实时条目一律标 LIVE。</span>
+        </a>
+      </div>
+      <div class="guide-card">
+        <a class="gcard-main" href="/guides/g02.html">
+          <span class="gid">G02</span>
+          <strong>挑代码编辑器</strong>
+          <span class="gsub">图形、终端、插件三条路，各要你在学费上押不同的注，按日常场景挑编辑器。</span>
+        </a>
+        <span class="gl-row"><a class="gl" href="/tools/vs-code.html" data-repo="microsoft/vscode">VS Code</a><a class="gl" href="/tools/neovim.html" data-repo="neovim/neovim">Neovim</a><a class="gl" href="/tools/fzf.html" data-repo="junegunn/fzf">fzf</a></span>
+      </div>
+      <div class="guide-card">
+        <a class="gcard-main" href="/guides/g03.html">
+          <span class="gid">G03</span>
+          <strong>开源 AI 工具：把它们在本地跑起来的路子</strong>
+          <span class="gsub">不想把一切交给闭源 API：按层搭一套本地模型栈，从壳到推理引擎。</span>
+        </a>
+        <span class="gl-row"><a class="gl" href="/tools/ollama.html" data-repo="ollama/ollama">Ollama</a><a class="gl" href="/tools/llama-cpp.html" data-repo="ggml-org/llama.cpp">llama.cpp</a><a class="gl" href="/tools/vllm.html" data-repo="vllm-project/vllm">vLLM</a></span>
+      </div>
+      <div class="guide-card">
+        <a class="gcard-main" href="/guides/g04.html">
+          <span class="gid">G04</span>
+          <strong>设计工具：先定产出物，再挑软件</strong>
+          <span class="gsub">头一个问题不是用哪个软件，是你要画出来的东西长什么样，先定产出物再挑。</span>
+        </a>
+        <span class="gl-row"><a class="gl" href="/tools/gimp.html" data-repo="GNOME/gimp">GIMP</a><a class="gl" href="/tools/krita.html" data-repo="KDE/krita">Krita</a><a class="gl" href="/tools/inkscape.html" data-repo="inkscape/inkscape">Inkscape</a></span>
+      </div>
+      <div class="guide-card">
+        <a class="gcard-main" href="/guides/g05.html">
+          <span class="gid">G05</span>
+          <strong>终端工具箱：把命令行变成工作台</strong>
+          <span class="gsub">一套可以直接抄的终端配置，分四块，把命令行变成日常工作台。</span>
+        </a>
+        <span class="gl-row"><a class="gl" href="/tools/ripgrep.html" data-repo="BurntSushi/ripgrep">ripgrep</a><a class="gl" href="/tools/fd.html" data-repo="sharkdp/fd">fd</a><a class="gl" href="/tools/fzf.html" data-repo="junegunn/fzf">fzf</a></span>
+      </div>
+      <div class="guide-card">
+        <a class="gcard-main" href="/guides/g06.html">
+          <span class="gid">G06</span>
+          <strong>常见问题</strong>
+          <span class="gsub">编号怎么分、星标数从哪来、反馈问题该报什么，高频问答一次说清。</span>
+        </a>
+      </div>
+      <div class="guide-card">
+        <a class="gcard-main" href="/guides/g07.html">
+          <span class="gid">G07</span>
+          <strong>效率与办公：把笔记、任务和文档串成一条线</strong>
+          <span class="gsub">笔记、任务、文档别再各管各：先弄清自己的链路，再把工具串成一条线。</span>
+        </a>
+        <span class="gl-row"><a class="gl" href="/tools/logseq.html" data-repo="logseq/logseq">Logseq</a><a class="gl" href="/tools/siyuan.html" data-repo="siyuan-note/siyuan">思源笔记</a><a class="gl" href="/tools/joplin.html" data-repo="laurent22/joplin">Joplin</a></span>
+      </div>
+      <div class="guide-card">
+        <a class="gcard-main" href="/guides/g08.html">
+          <span class="gid">G08</span>
+          <strong>网络与安全：从排查故障到加固边界</strong>
+          <span class="gsub">趁没出事把排查和加固的工具装好、跑一遍，真到断网那天才想得起来。</span>
+        </a>
+        <span class="gl-row"><a class="gl" href="/tools/ping.html" data-repo="iputils/iputils">ping</a><a class="gl" href="/tools/traceroute.html" data-name="traceroute">traceroute</a><a class="gl" href="/tools/mtr.html" data-name="mtr">mtr</a></span>
+      </div>
+      <div class="guide-card">
+        <a class="gcard-main" href="/guides/g09.html">
+          <span class="gid">G09</span>
+          <strong>媒体与娱乐：播放器、剪辑和音频工作台</strong>
+          <span class="gsub">看片、剪片、做字幕还是做音乐，产出物定了，工具才好配。</span>
+        </a>
+        <span class="gl-row"><a class="gl" href="/tools/mpv.html" data-repo="mpv-player/mpv">mpv</a><a class="gl" href="/tools/vlc.html" data-repo="videolan/vlc">VLC</a><a class="gl" href="/tools/iina.html" data-repo="iina/iina">IINA</a></span>
+      </div>
+      <div class="guide-card">
+        <a class="gcard-main" href="/guides/g10.html">
+          <span class="gid">G10</span>
+          <strong>自托管：从一台机器到一套服务</strong>
+          <span class="gsub">别第一天就想搭全家桶：先跑通一个真正用得上的服务，再加监控和备份。</span>
+        </a>
+        <span class="gl-row"><a class="gl" href="/tools/docker.html" data-repo="moby/moby">Docker</a><a class="gl" href="/tools/podman.html" data-repo="podman-container-tools/podman">Podman</a><a class="gl" href="/tools/kubernetes.html" data-repo="kubernetes/kubernetes">Kubernetes</a></span>
+      </div>
+    </div>
   </section>
 
   <!-- ============================================================

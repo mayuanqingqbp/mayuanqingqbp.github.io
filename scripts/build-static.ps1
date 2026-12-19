@@ -1057,11 +1057,11 @@ $COMMON_FOOTER
 
 # ---------- 指南页 /guides/<id>.html ----------
 New-Item -ItemType Directory -Path (Join-Path $root 'guides') -Force | Out-Null
-$indexHtml=[IO.File]::ReadAllText((Join-Path $root 'index.html'),[Text.Encoding]::UTF8)
-$gStart=$indexHtml.IndexOf('<section class="guides"')
-$gEnd=$indexHtml.IndexOf('</section>',$gStart)
-if($gStart -lt 0 -or $gEnd -lt 0){throw 'guides section not found in index.html'}
-$guidesBody=$indexHtml.Substring($gStart,$gEnd-$gStart)
+# P3: guides 正文唯一来源迁到 templates/guides-source.part（首页只保留卡片目录，正文不再内嵌 index.html）
+$guidesSource=Join-Path $root 'templates\guides-source.part'
+if(-not (Test-Path -LiteralPath $guidesSource)){throw 'guides source template not found: templates/guides-source.part'}
+$guidesBody=[IO.File]::ReadAllText($guidesSource,[Text.Encoding]::UTF8)
+if($guidesBody.IndexOf('<section class="guides"') -lt 0){throw 'guides section not found in templates/guides-source.part'}
 $articles=[regex]::Matches($guidesBody,'(?s)<article class="guide([^"]*)" id="(g\d+)">(.*?)</article>')
 # 先构建全站指南导航（单篇页与索引页共用）
 $guidesNav='<a href="/guides/">全部指南</a>'
