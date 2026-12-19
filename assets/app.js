@@ -942,7 +942,11 @@ function openByRepo(repo,opener,name){
 }
 guidesEl.addEventListener('click',e=>{
   const a=e.target.closest('a.gl');
-  if(a){e.preventDefault();openByRepo(a.dataset.repo,a,a.dataset.name||(a.textContent||'').trim());}
+  if(!a)return;
+  // P0-B: chips are real links now. Let modifier-clicks (and middle click, which fires
+  // auxclick and never reaches this handler) use the browser default = open in new tab.
+  if(a.href&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
+  e.preventDefault();openByRepo(a.dataset.repo,a,a.dataset.name||(a.textContent||'').trim());
 });
 
 // 深链：#tool=<slug> 直接打开对应详情（静态工具页 / 分享链接可用）
