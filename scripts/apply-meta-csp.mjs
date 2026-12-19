@@ -6,14 +6,16 @@
 //   - script-src 'self'  ：全站 0 个内联 <script>、0 个内联事件处理器
 //   - style-src 'self'   ：全站 0 个 <style> 块、0 个 style= 属性（本次复扫确认）
 //   - img-src 'self' data:：存在 data: URI 占位图
-//   - connect-src 'self' ：app.js 只 fetch 同源 /data/*.json；/api/* 线上 404 已停用
+//   - connect-src 'self' + 两个白名单域：app.js 正常走同源 /data/*.json，但 GitHub 搜索兜底
+//     会打 https://api.github.com（app.js:143）；subscribe.js 生产后端是 https://api.kaibang.net。
+//     只写 'self' 会把这两条真实链路封死，所以必须显式放行。口径与 build-static.ps1 一致。
 // 幂等：已含 Content-Security-Policy 的文件跳过。
 import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE = path.resolve(process.argv[2] || 'work/site');
 const WRITE = process.argv.includes('--write');
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'";
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://api.kaibang.net; base-uri 'self'; form-action 'self'; object-src 'none'";
 if (CSP.includes('frame-ancestors')) { console.error('meta CSP 不支持 frame-ancestors'); process.exit(2); }
 
 const files = [];

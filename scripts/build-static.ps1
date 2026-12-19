@@ -1406,13 +1406,37 @@ foreach($f in $htmlFiles){
 }
 $scriptSrc="script-src 'self'"
 foreach($b in $scriptHashes){ $scriptSrc+=" 'sha256-$b'" }
-$csp="default-src 'self'; $scriptSrc; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+$csp="default-src 'self'; $scriptSrc; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://api.kaibang.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 $tomlFile=Join-Path $root 'netlify.toml'
 $t=[IO.File]::ReadAllText($tomlFile,[Text.Encoding]::UTF8)
 $cm=[regex]::Match($t,'(?m)^(\s*Content-Security-Policy\s*=\s*)"[^"]*"')
 if(-not $cm.Success){ throw 'netlify.toml 里找不到 Content-Security-Policy 行' }
 $t=$t.Substring(0,$cm.Index)+$cm.Groups[1].Value+'"'+$csp+'"'+$t.Substring($cm.Index+$cm.Length)
 WriteUtf8 $tomlFile $t
+
+# ---------- CSP meta：GitHub Pages 上唯一生效的 CSP 载体 ----------
+# Pages 只发文件、不发响应头，netlify.toml 的 [[headers]] 在 Pages 上是惰文件，
+# 所以 CSP 必须同时落进每个 HTML 的 <meta http-equiv>。少了这一步，CI 一重建就会把
+# 手工注入的 meta CSP 全部冲掉（8 个页面模板里只有 <meta charset>，没有 CSP 行）。
+# 与上面 netlify.toml 同口径，只去掉 meta 不被支持的 frame-ancestors（该指令在 meta 里会被浏览器忽略）。
+$metaCsp="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://api.kaibang.net; base-uri 'self'; form-action 'self'; object-src 'none'"
+if($metaCsp -match 'frame-ancestors'){ throw 'meta CSP 不能包含 frame-ancestors' }
+$metaTag='<meta http-equiv="Content-Security-Policy" content="'+$metaCsp+'">'
+$metaRe='(<meta http-equiv="Content-Security-Policy" content=")[^"]*(")'
+$metaFixed=0; $metaInjected=0; $metaSame=0
+foreach($mf in (Get-ChildItem $root -Filter *.html -Recurse -File)){
+  $mt=[IO.File]::ReadAllText($mf.FullName,[Text.Encoding]::UTF8)
+  if([regex]::IsMatch($mt,$metaRe)){
+    $mn=[regex]::Replace($mt,$metaRe,('${1}'+$metaCsp+'${2}'))
+    if($mn -ne $mt){ WriteUtf8 $mf.FullName $mn; $metaFixed++ } else { $metaSame++ }
+  } else {
+    $mc=[regex]::Match($mt,'<meta charset="utf-8"\s*>(\r\n|\r|\n)')
+    if(-not $mc.Success){ throw ('页面缺少 <meta charset="utf-8">，无法注入 CSP meta：'+$mf.Name) }
+    WriteUtf8 $mf.FullName ($mt.Insert($mc.Index+$mc.Length,($metaTag+$mc.Groups[1].Value)))
+    $metaInjected++
+  }
+}
+"CSP meta: $metaSame in sync, $metaFixed normalized, $metaInjected injected"
 
 # ---------- Service Worker（PWA 离线）----------
 # 预缓存首页 + 带指纹的静态资源；版本号由这些 URL 拼接得出，资源一变 SW 自动更新。
