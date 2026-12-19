@@ -264,8 +264,10 @@ if($tools -ne $expectedTools){ $fail.Add("tools/ 下是 $tools 个页面，数�
 $cats=(Get-ChildItem (Join-Path $root 'categories') -Filter *.html -ErrorAction SilentlyContinue).Count
 if($cats -ne 8){ $fail.Add("categories/ 下是 $cats 个页面，预期 8") }
 $guides=(Get-ChildItem (Join-Path $root 'guides') -Filter *.html -ErrorAction SilentlyContinue).Count
-$expectedGuides=([regex]::Matches($html,'<article class="guide([^"]*)" id="g\d+"')).Count+1
-if($guides -ne $expectedGuides){ $fail.Add("guides/ 下是 $guides 个页面，按 index.html 应为 $expectedGuides（文章数 + 索引）") }
+$guidesSrc=Join-Path $root 'templates\guides-source.part'
+$articleSrc=$html; if(Test-Path -LiteralPath $guidesSrc){ $articleSrc=[IO.File]::ReadAllText($guidesSrc,[Text.Encoding]::UTF8) }
+$expectedGuides=([regex]::Matches($articleSrc,'<article class="guide([^"]*)" id="g\d+"')).Count+1
+if($guides -ne $expectedGuides){ $fail.Add("guides/ 下是 $guides 个页面，按文章源应为 $expectedGuides（文章数 + 索引）") }
 # 首页 + 全部工具索引 + 赞助页 + 分类页 + 指南页（含索引）+ 工具页 + 开源替代总表 + 对比页
 $altDirChk=Join-Path $root 'alternatives'
 $altPages=@(Get-ChildItem $altDirChk -Filter *.html -ErrorAction SilentlyContinue)
@@ -413,11 +415,12 @@ else{
     $fail.Add('热榜窗口 day/week/month 无法从 app.js 解析，首页文案无从核对')
   } else {
     $feat="天 $($gD.Groups[2].Value) 星、周 $($gW.Groups[2].Value) 星、月 $($gM.Groups[2].Value) 星"
-    $featN=([regex]::Matches($html,[regex]::Escape($feat))).Count
-    if($featN -lt 2){ $fail.Add("index.html 里兜底口径门槛「$feat」只出现 $featN 次（FAQ 的 JSON-LD 与可见问答各要一处，门槛改了要一起改）") }
+    $pub=$html; foreach($gf in Get-ChildItem (Join-Path $root 'guides') -Filter *.html -ErrorAction SilentlyContinue){ $pub+=[IO.File]::ReadAllText($gf.FullName,[Text.Encoding]::UTF8) }
+    $featN=([regex]::Matches($pub,[regex]::Escape($feat))).Count
+    if($featN -lt 2){ $fail.Add("已发布内容（首页 + guides/）里兜底口径门槛「$feat」只出现 $featN 次（FAQ 与指南正文合计至少两处，门槛改了要一起改）") }
     # 主源是 GitHub 趋势榜：两处问答都要说明主源，不能只写 Search API 口径
-    $srcN=([regex]::Matches($html,'GitHub 趋势榜')).Count
-    if($srcN -lt 2){ $fail.Add("index.html 里「GitHub 趋势榜」只出现 $srcN 次（热榜主源换了，FAQ 两处要一起说明）") }
+    $srcN=([regex]::Matches($pub,'GitHub 趋势榜')).Count
+    if($srcN -lt 2){ $fail.Add("已发布内容（首页 + guides/）里「GitHub 趋势榜」只出现 $srcN 次（热榜主源换了，FAQ 与指南正文合计至少两处说明）") }
     if($html -match '各窗口的入选门槛'){ $fail.Add('index.html 还留着「各窗口的入选门槛」的统计（主源已按窗口内涨星排，门槛只适用于兜底口径）') }
   }
   if(-not $fail.Count){ "热榜时间窗口: $($keysA -join '/') 前端 / 函数 / Actions 三处一致" }
