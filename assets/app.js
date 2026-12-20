@@ -779,7 +779,7 @@ async function loadTrending(force){
 }
 
 // 标签切换
-const controlsEl=document.querySelector('.controls'),metaRowEl=document.querySelector('.meta-row'),guidesEl=document.getElementById('guides'),overviewEl=document.getElementById('overviewView'),introEl=document.querySelector('.intro');
+const controlsEl=document.querySelector('.controls'),metaRowEl=document.querySelector('.meta-row'),guidesEl=document.getElementById('guides'),overviewEl=document.getElementById('overviewView'),introEl=document.querySelector('.intro'),browseEl=document.querySelector('section.browse');
 function activateTab(tab,opts){
   opts=opts||{};
   const btn=document.querySelector('.tab[data-tab="'+tab+'"]');
@@ -794,7 +794,7 @@ function activateTab(tab,opts){
   tagRowEl.hidden=isFull||tab==='trending';
   setLoadMore(isFull);
   grid.hidden=isFull;
-  guidesEl.hidden=tab!=='guides';overviewEl.hidden=tab!=='overview';introEl.hidden=isFull;
+  guidesEl.hidden=tab!=='guides';overviewEl.hidden=tab!=='overview';introEl.hidden=isFull;if(browseEl)browseEl.hidden=isFull;/* 指南/总览视图隐藏浏览区，消掉 loadMoreWrap 的 114px 预留空白带 */
   if(isFull)return;
   state.cat='all';state.minStars=0;if(starsEl)starsEl.value='0';
   state.sort='default';trendSortManual=false;

@@ -13,8 +13,10 @@
 #grid:empty{min-height:calc(var(--grid-row-h,148px) * 2 + 16px);}
 @media (max-width:900px){#grid:empty{min-height:calc(var(--grid-row-h,148px) * 6 + 16px);}}
 
-/* 精选标本卡：site.css:234/552 当前 min-height:0，回填实测内容高度。 */
-.focus{min-height:220px;}
+/* 精选标本卡：site.css:234/552 当前 min-height:0，回填实测内容高度。
+   2026-12 实测：1024/1280/1440 三档宽度、五个轮播标本自然高度一致 = 174px（desc 均单行）；
+   220→174 消掉按钮下方 ~46px 死区，且手动切换标本零位移。 */
+.focus{min-height:174px;}
 @media (max-width:900px){.focus{min-height:280px;}}
 
 /* 折叠区跳过屏外布局。刻意不含 section.support：
