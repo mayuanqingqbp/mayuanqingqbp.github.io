@@ -43,6 +43,7 @@ jobs:
           fi
           CHANGED=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- \
             '*.html' '*.js' '*.css' '*.json' '*.xml' '*.webp' '*.avif' '*.woff2' \
+            '_headers' '_redirects' 'robots.txt' 'manifest.webmanifest' \
             ':!.github/**' ':!scripts/**' ':!netlify/**' ':!templates/**' ':!docs/**' ':!qa/**')
           if [ -n "$CHANGED" ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
