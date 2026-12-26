@@ -23,7 +23,7 @@
 | `/api/trending` | **404** | 该端点已停用，前端实际读取 `/data/trending-*.json` 静态快照 |
 
 **核心结论：GitHub Pages 不提供任何"由仓库内容驱动 HTTP 响应头"的机制。**
-`_headers`（Netlify 约定）、`netlify.toml`、`_redirects` 在 GitHub Pages 上都是惰文件——它们随仓库一起被发布成静态文件（可被 GET 到），但没有任何组件读取它们。本仓库中的 `netlify.toml` / `_redirects` / `netlify/` 属于历史遗留，**当前对线上行为零影响**。
+`_headers`（旧托管平台约定）、`旧托管平台遗留.toml`、`_redirects` 在 GitHub Pages 上都是惰文件——它们随仓库一起被发布成静态文件（可被 GET 到），但没有任何组件读取它们。本仓库中的 `旧托管平台遗留.toml` / `_redirects` / `旧托管平台遗留/` 属于历史遗留，**当前对线上行为零影响**。
 
 ---
 
@@ -94,9 +94,9 @@ Cache-Control: 见下表按路径差异化
 
 > 注意：迁移到可下发响应头的平台后，**保留 `<meta>` CSP**（纵深防御，且万一某条路径头缺失仍有兜底）。届时把 `<meta>` 与响应头内容保持一致，避免"头比 meta 宽"造成误解。
 
-### 方案 B：Netlify
+### 方案 B：旧托管平台
 
-`netlify.toml` 会立即从惰文件变成生效配置。本仓库已有该文件，可直接在其中补 `[[headers]]` 块。**只有切到 Netlify 后这段才有意义，在 GitHub Pages 上写了也不会执行。**
+`旧托管平台遗留.toml` 会立即从惰文件变成生效配置。本仓库已有该文件，可直接在其中补 `[[headers]]` 块。**只有切到该平台 后这段才有意义，在 GitHub Pages 上写了也不会执行。**
 
 ### 方案 C：自有服务器 + Nginx 前置
 
@@ -122,7 +122,7 @@ add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style
 
 ---
 
-## 5. 本次已修的缓存问题：`netlify.toml` 中 `/data/*`
+## 5. 本次已修的缓存问题：`旧托管平台遗留.toml` 中 `/data/*`
 
 原配置把 `/data/*` 也标成 `immutable`，而这些 JSON 文件名**不含内容指纹**（例如 `trending-*.json`），一旦被浏览器长期缓存就无法更新。已改为：
 
@@ -134,7 +134,7 @@ add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style
     Cache-Control = "public, max-age=600, stale-while-revalidate=86400"
 ```
 
-**诚实说明：** 只要仍托管在 GitHub Pages，这条修改同样**不会生效**（见 §1）。它是为迁移后准备的，同时也是防止将来有人把站点迁到 Netlify 时踩坑。线上 `max-age=600` 由 GitHub Pages 统一下发，与 JSON 是否 immutable 无关，所以当前线上没有因此出错。
+**诚实说明：** 只要仍托管在 GitHub Pages，这条修改同样**不会生效**（见 §1）。它是为迁移后准备的，同时也是防止将来有人把站点迁到该平台 时踩坑。线上 `max-age=600` 由 GitHub Pages 统一下发，与 JSON 是否 immutable 无关，所以当前线上没有因此出错。
 
 ---
 

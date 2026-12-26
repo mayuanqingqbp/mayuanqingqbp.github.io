@@ -1,5 +1,5 @@
 # 本文件由 scripts/build-static.ps1 生成，请勿直接手改。
-# 旧域名 → 新域名 301 兜底（Netlify 旧域名重定向已随其失效移除，2026-12-26）
+# 旧域名 → 新域名 301 兜底
 
 # 指南目录 pretty URL → index.html（本地静态服务器不自动映射目录）
 /guides/  /guides/index.html  200

@@ -530,7 +530,7 @@ if(-not (Test-Path $flagJsPath)){
   else { "热榜刷星标记: $flagItems 条快照带 flags/flagged、fork/star 复算一致，$flagTotal 条命中判据" }
 }
 
-# ---------- 5. releases-fn-legacy.mjs 的仓库清单须与 REPOS_DL(type=A) 一致（Netlify 已失效，legacy 函数仅作历史口径参照） ----------
+# ---------- 5. releases-fn-legacy.mjs 的仓库清单须与 REPOS_DL(type=A) 一致（legacy 函数仅作历史口径参照） ----------
 $rTxt=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)
 $rm=[regex]::Match($rTxt,'const REPOS_DL\s*=\s*(\[.*\])\s*;')
 $fnTxt=[IO.File]::ReadAllText((Join-Path $root 'scripts\releases-fn-legacy.mjs'),[Text.Encoding]::UTF8)

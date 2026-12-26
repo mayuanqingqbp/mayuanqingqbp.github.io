@@ -691,7 +691,7 @@
   .guide.faq details p{padding:0 16px 16px;margin:0;font-size:14px;line-height:1.9;color:var(--ink-2);max-width:none;}
   .guide.faq a{color:var(--accent);}
   @media (max-width:600px){.guide{padding:20px 18px;}.guide h2{font-size:19px;}.guide-toc{padding:20px 18px;}.guide-toc ol{columns:1;}}
-  /* Netlify 发布时注入的浮动 HUD 框架（#nl-badge-frame），z-index 顶格会盖住页面控件（如全屏按钮）。强制隐藏并零尺寸，保证它永远不挡点击。 */
+  /* 旧托管平台发布时注入的浮动 HUD 框架（#nl-badge-frame），z-index 顶格会盖住页面控件（如全屏按钮）。强制隐藏并零尺寸，保证它永远不挡点击。 */
   #nl-badge-frame{display:none!important;position:static!important;width:0!important;height:0!important;pointer-events:none!important;}
 
 /* ============================================================

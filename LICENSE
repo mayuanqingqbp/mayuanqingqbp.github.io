@@ -3,7 +3,7 @@
 
 本仓库包含两类内容，分别对待：
 
-1. 站点代码（HTML / CSS / JavaScript / PowerShell / Netlify Functions 等）
+1. 站点代码（HTML / CSS / JavaScript / PowerShell / 托管平台函数 等）
    采用 MIT License，全文见下。
 
 2. 数据条目与文案

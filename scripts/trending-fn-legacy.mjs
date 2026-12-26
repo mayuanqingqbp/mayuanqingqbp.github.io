@@ -1,6 +1,6 @@
 // /api/trending —— 兜底用的服务端抓取（GitHub Search API 口径：窗口内新建 + 星标门槛）。
 // 主数据源是 scripts/gen-trending.mjs 抓的 GitHub 趋势榜快照 data/trending-<档>.json；
-// 这个函数只在 window.USE_NETLIFY_API=true 时被前端调用（Netlify 时代的逃生口），口径不同，页面会标出来。
+// 这个函数只在 window.USE_NETLIFY_API=true 时被前端调用（旧托管平台时代的逃生口），口径不同，页面会标出来。
 // 窗口与星数门槛必须与 assets/app.js 的 TREND_RANGES 完全一致（check-build.ps1 会校验）。
 // 输出字段严格对齐前端 mapRepo：name / full_name / desc / cat / lang / stars / created / url / tags / live
 const TTL = 10 * 60 * 1000;

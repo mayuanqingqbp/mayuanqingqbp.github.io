@@ -10,11 +10,11 @@
 - 线上实测（2026-12-04 19:4x）：工具页 500、分类页 8、指南页 11、开源替代对比页 8 + 总表、`sitemap.xml` 531 条 URL、
   工具图标 398 个高清 WebP（12-02 傍晚 1,217,142B；此前 390 个 / 3,541,094B，200~460px 混合；PNG 已全删）、`sw.js` CACHE=`kaibang-v2-96d6b43c2dad`、仓库跟踪文件 991；实测体积表由 `check-build.ps1` 每次运行输出（2026-12-08 起），本 README 正文里的体积数字相对现状已过期，以该表为准
 - ⚠ Pages 不支持自定义响应头：线上**没有任何 CSP**（实测 `/_headers` 返回 404、`/_redirects` 只当普通文件返回不执行），
-  缓存头也只有 GitHub 固定的 `Cache-Control: max-age=600`（HTML 与 JS/字体/图标一样，`netlify.toml` 里的分级缓存在 Pages 上不生效）。
+  缓存头也只有 GitHub 固定的 `Cache-Control: max-age=600`（HTML 与 JS/字体/图标一样，`旧托管平台遗留.toml` 里的分级缓存在 Pages 上不生效）。
   仓库里的 CSP 管线本身还在跑：`build-static.ps1` 把 CSP 写进
-  `netlify.toml`、`check-build.ps1` 校验内联脚本哈希、`scripts/serve.ps1` 本地预览时按它发头
+  `旧托管平台遗留.toml`、`check-build.ps1` 校验内联脚本哈希、`scripts/serve.ps1` 本地预览时按它发头
   —— 即**本地预览发的头线上没有**，这是已知缺口（解法见第五节）。
-  `netlify/`、`netlify.toml`、`_redirects` 在 Pages 上都不生效，留在仓库里备着。
+  `旧托管平台遗留/`、`旧托管平台遗留.toml`、`_redirects` 在 Pages 上都不生效，留在仓库里备着。
 
 ---
 
@@ -24,7 +24,7 @@
 
 | 问题 | 原版 | 现在 |
 | --- | --- | --- |
-| 热榜 / 版本号接口 404 | `netlify.toml` 把 `/api/*` 重写回自己，线上实际返回 `index.html`，`res.json()` 解析失败 | 改为 `/.netlify/functions/:splat`，`status 200` + `force`，前端能真正拿到 JSON |
+| 热榜 / 版本号接口 404 | `旧托管平台遗留.toml` 把 `/api/*` 重写回自己，线上实际返回 `index.html`，`res.json()` 解析失败 | 改为 `/.旧托管平台遗留/functions/:splat`，`status 200` + `force`，前端能真正拿到 JSON |
 | 未知路径返回首页（软 404） | 通配 `/* → /index.html` | 移除通配，未命中路径走 `404.html`，返回真 404 状态码 |
 | 排序下拉自己跳回默认 | 重设 `innerHTML` 后丢失 `value` | 重建后显式写回 `sortEl.value` |
 | 首屏渲染两次 | 数据脚本末尾 + DOMContentLoaded 各渲染一次 | 统一在 `DOMContentLoaded` 渲染一次 |
@@ -54,7 +54,7 @@
 - **热榜缓存改为 stale-while-revalidate**：10 分钟内的缓存直接用、不发请求；过期则先渲染旧数据再后台刷新；刷新失败继续展示并标"离线缓存"，失败后 60 秒内不再重试。
 - **热榜增量合并**：刷新时按 `full_name` 复用已有行，只增删/移动变化的项，不再整屏 `innerHTML` 重建，避免滚动跳动与焦点丢失。
 - 静态资源分级缓存：`/fonts/*`、`/assets/*`、`/data/*` 一年 immutable；HTML `max-age=0, must-revalidate`；`/tools/*` 一小时 + `stale-while-revalidate`。
-- 移除运行时 JSON-LD 生成器、`</html>` 之后的游离脚本、Netlify HUD 的 `MutationObserver` 监听。
+- 移除运行时 JSON-LD 生成器、`</html>` 之后的游离脚本、平台 HUD 的 `MutationObserver` 监听。
 
 ### 4. SEO
 
@@ -113,7 +113,7 @@ kaibang-v2/
 ├─ fonts/
 │  ├─ archivo-latin-var.woff2         # 20.5 KB（104 字符子集）
 │  └─ jetbrains-mono-latin-var.woff2  # 24.4 KB
-├─ netlify/                   # ⚠ 旧 Netlify 部署遗留的参考文件，Pages 上不执行（/api/* 线上 404）
+├─ 旧托管平台遗留/                   # ⚠ 旧 旧托管平台 部署遗留的参考文件，Pages 上不执行（/api/* 线上 404）
 │  └─ functions/
 │     ├─ trending.mjs         # GET /api/trending（历史，现由 data/trending-*.json 快照替代）
 │     └─ releases.mjs         # GET /api/releases（历史）
@@ -133,7 +133,7 @@ kaibang-v2/
 │  ├─ build-static.yml        # 推送时自动重建并提交（GitHub Actions）
 │  ├─ trending.yml            # 每 4 小时刷新热榜快照并提交
 │  └─ audit-data.yml          # 每月数据体检，发现问题自动开 issue
-├─ netlify.toml               # ⚠ 旧 Netlify 配置（路由 / 安全头 / 缓存头），GitHub Pages 不读它
+├─ 旧托管平台遗留.toml               # ⚠ 旧 旧托管平台 配置（路由 / 安全头 / 缓存头），GitHub Pages 不读它
 ├─ _redirects                 # 旧域名 301 + 旧 slug 映射（生成）；⚠ Pages 不执行，线上只当普通文件返回
 ├─ robots.txt
 ├─ sitemap.xml                # 生成（现 531 条 URL）
@@ -150,7 +150,7 @@ kaibang-v2/
 ## 三、本地预览
 
 必须用 HTTP 服务器，不要直接双击 `index.html`：字体用绝对路径 `/fonts/...`，`file://` 下会解析成 `C:/fonts/...` 而 404。
-注意 `scripts/serve.ps1` 会按 `netlify.toml` 发 CSP 头，而线上 GitHub Pages 不发这些头（它只发自己固定的一套：`Cache-Control: max-age=600`，没有 CSP）—— 「本地零 CSP 违规」不等于线上有 CSP。
+注意 `scripts/serve.ps1` 会按 `旧托管平台遗留.toml` 发 CSP 头，而线上 GitHub Pages 不发这些头（它只发自己固定的一套：`Cache-Control: max-age=600`，没有 CSP）—— 「本地零 CSP 违规」不等于线上有 CSP。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\serve.ps1   # 仓库自带，无需 Node/Python，监听 127.0.0.1:8765
@@ -184,7 +184,7 @@ redirects: 4 lines / slug aliases: 0
 CSP: 0 inline script hashes
 ```
 
-它会重写：`tools/*.html`、`all-tools.html`、`sitemap.xml`、`404.html`、`manifest.webmanifest`、`assets/tools.css`、`_redirects`，给 `index.html` 里的资源加指纹，并把 CSP 写回 `netlify.toml`。
+它会重写：`tools/*.html`、`all-tools.html`、`sitemap.xml`、`404.html`、`manifest.webmanifest`、`assets/tools.css`、`_redirects`，给 `index.html` 里的资源加指纹，并把 CSP 写回 `旧托管平台遗留.toml`。
 
 > ✅ 脚本已全部外置，CSP 不再使用 sha256 内联哈希，**改 JS/CSS 不需要再手动同步哈希**；但仍需重跑构建脚本更新指纹，否则浏览器会拿旧缓存。自检脚本会检查这一点。
 
@@ -210,27 +210,27 @@ CSP: 0 inline script hashes
   也不会多出响应头**（GitHub 社区讨论 #54257 官方答复：不支持，只能靠 `<meta>`；Pages 的缓存固定 `Cache-Control: max-age=600`）。
   三条可选路：① CDN 在前面 —— 域名 NS 现在在万网（hichina），A 记录 185.199.108~111.153 直连 GitHub，
   把 DNS 迁到 Cloudflare 后用 Transform Rules 加 CSP / X-Frame-Options 等头（托管不变、站点不变）；
-  ② 换支持 `_headers` 的托管（Cloudflare Pages 或 Netlify，仓库里的 CSP 与 `_headers` 现成可用）；
+  ② 换支持 `_headers` 的托管（Cloudflare Pages 等平台，仓库里的 CSP 与 `_headers` 现成可用）；
   ③ 接受现状（本站 0 内联脚本、0 第三方 JS，风险面本来小，Pages 的 600s 缓存也让 repeat 访客每次要回源验证）。
   换完必须重验 `sw.js` 版本、缓存行为、301 与收录推送。
 
-### 以下为 Netlify 期（11-28 之前）的记录，现网不适用
+### 以下为 旧托管平台期（11-28 之前）的记录，现网不适用
 
 ### 用 Git 部署（不能拖拽）
 
-`/api/trending`、`/api/releases` 是 Netlify Functions，拖拽不会打包 `netlify/functions/`。用 Git 连接仓库，构建设置留空（生成物都已提交），**Publish directory** 设为 `.`，Functions 目录由 `netlify.toml` 指定。部署后绑定 `kaibang.net`。
+`/api/trending`、`/api/releases` 是 托管平台函数，拖拽不会打包 `旧托管平台遗留/functions/`。用 Git 连接仓库，构建设置留空（生成物都已提交），**Publish directory** 设为 `.`，Functions 目录由 `旧托管平台遗留.toml` 指定。部署后绑定 `kaibang.net`。
 
 ### 自动重建（可选，推荐）
 
-仓库已带 `.github/workflows/build-static.yml`：当 `data/`、`assets/`、`fonts/`、`scripts/`、`index.html` 等变化时，用 `windows-latest` + pwsh 自动跑 `build-static.ps1` 与 `check-build.ps1`，把生成物提交回仓库（`[skip ci]` 防循环），从而触发 Netlify 重新部署。这样就不会忘记重跑构建脚本。不需要 GitHub Actions 的话忽略此文件即可。
+仓库已带 `.github/workflows/build-static.yml`：当 `data/`、`assets/`、`fonts/`、`scripts/`、`index.html` 等变化时，用 `windows-latest` + pwsh 自动跑 `build-static.ps1` 与 `check-build.ps1`，把生成物提交回仓库（`[skip ci]` 防循环），从而触发 托管平台重新部署。这样就不会忘记重跑构建脚本。不需要 GitHub Actions 的话忽略此文件即可。
 
 ### 环境变量
 
-Netlify → Site configuration → Environment variables，加 `GITHUB_TOKEN`（classic PAT，**不需要任何 scope**）：Search API 限额 10 → 30 次/分，REST API 60 → 5000 次/小时。不配也能跑，但冷启动抓取时容易撞匿名限额。
+旧平台 → Site configuration → Environment variables，加 `GITHUB_TOKEN`（classic PAT，**不需要任何 scope**）：Search API 限额 10 → 30 次/分，REST API 60 → 5000 次/小时。不配也能跑，但冷启动抓取时容易撞匿名限额。
 
-### 关掉 Netlify HUD
+### 关掉 平台 HUD
 
-原版 HUD 注入的 `MutationObserver` 已在 CSS 里隐藏 `#nl-badge-frame`，且 CSP 只放行同源脚本（注入脚本会被拦）。最干净的做法是在 Site configuration → Build & deploy → Post processing 里关掉 Netlify Drawer / HUD。要用 Snippet injection 加统计脚本时，记得把它放进 `netlify.toml` 的 `script-src`（同源或加 sha256）。
+原版 HUD 注入的 `MutationObserver` 已在 CSS 里隐藏 `#nl-badge-frame`，且 CSP 只放行同源脚本（注入脚本会被拦）。最干净的做法是在 Site configuration → Build & deploy → Post processing 里关掉 平台 Drawer / HUD。要用 Snippet injection 加统计脚本时，记得把它放进 `旧托管平台遗留.toml` 的 `script-src`（同源或加 sha256）。
 
 ### 部署后自检（现网实测，2026-11-30）
 
@@ -262,12 +262,12 @@ curl -sI https://kaibang.net/ | grep -i cache-control         # max-age=600（Gi
 - 收录推送：IndexNow 整站 522 条一次 POST → HTTP 200；百度当日配额用尽（`over quota`）；Bing 月额度 100 已用完。
 - 22:0x 复核（`60c95ec` 统一日期口径后）：`tools/vs-code.html` 可见「更新」= JSON-LD `dateModified` = sitemap `lastmod` = `2026-11-28`；
   sitemap 分布 = 工具页 500 + 分类页 8 取 11-28、指南 11 + 首页/赞助 2 取 11-30；`sw.js` CACHE=`kaibang-v2-9a69a7e9cac5`（PRECACHE 仍 53 条）、首页仍 54,744B。
-- 下面那批 11-28 的「CSP / Netlify / 447 / 468」记录保持原样，是当时 Netlify 期的事实，现网口径以本节为准。
+- 下面那批 11-28 的「CSP / 旧托管平台 / 447 / 468」记录保持原样，是当时 旧托管平台期的事实，现网口径以本节为准。
 
 - W3C Nu Validator：`index.html` / `all-tools.html` / `404.html` / `tools/figma.html` 均 **0 error 0 warning**。
 - 全部 447 个工具页 + 8 分类页 + 11 指南页无失效站内链接、无解析失败的 JSON-LD；`sitemap.xml` 468 条。指南正文的内链芯片全部转成工具页静态链接。
 - `check-build.ps1`：CSP 0 个内联哈希、22 处资源指纹全部与文件内容一致，生成物齐全。
-- 带 CSP 的真实浏览器测试（本地服务器按 `netlify.toml` 发头，CSP 为 `script-src 'self'; style-src 'self'`）：
+- 带 CSP 的真实浏览器测试（本地服务器按 `旧托管平台遗留.toml` 发头，CSP 为 `script-src 'self'; style-src 'self'`）：
   - **零 CSP 违规**；首页 48 卡、主题脚本、外链 CSS 全部生效。
   - 子集化后 `document.fonts.check('800 48px Archivo')` 与 JetBrains Mono 均为 true，标题渲染正常。
   - `<picture>` 优先选中 AVIF：`qr-wechat.avif` / `qr-alipay.avif` 均 `complete=true` 且 naturalWidth 正确。
@@ -294,7 +294,7 @@ curl -sI https://kaibang.net/ | grep -i cache-control         # max-age=600（Gi
 针对更早那份 10 条建议清单里标注的两个小缺口：
 
 - **第 5 条 · 精选星标与热度排序**：已补齐。新增构建期 stars 快照 `data/stars.js`（GitHub Search API 批量抓取，235/356 个开源仓库命中，其余为闭源/已改名仓库），精选与小众 tab 的排序下拉加入"按星标 ↓"，卡片显示 ★ 数。切换标签时排序状态保留。
-- **第 7 条 · 关掉 Netlify HUD**：代码层已做到万无一失——CSP 只放行同源脚本（注入的 HUD 脚本被直接拦截）、CSS 对首页与静态页双重隐藏 `#nl-badge-frame`、首页移除了 Netlify 的营销注释。**唯一剩余的一步需要在 Netlify 后台手动完成**：Site configuration → Build & deploy → Post processing，关闭 Netlify Drawer / HUD 开关（这是账号设置，无法通过代码代做）。
+- **第 7 条 · 关掉 平台 HUD**：代码层已做到万无一失——CSP 只放行同源脚本（注入的 HUD 脚本被直接拦截）、CSS 对首页与静态页双重隐藏 `#nl-badge-frame`、首页移除了 托管平台的营销注释。**唯一剩余的一步需要在 旧平台后台手动完成**：Site configuration → Build & deploy → Post processing，关闭 平台 Drawer / HUD 开关（这是账号设置，无法通过代码代做）。
 - W3C 校验仍为 0 error / 0 warning。
 
 ---
@@ -316,7 +316,7 @@ curl -sI https://kaibang.net/ | grep -i cache-control         # max-age=600（Gi
 - ✅ **`scripts/audit-data.ps1`**：数据体检。解析 500 条数据，检查 ① 许可证合法性（17 个非标准值列出供复核，如 `MIT / Apache-2.0`、`Nmap License`）② stars 快照覆盖率与陈旧天数 ③ `releases.mjs` 的仓库覆盖数 ④（`-Full` 模式）批量 HEAD 校验全部 repo + official 链接。输出 `data/audit-report.json` + 控制台摘要。默认 quick 模式不发网络请求。
 - ✅ **`scripts/update-stars.ps1`**：更新 stars 快照。用单仓库 REST API 逐个抓取（受 core 限额约束：匿名 60/小时，配 `GITHUB_TOKEN` 5000/小时），限额耗尽时保存进度，`-FillOnly` 下次续抓；404 仓库记入缺失清单。产物 `data/stars.js`，前端精选按星标排序直接读它。改完需重跑 `build-static.ps1` 更新指纹。
 - ✅ **`.github/workflows/audit-data.yml`**：每月 1 号跑全量体检，发现失效链接/陈旧 stars/非标准许可证时自动开 issue 提醒（不直接改数据，更新由人确认后执行）。
-- 版本更新仍由 `netlify/functions/releases.mjs` 在服务端实时抓取（46 个二进制直下仓库），流水线只校验配置覆盖，不重复造轮子。
+- 版本更新仍由 `旧托管平台遗留/functions/releases.mjs` 在服务端实时抓取（46 个二进制直下仓库），流水线只校验配置覆盖，不重复造轮子。
 - 注意：闭源/已改名/已删除的仓库抓不到 stars 属正常，体检报告会列出缺失清单供人工判断；GitHub 匿名 REST 限额 60 次/小时（配 `GITHUB_TOKEN` 5000/小时），脚本在限额耗尽时保存进度，下次 `-FillOnly` 续抓。
 - **全量体检与清洗结果**（`audit-data.ps1 -Full`，414 链接）：首次检出 123 个失效链接，经两轮清洗降到 88 个。
   - 已修复 25 个失效仓库路径（均用 GitHub API 验证存在）：`GIMP/gimp → GNOME/gimp`、`nodejs/npm → npm/cli`、`joplin/app → laurent22/joplin`、`openbsd/openssh → openssh/openssh-portable`、`kodi/kodi → xbmc/xbmc`、`tcpdump/tcpdump → the-tcpdump-group/tcpdump` 等。
@@ -330,9 +330,9 @@ curl -sI https://kaibang.net/ | grep -i cache-control         # max-age=600（Gi
 
 - ✅ **闭源 → 开源替代**：`data/alternatives.js` 给出 54 个闭源条目的开源替代建议（人工整理，替代目标均校验存在于数据中）。首页闭源卡片显示"开源替代 · XXX ↗"芯片、详情弹窗显示建议条；静态工具页同样生成替代链接（构建脚本读取映射写入 HTML）。均为站内链接，可点击直达替代品档案。
 - ✅ **收藏 / 对比**：纯前端、localStorage 持久化（`osc-fav-v1` / `osc-compare-v1`），不上传不追踪。卡片上有 ♡ 收藏与 ⚖ 对比按钮；"♡ 收藏"筛选可只看收藏；对比最多 4 个，面板按分类/语言/许可证/星标/替代/简介逐行对比。
-- ✅ **PWA 离线**：构建脚本生成 `sw.js`（Service Worker），预缓存首页 + 21 个带指纹的核心资源（版本哈希随资源变化自动更新）。网络优先渲染页面、失败回落缓存首页；静态资源缓存优先。`netlify.toml` 给 `/sw.js` 加了 `max-age=0, must-revalidate` 确保能检查更新。manifest 已完整（standalone / 图标 / start_url）。
+- ✅ **PWA 离线**：构建脚本生成 `sw.js`（Service Worker），预缓存首页 + 21 个带指纹的核心资源（版本哈希随资源变化自动更新）。网络优先渲染页面、失败回落缓存首页；静态资源缓存优先。`旧托管平台遗留.toml` 给 `/sw.js` 加了 `max-age=0, must-revalidate` 确保能检查更新。manifest 已完整（standalone / 图标 / start_url）。
 - 验证：ego-browser 实测——Figma 卡片/弹窗显示 Penpot 替代；收藏后筛选正确（localStorage 持久化）；对比面板 6 行表格正常；SW 注册并控制页面、离线刷新仍渲染 48 卡片；原有搜索/排序/热榜/分类页/指南页无回归；W3C 0 error 0 warning，check-build 20 处指纹一致。
-- 注意：替代建议是主观整理，不一定一一对应，界面已标注；PWA 离线在 Netlify HTTPS 域名下生效（本地 127.0.0.1 也已验证）。
+- 注意：替代建议是主观整理，不一定一一对应，界面已标注；PWA 离线在 托管平台 HTTPS 域名下生效（本地 127.0.0.1 也已验证）。
 ---
 
 ## 十二、数据清洗 + 扩充到 448（2026-11-18）
@@ -378,7 +378,7 @@ curl -sI https://kaibang.net/ | grep -i cache-control         # max-age=600（Gi
 
 **数据扩容与编号规则**：`data/tools-data.js` 的 NICHE 尾部追加 53 条，447 → **500**（DATA 221 / NICHE 279）。编号 001–500 一次性冻结：后续**不再追加新编号**，替换工具 = 同编号原地改条目；新条目一律追加在 NICHE 尾部才不会移动老编号。8 类分布：dev 101 / ai 75 / design 48 / sys 54 / host 51 / net 56 / prod 69 / media 46。53 条新条目的 `github.com/<slug>` 均逐个 HTML 核验存在；据此把 `lobehub/lobe-chat` 改规范为 `lobehub/lobehub`、`prisma/prisma` 改 `prisma/orm`，并替换两个失效仓库。
 
-**实时热榜时间窗口**：新增「天 / 周 / 月」切换，`?range=day|week|month`（1 天 / 200★、7 天 / 500★、30 天 / 1500★），默认 `month`，选择记在 localStorage `osc-trend-range`。前端 `assets/app.js` 的 `TREND_RANGES` 与 `netlify/functions/trending.mjs` 的 `RANGES` 逐字一致，缓存键按 range 分裂；Chrome 实测三档切换与计数正确。
+**实时热榜时间窗口**：新增「天 / 周 / 月」切换，`?range=day|week|month`（1 天 / 200★、7 天 / 500★、30 天 / 1500★），默认 `month`，选择记在 localStorage `osc-trend-range`。前端 `assets/app.js` 的 `TREND_RANGES` 与 `旧托管平台遗留/functions/trending.mjs` 的 `RANGES` 逐字一致，缓存键按 range 分裂；Chrome 实测三档切换与计数正确。
 
 **已执行的 5 项决策**：
 

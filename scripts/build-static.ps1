@@ -387,7 +387,7 @@ span.cat-ico{display:inline-flex;align-items:center;justify-content:center;font-
 .search404 button{font:inherit;font-size:14px;padding:10px 18px;border:1px solid var(--ink);border-radius:0 var(--r-card) var(--r-card) 0;background:var(--ink);color:var(--paper);cursor:pointer}
 .search404 button:hover{background:var(--accent);border-color:var(--accent)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* 历史兜底：隐藏旧 Netlify 时代注入的 HUD 浮层残留（Netlify 已失效，规则保留防历史缓存页复现） */
+/* 历史兜底：隐藏历史托管时代注入的 HUD 浮层残留 */
 #nl-badge-frame{display:none!important;position:static!important;width:0!important;height:0!important;pointer-events:none!important}
 @media(max-width:640px){.wrap{padding:0 16px}.top .wrap{padding:8px 16px}article{padding:22px 18px 26px}.related,.idx-list{grid-template-columns:1fr}.brand{font-size:13px}.brand .mark{width:20px;height:20px}}
 /* 手机统一：与首页同为「品牌 + 动作 / 导航」两行，不再叠一条站点页面条 */
@@ -1313,7 +1313,7 @@ WriteUtf8 (Join-Path $root 'robots.txt') $robots
 # ---------- _redirects（旧域名 / 旧 slug 301） ----------
 $rd=New-Object System.Collections.Generic.List[string]
 $rd.Add('# 本文件由 scripts/build-static.ps1 生成，请勿直接手改。')
-$rd.Add('# 旧域名 → 新域名 301 兜底（Netlify 旧域名重定向已随其失效移除，2026-12-26）')
+$rd.Add('# 旧域名 → 新域名 301 兜底')
 $rd.Add('')
 $rd.Add('# 指南目录 pretty URL → index.html（本地静态服务器不自动映射目录）')
 $rd.Add('/guides/  /guides/index.html  200')
@@ -1425,7 +1425,7 @@ foreach($f in $htmlFiles){
 $scriptSrc="script-src 'self'"
 foreach($b in $scriptHashes){ $scriptSrc+=" 'sha256-$b'" }
 $csp="default-src 'self'; $scriptSrc; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://api.kaibang.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
-# CSP 响应头载体：_headers（Cloudflare Pages 原生支持；Netlify 已失效，2026-12-26 起 netlify.toml 移除）
+# CSP 响应头载体：_headers（Cloudflare Pages 原生支持）
 $hdrFile=Join-Path $root '_headers'
 $t=[IO.File]::ReadAllText($hdrFile,[Text.Encoding]::UTF8)
 $cm=[regex]::Match($t,'(?m)^(\s*Content-Security-Policy:\s*).+$')
