@@ -1,5 +1,17 @@
 [
   {
+    "title": "kaibang 热榜周报 | 第 4 期（2026-12-22）",
+    "link": "https://github.com/mayuanqingqbp/kaibang-directory/discussions/6",
+    "description": "热榜重心从「怎么写 agent」挪到「怎么管 agent」：技能库按数量内卷，渗透测试与漏洞扫描同周冒头，自托管老线稳。本期三家 elementalsouls/Claude-BugHunter、fastrepl/anarlog、immich-app/immich，另附主题速览与站内精选；星标档案逐条回查 api.github.com。全文见 Discussion，投稿走 kaibang-directory issue。",
+    "pubDate": "2026-12-22T10:30:00+08:00"
+  },
+  {
+    "title": "kaibang 热榜周报 | 第 3 期（2026-12-15）",
+    "link": "https://github.com/mayuanqingqbp/kaibang-directory/discussions/5",
+    "description": "热榜围着 agent 转：一条线是把 coding agent 拉到手机和远端遥控，另一条线是 agent 随身装备——技能包、插件规范、上下文管理，官方与第三方同周在推。本期三家 pingdotgg/t3code、mvanhorn/last30days-skill、mksglu/context-mode，另附主题速览与站内精选。全文见 Discussion，投稿走 kaibang-directory issue。",
+    "pubDate": "2026-12-15T10:30:00+08:00"
+  },
+  {
     "title": "kaibang 热榜周报 | 第 2 期（2026-12-08）",
     "link": "https://github.com/mayuanqingqbp/kaibang-directory/discussions/2",
     "description": "41 条上榜仓库里 19 条是 agent skills 与插件规范，7 条是把大模型拉回本机的推理引擎。本期三家 anthropics/skills、pingdotgg/t3code、Niko1221/Strata，另附主题速览与站内精选；人工剔除 3 条并写明判据。全文见 Discussion，投稿走 kaibang-directory issue。",
@@ -8,7 +20,7 @@
   {
     "title": "kaibang 热榜周报 | 第 1 期（2026-12-01）",
     "link": "https://github.com/mayuanqingqbp/kaibang-directory/discussions/1",
-    "description": "本周新仓库集中在 AI agent 工具链与本地运行时：游戏 agent 接进 Unity/Unreal、Rust 渐进式迁移、更小的容器 runtime。本期三家 + 主题速览 + 站内精选；人工剔除 19 条模板农场与挂名号。全文见 Discussion，投稿走 kaibang-directory issue。",
+    "description": "本周新仓库集中在 AI agent 工具链与本地运行：游戏 agent 接入 Unity/Unreal、Rust 渐进式迁移、更小的容器 runtime。本期三家 + 主题速览 + 站内精选；人工剔除 19 条模板农场与挂名号。全文见 Discussion，投稿走 kaibang-directory issue。",
     "pubDate": "2026-12-01T10:30:00+08:00"
   }
 ]

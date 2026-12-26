@@ -6,10 +6,26 @@
     <atom:link href="https://kaibang.net/feed.xml" rel="self" type="application/rss+xml"/>
     <description>500 个人工精选的开源/免费工具，按 8 大类整理，每个工具都有独立介绍页。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 04:25:23 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 06:04:58 GMT</lastBuildDate>
     <pubDate>Wed, 02 Dec 2026 08:21:38 GMT</pubDate>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <generator>kaibang gen-feed.mjs</generator>
+    <item>
+      <title>kaibang 热榜周报 | 第 4 期（2026-12-22）</title>
+      <link>https://github.com/mayuanqingqbp/kaibang-directory/discussions/6</link>
+      <guid isPermaLink="true">https://github.com/mayuanqingqbp/kaibang-directory/discussions/6</guid>
+      <category>周报</category>
+      <description>热榜重心从「怎么写 agent」挪到「怎么管 agent」：技能库按数量内卷，渗透测试与漏洞扫描同周冒头，自托管老线稳。本期三家 elementalsouls/Claude-BugHunter、fastrepl/anarlog、immich-app/immich，另附主题速览与站内精选；星标档案逐条回查 api.github.com。全文见 Discussion，投稿走 kaibang-directory issue。</description>
+      <pubDate>Tue, 22 Dec 2026 02:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>kaibang 热榜周报 | 第 3 期（2026-12-15）</title>
+      <link>https://github.com/mayuanqingqbp/kaibang-directory/discussions/5</link>
+      <guid isPermaLink="true">https://github.com/mayuanqingqbp/kaibang-directory/discussions/5</guid>
+      <category>周报</category>
+      <description>热榜围着 agent 转：一条线是把 coding agent 拉到手机和远端遥控，另一条线是 agent 随身装备——技能包、插件规范、上下文管理，官方与第三方同周在推。本期三家 pingdotgg/t3code、mvanhorn/last30days-skill、mksglu/context-mode，另附主题速览与站内精选。全文见 Discussion，投稿走 kaibang-directory issue。</description>
+      <pubDate>Tue, 15 Dec 2026 02:30:00 GMT</pubDate>
+    </item>
     <item>
       <title>kaibang 热榜周报 | 第 2 期（2026-12-08）</title>
       <link>https://github.com/mayuanqingqbp/kaibang-directory/discussions/2</link>
@@ -23,7 +39,7 @@
       <link>https://github.com/mayuanqingqbp/kaibang-directory/discussions/1</link>
       <guid isPermaLink="true">https://github.com/mayuanqingqbp/kaibang-directory/discussions/1</guid>
       <category>周报</category>
-      <description>本周新仓库集中在 AI agent 工具链与本地运行时：游戏 agent 接进 Unity/Unreal、Rust 渐进式迁移、更小的容器 runtime。本期三家 + 主题速览 + 站内精选；人工剔除 19 条模板农场与挂名号。全文见 Discussion，投稿走 kaibang-directory issue。</description>
+      <description>本周新仓库集中在 AI agent 工具链与本地运行：游戏 agent 接入 Unity/Unreal、Rust 渐进式迁移、更小的容器 runtime。本期三家 + 主题速览 + 站内精选；人工剔除 19 条模板农场与挂名号。全文见 Discussion，投稿走 kaibang-directory issue。</description>
       <pubDate>Tue, 01 Dec 2026 02:30:00 GMT</pubDate>
     </item>
     <item>
