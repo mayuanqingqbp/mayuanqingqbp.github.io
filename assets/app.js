@@ -894,7 +894,10 @@ function syncOverviewHeight(){
   const box=document.getElementById('catCards');if(!box)return;
   let h=grid.hidden?0:Math.round((grid.querySelector('.card')||{getBoundingClientRect:()=>({height:0})}).getBoundingClientRect().height);
   if(!h)h=ovCardH;
-  if(h){ovCardH=h;box.style.setProperty('--ov-card-h',h+'px');}
+  if(h){ovCardH=h;/* CSP style-src 'self' 拦行内 setProperty（控制台告警，功能有兜底但总览卡高度对不齐）：改注入 <style> 标签，不受 style-src 约束 */
+    var st=document.getElementById('ovCardHStyle');
+    if(!st){st=document.createElement('style');st.id='ovCardHStyle';document.head.appendChild(st);}
+    st.textContent=':root{--ov-card-h:'+h+'px}';}
 }
 let ovResizeTimer=0;
 window.addEventListener('resize',()=>{clearTimeout(ovResizeTimer);ovResizeTimer=setTimeout(syncOverviewHeight,180);},{passive:true});
