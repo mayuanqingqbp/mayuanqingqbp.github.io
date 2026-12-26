@@ -1,0 +1,78 @@
+name: Deploy static site to Cloudflare Pages
+
+# 12-26 起主站托管 = Cloudflare Pages（项目 kaibang），GitHub 仓库只作内容源。
+# build-static.yml 提交生成物时带 [skip ci]，CF 侧不会自动触发，故用本 workflow：
+# ① push 到 main 且站点文件有变化时部署；② trending bot 的 [skip ci] 提交靠每日定时兜底刷新。
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 每天 06:23 UTC 兜底部署一次，跟住 trending bot 的快照提交（每 4 小时一次）
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: cf-pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect deploy-worthy changes
+        id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "push" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          CHANGED=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- \
+            '*.html' '*.js' '*.css' '*.json' '*.xml' '*.webp' '*.avif' '*.woff2' \
+            ':!.github/**' ':!scripts/**' ':!netlify/**' ':!templates/**' ':!docs/**' ':!qa/**')
+          if [ -n "$CHANGED" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.changes.outputs.deploy == 'true'
+        with:
+          ref: main
+          path: site
+
+      - name: Sync site to cf-pages (exclude dev-only files)
+        if: steps.changes.outputs.deploy == 'true'
+        run: |
+          rsync -a --delete \
+            --exclude '.git' --exclude '.github' \
+            --exclude 'scripts' --exclude 'templates' --exclude 'docs' \
+            --exclude 'netlify' --exclude 'qa' --exclude '.superpowers' \
+            --exclude '.taste-skill' \
+            --exclude 'CNAME' --exclude 'netlify.toml' --exclude '.nojekyll' \
+            --exclude 'og-cover.png' --exclude '.gitattributes' --exclude '.gitignore' \
+            site/ cf-pages/
+          # indexnow-key.txt 与 Bing 站点验证文件必须部署（勿排除）
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.changes.outputs.deploy == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy cf-pages --project-name=kaibang --branch=main
