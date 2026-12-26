@@ -971,7 +971,11 @@ window.addEventListener('hashchange',()=>{
 
 // 搜索防抖：输入时不整页重排，停手 160ms 后过滤
 let qTimer=null;
+let qComposing=false;
+qEl.addEventListener('compositionstart',()=>{qComposing=true;});
+qEl.addEventListener('compositionend',e=>{qComposing=false;clearTimeout(qTimer);const v=e.target.value;qTimer=setTimeout(()=>{state.q=v;state.limit=pageSize();render();},160);});
 qEl.addEventListener('input',e=>{
+  if(qComposing)return;
   clearTimeout(qTimer);
   const v=e.target.value;
   qTimer=setTimeout(()=>{state.q=v;state.limit=pageSize();render();},160);

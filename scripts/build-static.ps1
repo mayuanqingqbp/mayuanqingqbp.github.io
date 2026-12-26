@@ -673,7 +673,7 @@ foreach($d in $all){
 <meta property="og:url" content="$(Esc $canon)">
 <meta property="og:title" content="$(Esc $title)">
 <meta property="og:description" content="$(Esc $metaDesc)">
-<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta property="og:image" content="https://kaibang.net/og-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EDEFE9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101511" media="(prefers-color-scheme: dark)">
@@ -805,7 +805,7 @@ foreach($cSlug in $ALT_PAGES.Keys){
 <meta property="og:url" content="$(Esc $canon)">
 <meta property="og:title" content="$(Esc $title)">
 <meta property="og:description" content="$(Esc $metaDesc)">
-<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta property="og:image" content="https://kaibang.net/og-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EDEFE9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101511" media="(prefers-color-scheme: dark)">
@@ -890,7 +890,7 @@ $hub=@"
 <meta property="og:url" content="$(Esc $hubCanon)">
 <meta property="og:title" content="开源替代对照总表 · $($ALT.Count) 组闭源到开源映射">
 <meta property="og:description" content="$(Esc $hubDesc)">
-<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta property="og:image" content="https://kaibang.net/og-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EDEFE9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101511" media="(prefers-color-scheme: dark)">
@@ -951,7 +951,7 @@ $allHtml=@"
 <meta property="og:url" content="https://kaibang.net/all-tools.html">
 <meta property="og:title" content="全部开源工具索引 · $($all.Count) 个精选">
 <meta property="og:description" content="$(Esc $allDesc)">
-<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta property="og:image" content="https://kaibang.net/og-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">$(J $itemList)</script>
 </head>
@@ -1034,7 +1034,7 @@ foreach($k in $CAT_ORDER){
 <meta property="og:url" content="$(Esc $canon)">
 <meta property="og:title" content="$(Esc $title)">
 <meta property="og:description" content="$(Esc $metaDesc)">
-<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta property="og:image" content="https://kaibang.net/og-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">$(J $ld)</script>
 <script type="application/ld+json">$(J $crumb)</script>
@@ -1109,7 +1109,7 @@ foreach($a in $articles){
 <meta property="og:url" content="$(Esc $canon)">
 <meta property="og:title" content="$(Esc $gTitle) · 指南">
 <meta property="og:description" content="$(Esc $metaDesc)">
-<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta property="og:image" content="https://kaibang.net/og-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">$(J $ld)</script>
 <script type="application/ld+json">$(J $crumb)</script>
@@ -1165,7 +1165,7 @@ $gindex=@"
 <meta property="og:url" content="https://kaibang.net/guides/">
 <meta property="og:title" content="使用与选型指南 · $($articles.Count) 篇 | GitHub 开源软件精选热榜">
 <meta property="og:description" content="$gIndexDesc">
-<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta property="og:image" content="https://kaibang.net/og-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">$(J $gIndexLd)</script>
 <script type="application/ld+json">$(J $gIndexCrumb)</script>
@@ -1230,7 +1230,7 @@ $notFound=@"
 <meta property="og:site_name" content="GitHub 开源软件精选热榜">
 <meta property="og:title" content="页面不存在 · GitHub 开源软件精选热榜">
 <meta property="og:description" content="链接失效或工具已下架；可站内搜索，或按分类浏览 500 个人工精选的开源软件。">
-<meta property="og:image" content="https://kaibang.net/og-cover.png">
+<meta property="og:image" content="https://kaibang.net/og-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kaibang.net/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -1285,7 +1285,6 @@ WriteUtf8 (Join-Path $root 'manifest.webmanifest') $manifest
 $robots=@"
 User-agent: *
 Allow: /
-Disallow: /api/
 
 Sitemap: https://kaibang.net/sitemap.xml
 "@
