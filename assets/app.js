@@ -13,6 +13,38 @@ CATS = {
   media:  { label:"媒体与娱乐", icon:"🎬", desc:"播放器、音乐软件、播客、家庭影音…" },
   host:   { label:"自托管/NAS", icon:"🗄️", desc:"网盘、RSS阅读器、Docker面板…" }
 };
+/* 首屏数据拆分（2026-12-26 体检修复）：精选 DATA 随首页加载（tools-curated.js）；
+   小众 NICHE 与 TAGS 在 tools-niche.js（var 声明挂 window），首屏渲染后由 ensureNiche
+   动态加载，到位后合并进占位数组并把派生结构补齐、补渲染。
+   首屏 JS 数据量从 ~404KB 降到 ~250KB。加载失败不阻塞：精选数据已够首屏用。 */
+const NICHE=[];
+let nicheLoaded=false;
+let nichePending=null;   // 加载互斥：深链回退与 DOMContentLoaded 可能先后各调一次，只许插一个 script
+function ensureNiche(cb){
+  if(nicheLoaded){ if(cb)cb(); return; }
+  if(nichePending){ nichePending.cbs.push(cb); return; }
+  var ref=document.querySelector('script[src*="tools-curated"]');
+  var url=ref?ref.src.replace('tools-curated','tools-niche'):'/data/tools-niche.js';
+  nichePending={cbs:cb?[cb]:[]};
+  var s=document.createElement('script');
+  s.src=url;
+  s.onload=function(){
+    var raw=window.NICHE_DATA;
+    if(raw&&raw.length&&nicheLoaded===false){ NICHE.push.apply(NICHE,raw); nicheLoaded=true; }
+    try{
+      /* 派生结构与下方 SLUGS/REPO2SLUG/NAME_TO_SLUG 的循环口径保持一致 */
+      NICHE.forEach((d,i)=>{d._i=i;d._niche=true;});
+      NICHE.forEach(d=>{let s=slugify(d.name),base=s,n=2;while(SLUGS.has(s)){s=base+'-'+n++;}SLUGS.add(s);d._slug=s;});
+      NICHE.forEach(d=>{if(d.repo)REPO2SLUG[String(d.repo).toLowerCase()]=d._slug;});
+      NICHE.forEach(d=>{NAME_TO_SLUG[d.name]=d._slug;});
+      NICHE.forEach(d=>{if(d.repo&&!d.live){const v=starOf(d);if(v!=null){if(v>=100)d.stars=v;else delete d.stars;}}});
+    }catch(e){}
+    var cbs=nichePending?nichePending.cbs:[];nichePending=null;
+    cbs.forEach(f=>{try{f();}catch(e){}});
+  };
+  s.onerror=function(){ var cbs=nichePending?nichePending.cbs:[];nichePending=null; cbs.forEach(f=>{try{f();}catch(e){}}); /* 加载失败不阻塞首屏 */ };
+  document.head.appendChild(s);
+}
 /* 语言色标改由 CSS 类 .swatch--* 提供（自查 P2-16：原 LANG_COLOR 常量已无引用，删除） */
 /* 工具数据已拆到 /data/tools-data.js（独立缓存；?v= 指纹由 build-static.ps1 维护） */
 const TAG_GROUPS=[
@@ -28,7 +60,9 @@ const LIC_TEST={
   "Apache 2.0":l=>/Apache-2\.0/.test(l||''),
 };
 /* 标签映射：正常按 repo 查；清掉失效 repo 的条目用 name:xxx 兜底 */
-function tagList(d){return TAGS[d.repo]||TAGS['name:'+d.name]||[];}
+/* 小众池占位见文件头部 const NICHE=[]（ensureNiche 加载后原位合并）；
+   TAGS 同样在 tools-niche.js（var 声明挂 window.TAGS），加载前 tagList 返回空数组。 */
+function tagList(d){var T=window.TAGS;return T?(T[d.repo]||T['name:'+d.name]||[]):[];}
 function passTags(d){
   const sel=state.tags,t=tagList(d);
   if(sel.plat.length&&!sel.plat.some(p=>t.includes(p)))return false;
@@ -36,7 +70,6 @@ function passTags(d){
   if(sel.lic.length&&!sel.lic.some(l=>LIC_TEST[l](d.lic)))return false;
   return true;
 }
-NICHE.forEach((d,i)=>{d._i=i;d._niche=true;});
 
 /* 精选条目的星标数：来自构建期抓取的 data/stars.js 快照（full_name → stars）。
    闭源条目没有 repo、无星标，排序时按 0 处理排在末尾。STARS 未加载时全部降级为 0。 */
@@ -205,6 +238,8 @@ const refreshEl=document.getElementById('refresh');
 const tagRowEl=document.getElementById('tagRow');
 const trRangeEl=document.getElementById('trRange');
 
+/* 搜索防抖定时器：activateTab 的 keepQuery 分支会引用，声明提前到这里避免 TDZ */
+let qTimer=null;
 const state={tab:'curated',cat:'all',q:'',lang:'all',minStars:0,sort:'default',trending:null,limit:0,favOnly:false,platOpen:false,trendRange:savedTrendRange(),tags:{plat:[],feat:[],lic:[]}};
 // 用户在热榜里手动选过「按星标」才按星标排；否则按趋势榜的窗口内涨星排（与榜单序号一致）
 let trendSortManual=false;
@@ -838,7 +873,7 @@ function renderOverview(){
     }).join('');
     const names=top.map(d=>esc(d.name)).join(' · ');
     const tagCount={};
-    pool.forEach(d=>{(TAGS[d.repo]||TAGS['name:'+d.name]||[]).forEach(t=>{tagCount[t]=(tagCount[t]||0)+1;});});
+    pool.forEach(d=>{(tagList(d)||[]).forEach(t=>{tagCount[t]=(tagCount[t]||0)+1;});});
     const topTags=Object.keys(tagCount).sort((a,b)=>tagCount[b]-tagCount[a]).slice(0,3)
       .map(t=>'<span class="tag">'+esc(t)+'</span>').join('');
     const totalLabel=totalStars>=1e6?(totalStars/1e6).toFixed(1)+'M':(totalStars>=1000?(totalStars/1000).toFixed(1)+'k':String(totalStars));
@@ -879,31 +914,39 @@ document.getElementById('catCards').addEventListener('click',e=>{
 const randomBtn=document.getElementById('randomBtn');
 if(randomBtn)randomBtn.addEventListener('click',function(){
   const useNiche=Math.random()<0.5;
-  const pool=useNiche?NICHE:DATA;
-  activateTab(useNiche?'niche':'curated',{silent:true});
+  let pool=useNiche?NICHE:DATA;
+  if(!pool.length)pool=DATA; // niche 未加载时池为空，兜底用精选
+  activateTab((useNiche&&pool.length)?'niche':'curated',{silent:true});
   openDetail(Math.floor(Math.random()*pool.length),{opener:randomBtn});
 });
 
 // 首屏焦点横幅 —— Store 式轮播，手动切换（不自动播放，尊重 reduced-motion 与键盘焦点）
 (function initFocus(){
   const root=document.getElementById('focus');if(!root)return;
-  const all=DATA.concat(NICHE);
-  const items=['VS Code','Ollama','Blender','Immich','n8n'].map(n=>all.find(d=>d.name===n)).filter(Boolean);
   const elName=document.getElementById('focusName'),elDesc=document.getElementById('focusDesc'),
         elMeta=document.getElementById('focusMeta'),elCta=document.getElementById('focusCta'),
         elTile=document.getElementById('focusTile'),elNo=document.getElementById('focusNo'),
         elPos=document.getElementById('focusPos'),elDots=document.getElementById('focusDots');
-  if(!items.length||!elName||!elDots){root.hidden=true;return;}
-  let cur=0;
-  items.forEach((_,i)=>{
-    const b=document.createElement('button');
-    b.type='button';b.setAttribute('aria-label','标本 '+(i+1)+'：'+(items[i].name||''));
-    b.setAttribute('aria-pressed',i===0?'true':'false');
-    elDots.appendChild(b);
-  });
-  const dots=[...elDots.children];
+  if(!elName||!elDots){root.hidden=true;return;}
+  let all=[],items=[],dots=[],cur=0;
+  function build(){ // 首屏精选先建；niche 数据到位后 ensureNiche 回调里重建（补齐标本与圆点）
+    all=DATA.concat(NICHE);
+    items=['VS Code','Ollama','Blender','Immich','n8n'].map(n=>all.find(d=>d.name===n)).filter(Boolean);
+    if(!items.length){root.hidden=true;return;}
+    root.hidden=false;
+    cur=Math.min(cur,items.length-1);
+    elDots.innerHTML='';
+    items.forEach((_,i)=>{
+      const b=document.createElement('button');
+      b.type='button';b.setAttribute('aria-label','标本 '+(i+1)+'：'+(items[i].name||''));
+      b.setAttribute('aria-pressed',i===cur?'true':'false');
+      elDots.appendChild(b);
+    });
+    dots=[...elDots.children];
+  }
   function render(){
     const d=items[cur];
+    if(!d)return;
     root.dataset.cat=d.cat||'dev';
     elName.textContent=d.name;
     elDesc.textContent=d.desc||'';
@@ -926,7 +969,8 @@ if(randomBtn)randomBtn.addEventListener('click',function(){
   elDots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(dots.indexOf(b));});
   // 翻页箭头按钮已撤下（首屏动作只留两个），改用圆点 + 左右方向键翻页
   elDots.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}});
-  render();
+  build();render();
+  window.__kbRebuildFocus=build; // niche 到位后由 DOMContentLoaded 回调调用
 })();
 
 // 指南内链 —— 点芯片直接打开对应编号标本卡的详情弹窗
@@ -962,6 +1006,8 @@ function openFromHash(){
   if(ci>-1){activateTab('curated',{silent:true});openDetail(ci,{fromHash:true});return true;}
   const ni=NICHE.findIndex(d=>toolSlug(d)===slug);
   if(ni>-1){activateTab('niche',{silent:true});openDetail(ni,{fromHash:true});return true;}
+  // niche 尚未加载时深链可能只是没到，加载完再试一次
+  if(!nicheLoaded){ensureNiche(()=>{openFromHash();});}
   return false;
 }
 window.addEventListener('hashchange',()=>{
@@ -969,8 +1015,7 @@ window.addEventListener('hashchange',()=>{
   if(!openFromHash())closeDetail({keepHash:true});
 });
 
-// 搜索防抖：输入时不整页重排，停手 160ms 后过滤
-let qTimer=null;
+// 搜索防抖：输入时不整页重排，停手 160ms 后过滤（qTimer 声明已提前到 state 附近）
 let qComposing=false;
 qEl.addEventListener('compositionstart',()=>{qComposing=true;});
 qEl.addEventListener('compositionend',e=>{qComposing=false;clearTimeout(qTimer);const v=e.target.value;qTimer=setTimeout(()=>{state.q=v;state.limit=pageSize();render();},160);});
@@ -1152,6 +1197,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   try{ uq=(new URLSearchParams(location.search).get('q')||'').trim(); }catch(e){}
   if(uq){ state.q=uq; qEl.value=uq; }
   render();
+  // 首屏拆分：精选已渲染，异步补齐小众池（TAGS/NICHE），到位后补渲染。
+  // 弹窗打开时不打断用户，等关闭弹窗后再补。
+  ensureNiche(()=>{
+    const merge=()=>{ buildPills();buildLangOptions();buildTagRow();renderOverview();render(); if(window.__kbRebuildFocus)window.__kbRebuildFocus(); };
+    if(overlay&&overlay.classList.contains('open')){
+      overlay.addEventListener('transitionend',function h(){overlay.removeEventListener('transitionend',h);merge();});
+    }else{ merge(); }
+  });
 });
 
 

@@ -67,7 +67,7 @@ else{
 $indexFile=Join-Path $root 'index.html'
 $html=[IO.File]::ReadAllText($indexFile,[Text.Encoding]::UTF8)
 $assetMap=[ordered]@{
-  '/data/tools-data.js'                   = 'data\tools-data.js'
+  '/data/tools-curated.js'                = 'data\tools-curated.js'
   '/data/stars.js'                        = 'data\stars.js'
   '/data/alternatives.js'                 = 'data\alternatives.js'
   '/data/pinyin.js'                       = 'data\pinyin.js'
@@ -102,6 +102,18 @@ foreach($url in $assetMap.Keys){
   }
 }
 if($stampOk){ "指纹: $stampOk 处引用与文件内容一致" }
+
+# ---------- 2a. 首屏拆分：tools-niche.js 由 app.js 动态加载（不进 index.html 静态引用） ----------
+$nicheFile=Join-Path $root 'data\tools-niche.js'
+$appJs=[IO.File]::ReadAllText((Join-Path $root 'assets\app.js'),[Text.Encoding]::UTF8)
+if(-not (Test-Path -LiteralPath $nicheFile)){ $fail.Add('data/tools-niche.js 不存在（重跑 build-static.ps1）') }
+if($appJs -notmatch "tools-curated','tools-niche"){ $fail.Add('app.js 里没有 tools-curated→tools-niche 的动态加载逻辑') }
+if($appJs -notmatch 'window\.NICHE'){ $fail.Add('app.js 没有从 window.NICHE 合并小众池') }
+if(Test-Path -LiteralPath $nicheFile){
+  $nb=[IO.File]::ReadAllText($nicheFile,[Text.Encoding]::UTF8)
+  if($nb -notmatch 'var\s+TAGS\s*=\{'){ $fail.Add('tools-niche.js 开头不是 var TAGS={（build 期 const→var 转换失效）') }
+  if($nb -notmatch 'var\s+NICHE_DATA\s*='){ $fail.Add('tools-niche.js 里没有 var NICHE_DATA=（与 app.js const NICHE 撞名会导致整个脚本被丢弃）') }
+}
 
 # ---------- 2b. 生成页里的 ?v= 指纹 ----------
 # 页头收款码那类引用在 build-static.ps1 的页模板里，首页查不到它们；图片一换、

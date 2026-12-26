@@ -6,12 +6,31 @@ $root=Split-Path -Parent $PSScriptRoot
 $index=Join-Path $root 'data\tools-data.js'
 $c=Get-Content -LiteralPath $index -Raw -Encoding UTF8
 
+# ---------- 首屏数据拆分（2026-12-26 体检修复）----------
+# 源文件 data/tools-data.js 保持不变（13 个脚本仍读它）；构建时把 DATA（精选 221 条）
+# 拆到 data/tools-curated.js，其余（TAGS + NICHE）拆到 data/tools-niche.js。
+# 首页只加载这两个小文件：首屏 JS 数据从 ~404KB 降到 ~250KB（-38%）。
+# 拆分是幂等文本操作：条目边界、注释、顺序全部原样保留。
 $dStart=$c.IndexOf('const DATA =')
 $nStart=$c.IndexOf('const NICHE =')
 $tStart=$c.IndexOf('const TAGS=')
 if($dStart -lt 0 -or $nStart -lt 0 -or $tStart -lt 0){throw 'data markers not found'}
 $dText=$c.Substring($dStart,$nStart-$dStart)
 $nText=$c.Substring($nStart,$tStart-$nStart)
+$tagsText=$c.Substring($tStart)
+$preText=$c.Substring(0,$dStart)   # 文件头注释 + DATA.forEach 索引赋值（引用 DATA，必须留在 curated 文件）
+$enc2=New-Object System.Text.UTF8Encoding($false)
+# niche 文件：TAGS / NICHE 声明从 const 改为 var。
+# 原因：动态插入的 script 里 const 声明进全局词法环境，app.js 在加载完成前无法安全探测；
+# var 声明挂到 window（加载前读取为 undefined，typeof 也不抛错），app.js 加载完成后
+# 把 window.NICHE / window.TAGS 合并进自己的占位结构。
+$nicheBody=$tagsText+"`r`n"+$nText
+$nicheBody=[regex]::Replace($nicheBody,'const\s+TAGS\s*=', 'var TAGS=')
+# NICHE 声明改名为 NICHE_DATA：app.js 顶层已有同名 const 占位数组，
+# 经典脚本里 var NICHE 与已存在的 const NICHE 同作用域撞名会抛 SyntaxError、整个文件被丢弃。
+$nicheBody=[regex]::Replace($nicheBody,'const\s+NICHE\s*=', 'var NICHE_DATA =')
+[IO.File]::WriteAllText((Join-Path $root 'data\tools-curated.js'), $preText+$dText, $enc2)
+[IO.File]::WriteAllText((Join-Path $root 'data\tools-niche.js'), $nicheBody, $enc2)
 
 function ParseBlocks([string]$text,[string]$pool){
   $ms=[regex]::Matches($text,'\{\s*name:"([^"]+)"')
@@ -494,6 +513,7 @@ function Get-ContentDate([string]$rel){
   }
   return (Get-Item (Join-Path $root $rel)).LastWriteTimeUtc.ToString('yyyy-MM-dd')
 }
+# 拆分文件是构建产物（git 不跟踪，mtime 不可靠），内容日期口径仍取源文件 data/tools-data.js
 $dataDate=Get-ContentDate 'data/tools-data.js'
 $altDate=Get-ContentDate 'data/alternatives.js'
 $indexDate=Get-ContentDate 'index.html'
@@ -1327,7 +1347,8 @@ if(Test-Path $indexFile){
   }
 
   $assetMap=[ordered]@{
-    '/data/tools-data.js'                   = 'data\tools-data.js'
+    '/data/tools-curated.js'                = 'data\tools-curated.js'
+    '/data/tools-niche.js'                  = 'data\tools-niche.js'
     '/data/stars.js'                        = 'data\stars.js'
     '/data/alternatives.js'                 = 'data\alternatives.js'
     '/data/pinyin.js'                       = 'data\pinyin.js'
