@@ -1,5 +1,5 @@
 // Baseline/after measurement harness for kaibang.net upgrade.
-// Serves a static dir with Netlify-style `_headers` simulation, drives headless Chromium,
+// Serves a static dir with `_headers` simulation, drives headless Chromium,
 // and writes CLS / LCP / longtask / structure metrics to a JSON file.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -44,7 +44,7 @@ const MIME = {
   '.xml':'application/xml; charset=utf-8', '.map':'application/json', '.gif':'image/gif'
 };
 
-// ---- Netlify `_headers` (subset: path blocks with `Name: value` lines, `/*` splat) ----
+// ---- `_headers` (subset: path blocks with `Name: value` lines, `/*` splat) ----
 function loadHeaders(dir) {
   const f = path.join(dir, '_headers');
   if (!fs.existsSync(f)) return [];

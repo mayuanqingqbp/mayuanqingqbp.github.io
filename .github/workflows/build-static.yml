@@ -1,7 +1,7 @@
 name: Regenerate static assets
 
 # 数据源或脚本变化时自动重建工具页 / sitemap / 指纹 / CSP，避免忘记手跑。
-# Netlify 保持空构建命令、发布目录为仓库根；本工作流把生成物提交回仓库，触发部署。
+# 本工作流把生成物提交回仓库，触发 Cloudflare Pages 部署（Netlify 已失效，2026-12-26 清理）。
 on:
   push:
     branches: [main, master]
@@ -23,7 +23,6 @@ on:
       - 'scripts/check-build.ps1'
       - 'scripts/gen-feed.mjs'
       - 'scripts/gen-out-map.mjs'
-      - 'netlify.toml'
   workflow_dispatch:
 
 permissions:

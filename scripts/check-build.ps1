@@ -1,4 +1,4 @@
-﻿# 部署前自检：确认 netlify.toml 的 CSP 哈希与 HTML 内联脚本一致、index.html 的资源指纹是最新的。
+﻿# 部署前自检：确认 _headers 的 CSP 哈希与 HTML 内联脚本一致、index.html 的资源指纹是最新的。
 #   powershell -ExecutionPolicy Bypass -File scripts\check-build.ps1
 # 退出码 0 = 全部通过；1 = 有需要重跑 build-static.ps1 的地方。
 $ErrorActionPreference='Stop'
@@ -37,10 +37,10 @@ function Get-InlineScriptHashes([string]$html){
 }
 
 # ---------- 1. CSP 哈希 ----------
-$toml=Join-Path $root 'netlify.toml'
-$tm=[IO.File]::ReadAllText($toml,[Text.Encoding]::UTF8)
-$cm=[regex]::Match($tm,'(?m)^\s*Content-Security-Policy\s*=\s*"([^"]*)"')
-if(-not $cm.Success){ $fail.Add('netlify.toml 里找不到 Content-Security-Policy') }
+$hdrFile=Join-Path $root '_headers'
+$tm=[IO.File]::ReadAllText($hdrFile,[Text.Encoding]::UTF8)
+$cm=[regex]::Match($tm,'(?m)^\s*Content-Security-Policy:\s*(.+)$')
+if(-not $cm.Success){ $fail.Add('_headers 里找不到 Content-Security-Policy') }
 else{
   $cspHashes=[regex]::Matches($cm.Groups[1].Value,"'sha256-([^']+)'") | ForEach-Object { $_.Groups[1].Value }
   $htmlFiles=@((Join-Path $root 'index.html'),(Join-Path $root 'all-tools.html'),(Join-Path $root '404.html'),(Join-Path $root 'sponsor.html'))
@@ -342,9 +342,9 @@ foreach($f in $altPages){
 if($altDateBad.Count){ $fail.Add("开源替代页日期口径不一致，例：$($altDateBad -join '; ')") }
 else { "开源替代对比页: $($altPages.Count) 页 canonical/双链/日期口径一致" }
 
-# ---------- 4. 热榜分类规则：前端与 Netlify 函数必须一致 ----------
+# ---------- 4. 热榜分类规则：前端与 gen-trending.mjs（口径唯一真相源）必须一致 ----------
 $appJs=[IO.File]::ReadAllText((Join-Path $root 'assets\app.js'),[Text.Encoding]::UTF8)
-$fnJs=[IO.File]::ReadAllText((Join-Path $root 'netlify\functions\trending.mjs'),[Text.Encoding]::UTF8)
+$fnJs=[IO.File]::ReadAllText((Join-Path $root 'scripts\gen-trending.mjs'),[Text.Encoding]::UTF8)
 $rx='(?ms)^const CATEGORIZE_RULES=.*?^\];\r?\nfunction categorize.*?^\}'
 $ra=[regex]::Match($appJs,$rx); $rf=[regex]::Match($fnJs,$rx)
 if(-not $ra.Success -or -not $rf.Success){ $fail.Add('热榜分类规则块未找到（app.js / trending.mjs），检查标记是否完整') }
@@ -530,10 +530,10 @@ if(-not (Test-Path $flagJsPath)){
   else { "热榜刷星标记: $flagItems 条快照带 flags/flagged、fork/star 复算一致，$flagTotal 条命中判据" }
 }
 
-# ---------- 5. releases.mjs 的仓库清单须与 REPOS_DL(type=A) 一致 ----------
+# ---------- 5. releases-fn-legacy.mjs 的仓库清单须与 REPOS_DL(type=A) 一致（Netlify 已失效，legacy 函数仅作历史口径参照） ----------
 $rTxt=[IO.File]::ReadAllText((Join-Path $root 'assets\repos.js'),[Text.Encoding]::UTF8)
 $rm=[regex]::Match($rTxt,'const REPOS_DL\s*=\s*(\[.*\])\s*;')
-$fnTxt=[IO.File]::ReadAllText((Join-Path $root 'netlify\functions\releases.mjs'),[Text.Encoding]::UTF8)
+$fnTxt=[IO.File]::ReadAllText((Join-Path $root 'scripts\releases-fn-legacy.mjs'),[Text.Encoding]::UTF8)
 $fm=[regex]::Match($fnTxt,'(?m)^[ \t]*const A_REPOS = \[(.*)\];$')
 if(-not $rm.Success -or -not $fm.Success){ $fail.Add('repos.js / releases.mjs 的 A_REPOS 清单未找到') }
 else{

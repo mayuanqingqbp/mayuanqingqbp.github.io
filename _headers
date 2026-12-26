@@ -1,4 +1,4 @@
-# Cloudflare Pages 响应头（Netlify 兼容格式，CF Pages 原生支持）。
+# Cloudflare Pages 响应头（CF Pages 原生支持 _headers 格式）。
 # 部署链路：本文件在仓库根 → cf-pages 部署目录原样带上（CI rsync 不排除）。
 # ⚠ 改这里 = 改全站响应头。_headers 与 HTML 里的 <meta http-equiv="Content-Security-Policy"> 是叠加关系（取并集），
 #   下面 CSP 与 index.html meta 版指令集完全一致、仅多 frame-ancestors 'none'（meta 语法不支持该指令），勿单独改一边。
@@ -12,7 +12,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://api.kaibang.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://api.kaibang.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate

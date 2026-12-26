@@ -44,7 +44,7 @@ jobs:
           CHANGED=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- \
             '*.html' '*.js' '*.css' '*.json' '*.xml' '*.webp' '*.avif' '*.woff2' \
             '_headers' '_redirects' 'robots.txt' 'manifest.webmanifest' \
-            ':!.github/**' ':!scripts/**' ':!netlify/**' ':!templates/**' ':!docs/**' ':!qa/**')
+            ':!.github/**' ':!scripts/**' ':!templates/**' ':!docs/**' ':!qa/**')
           if [ -n "$CHANGED" ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
@@ -63,9 +63,9 @@ jobs:
           rsync -a --delete \
             --exclude '.git' --exclude '.github' \
             --exclude 'scripts' --exclude 'templates' --exclude 'docs' \
-            --exclude 'netlify' --exclude 'qa' --exclude '.superpowers' \
+            --exclude 'qa' --exclude '.superpowers' \
             --exclude '.taste-skill' \
-            --exclude 'CNAME' --exclude 'netlify.toml' --exclude '.nojekyll' \
+            --exclude 'CNAME' --exclude '.nojekyll' \
             --exclude 'og-cover.png' --exclude '.gitattributes' --exclude '.gitignore' \
             site/ cf-pages/
           # indexnow-key.txt 与 Bing 站点验证文件必须部署（勿排除）

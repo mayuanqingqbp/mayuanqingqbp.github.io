@@ -58,7 +58,7 @@ $report.stars=@{ snapshotEntries=$starMap.Count; uniqueRepos=$repos.Count; cover
 Write-Output ("stars: " + $withStars.Count + "/" + $repos.Count + " repos covered, snapshot age " + $ageDays + " days")
 
 # ---- 3. 版本函数覆盖（二进制直下仓库）----
-$fn=[IO.File]::ReadAllText((Join-Path $root 'netlify\functions\releases.mjs'),[Text.Encoding]::UTF8)
+$fn=[IO.File]::ReadAllText((Join-Path $root 'scripts\releases-fn-legacy.mjs'),[Text.Encoding]::UTF8)
 $fnRepos=[regex]::Matches($fn,"'([^']+/[^']+)'") | ForEach-Object{$_.Groups[1].Value} | Where-Object{$_ -match '^[a-z0-9-]+/[a-z0-9._-]+$'}
 $report.versionFunction=@{ reposInFunction=@($fnRepos|Select-Object -Unique).Count; note='releases.mjs 实时抓取版本号；本地流水线只校验配置存在' }
 Write-Output ("version function repos: " + @($fnRepos|Select-Object -Unique).Count)

@@ -1,6 +1,6 @@
 // scripts/gen-trending.mjs —— 由 GitHub Actions 定时运行（trending.yml），把热榜快照写成静态 JSON。
-// 逻辑与 netlify/functions/trending.mjs 完全一致（查询、门槛、字段、分类规则），
-// 区别只有：输出到 data/trending-<range>.json，由 Pages 同源分发。
+// 口径唯一真相源（前端 app.js 与 check-build.ps1 都以本文件为准校验）；
+// 旧 Netlify functions/trending.mjs 已随 Netlify 失效移除（2026-12-26，历史副本见 scripts/trending-fn-legacy.mjs）。
 // 本地跑：node scripts/gen-trending.mjs（匿名限额 10 次/分钟，3 个请求没问题；CI 里自动带 GITHUB_TOKEN）。
 import fs from 'node:fs';
 import path from 'node:path';

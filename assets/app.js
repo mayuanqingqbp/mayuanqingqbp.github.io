@@ -93,7 +93,7 @@ function altOf(d){
    实时热榜 —— 主数据源 GitHub 趋势榜（日 / 周 / 月，按窗口内涨星），
    抓不到时退回 GitHub Search API 的「窗口内新建 + 当前星标」口径
    ============================================================ */
-/* 时间窗口：前端与 netlify/functions/trending.mjs、scripts/gen-trending.mjs 三处必须一致（check-build.ps1 会校验）。
+/* 时间窗口：前端与 scripts/gen-trending.mjs（口径唯一真相源）两处必须一致（check-build.ps1 会校验）。
    这组数字现在只用于兜底口径（快照抓不到趋势榜时）；主源是 github.com/trending 的日/周/月榜单，
    由 scripts/gen-trending.mjs 抓成同源快照 data/trending-<档>.json，条目带 gain（窗口内涨星）。
    day 的门槛原先是 200★，实测 Search API 在「近 1 天新建」里一条都返回不出（200/100/50★ 都是 0 条，30★ 只有 2 条），
@@ -107,7 +107,7 @@ const CACHE_KEY='osc-trending-v4', CACHE_TTL=10*60*1000; // v3→v4：热榜主�
 // 缓存按时间窗口分开存，切「今日 / 本周 / 本月」互不覆盖
 function cacheKeyOf(range){return CACHE_KEY+':'+(TREND_RANGES[range]?range:'month');}
 
-// 热榜分类规则：与 netlify/functions/trending.mjs 保持完全一致（check-build.ps1 会校验）
+// 热榜分类规则：与 scripts/gen-trending.mjs 保持完全一致（check-build.ps1 会校验）
 // 短词用词边界匹配，避免 "ai" 命中 "email"/"available" 这类误判。
 const CATEGORIZE_RULES=[
   ['ai',['ai','llm','llms','agent','gpt','inference','diffusion','embedding','neural','machine learning','deep learning','chatbot','whisper','tts','transformer','openai','mistral','llama','rag','reasoning','multimodal','ollama','comfyui','langchain','huggingface','vector database','stable diffusion']],
@@ -155,17 +155,15 @@ function readTrendCache(range){
 const trendInflight={}; let trendFailAt=0;
 // 后台刷新失败后 60 秒内不再自动重试，避免切标签反复打到限流接口；手动「刷新热榜」不受限制
 const TREND_RETRY_GAP=60000;
-// 真正走网络：优先 Netlify Function，失败回退 GitHub API。同一窗口的并发调用共享同一个 Promise。
+// 真正走网络：同源静态快照，失败回退 GitHub API。同一窗口的并发调用共享同一个 Promise。
 function refreshTrending(force,range){
   range=TREND_RANGES[range]?range:state.trendRange;
   if(trendInflight[range]) return trendInflight[range];
   trendInflight[range]=(async()=>{
     let res=null;
     // Pages 架构：热榜数据由 Actions 定时生成为同源静态 JSON（data/trending-<range>.json），
-    // 同源读取对大陆用户比直连 api.github.com 稳；USE_NETLIFY_API=true 保留为函数时代逃生口。
-    if(window.USE_NETLIFY_API===true){
-      try { res = await fetch('/api/trending?range='+range+(force?'&refresh=1':'')); } catch(e) { res = null; }
-    } else {
+    // 同源读取对大陆用户比直连 api.github.com 稳。
+    {
       try { res = await fetch('/data/trending-'+range+'.json',{cache:force?'no-store':'default'}); } catch(e) { res = null; }
     }
     // 服务端函数未部署时重定向会返回 200+HTML；content-type 不是 JSON 就按失败处理，走 GitHub 直连兜底

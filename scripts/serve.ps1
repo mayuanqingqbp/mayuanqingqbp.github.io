@@ -1,12 +1,12 @@
-﻿# 本地预览服务器：按 netlify.toml 发 CSP 等响应头，行为贴近线上。
+﻿# 本地预览服务器：按 _headers 发 CSP 等响应头，行为贴近线上。
 # 由 一键启动.bat 调用；也可手动运行：powershell -ExecutionPolicy Bypass -File scripts\serve.ps1
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot   # 项目根目录（本脚本在 scripts/ 下）
 
-# 从 netlify.toml 读出真实 CSP，让本地预览和线上行为一致（否则测不出 CSP 违规）
-$toml=[IO.File]::ReadAllText((Join-Path $root 'netlify.toml'),[Text.Encoding]::UTF8)
-$cspMatch=[regex]::Match($toml,'(?m)^\s*Content-Security-Policy\s*=\s*"([^"]*)"')
-if(-not $cspMatch.Success){ throw 'CSP not found in netlify.toml' }
+# 从 _headers 读出真实 CSP，让本地预览和线上行为一致（否则测不出 CSP 违规）
+$hdr=[IO.File]::ReadAllText((Join-Path $root '_headers'),[Text.Encoding]::UTF8)
+$cspMatch=[regex]::Match($hdr,'(?m)^\s*Content-Security-Policy:\s*(.+)$')
+if(-not $cspMatch.Success){ throw 'CSP not found in _headers' }
 $CSP=$cspMatch.Groups[1].Value
 
 $listener=New-Object System.Net.HttpListener

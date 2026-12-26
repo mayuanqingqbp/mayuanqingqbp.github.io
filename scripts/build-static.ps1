@@ -387,7 +387,7 @@ span.cat-ico{display:inline-flex;align-items:center;justify-content:center;font-
 .search404 button{font:inherit;font-size:14px;padding:10px 18px;border:1px solid var(--ink);border-radius:0 var(--r-card) var(--r-card) 0;background:var(--ink);color:var(--paper);cursor:pointer}
 .search404 button:hover{background:var(--accent);border-color:var(--accent)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* 兜底隐藏 Netlify 注入的 HUD 浮层；真正的关闭需在 Netlify 后台关 Post processing HUD */
+/* 历史兜底：隐藏旧 Netlify 时代注入的 HUD 浮层残留（Netlify 已失效，规则保留防历史缓存页复现） */
 #nl-badge-frame{display:none!important;position:static!important;width:0!important;height:0!important;pointer-events:none!important}
 @media(max-width:640px){.wrap{padding:0 16px}.top .wrap{padding:8px 16px}article{padding:22px 18px 26px}.related,.idx-list{grid-template-columns:1fr}.brand{font-size:13px}.brand .mark{width:20px;height:20px}}
 /* 手机统一：与首页同为「品牌 + 动作 / 导航」两行，不再叠一条站点页面条 */
@@ -1313,9 +1313,7 @@ WriteUtf8 (Join-Path $root 'robots.txt') $robots
 # ---------- _redirects（旧域名 / 旧 slug 301） ----------
 $rd=New-Object System.Collections.Generic.List[string]
 $rd.Add('# 本文件由 scripts/build-static.ps1 生成，请勿直接手改。')
-$rd.Add('# 旧域名 → 新域名 301 兜底：旧子域若仍路由到本部署，自动跳到 kaibang.net')
-$rd.Add('https://sparkling-sawine-213ab3.netlify.app/*  https://kaibang.net/:splat  301!')
-$rd.Add('https://kaibang.netlify.app/*  https://kaibang.net/:splat  301!')
+$rd.Add('# 旧域名 → 新域名 301 兜底（Netlify 旧域名重定向已随其失效移除，2026-12-26）')
 $rd.Add('')
 $rd.Add('# 指南目录 pretty URL → index.html（本地静态服务器不自动映射目录）')
 $rd.Add('/guides/  /guides/index.html  200')
@@ -1427,18 +1425,18 @@ foreach($f in $htmlFiles){
 $scriptSrc="script-src 'self'"
 foreach($b in $scriptHashes){ $scriptSrc+=" 'sha256-$b'" }
 $csp="default-src 'self'; $scriptSrc; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://api.kaibang.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
-$tomlFile=Join-Path $root 'netlify.toml'
-$t=[IO.File]::ReadAllText($tomlFile,[Text.Encoding]::UTF8)
-$cm=[regex]::Match($t,'(?m)^(\s*Content-Security-Policy\s*=\s*)"[^"]*"')
-if(-not $cm.Success){ throw 'netlify.toml 里找不到 Content-Security-Policy 行' }
-$t=$t.Substring(0,$cm.Index)+$cm.Groups[1].Value+'"'+$csp+'"'+$t.Substring($cm.Index+$cm.Length)
-WriteUtf8 $tomlFile $t
+# CSP 响应头载体：_headers（Cloudflare Pages 原生支持；Netlify 已失效，2026-12-26 起 netlify.toml 移除）
+$hdrFile=Join-Path $root '_headers'
+$t=[IO.File]::ReadAllText($hdrFile,[Text.Encoding]::UTF8)
+$cm=[regex]::Match($t,'(?m)^(\s*Content-Security-Policy:\s*).+$')
+if(-not $cm.Success){ throw '_headers 里找不到 Content-Security-Policy 行' }
+$t=$t.Substring(0,$cm.Index)+$cm.Groups[1].Value+$csp+$t.Substring($cm.Index+$cm.Length)
+WriteUtf8 $hdrFile $t
 
-# ---------- CSP meta：GitHub Pages 上唯一生效的 CSP 载体 ----------
-# Pages 只发文件、不发响应头，netlify.toml 的 [[headers]] 在 Pages 上是惰文件，
-# 所以 CSP 必须同时落进每个 HTML 的 <meta http-equiv>。少了这一步，CI 一重建就会把
-# 手工注入的 meta CSP 全部冲掉（8 个页面模板里只有 <meta charset>，没有 CSP 行）。
-# 与上面 netlify.toml 同口径，只去掉 meta 不被支持的 frame-ancestors（该指令在 meta 里会被浏览器忽略）。
+# ---------- CSP meta：响应头之外的第二层载体 ----------
+# CSP 同时落进每个 HTML 的 <meta http-equiv>，两层口径一致；
+# 少了这一步，CI 一重建就会把手工注入的 meta CSP 全部冲掉（8 个页面模板里只有 <meta charset>，没有 CSP 行）。
+# 与上面 _headers 同口径，只去掉 meta 不被支持的 frame-ancestors（该指令在 meta 里会被浏览器忽略）。
 $metaCsp="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://api.kaibang.net; base-uri 'self'; form-action 'self'; object-src 'none'"
 if($metaCsp -match 'frame-ancestors'){ throw 'meta CSP 不能包含 frame-ancestors' }
 $metaTag='<meta http-equiv="Content-Security-Policy" content="'+$metaCsp+'">'
@@ -1529,14 +1527,14 @@ if(-not $repoMatch.Success){ throw 'assets/repos.js 里找不到 REPOS_DL 数组
 $parsedRepos=$repoMatch.Groups[1].Value | ConvertFrom-Json
 $aRepos=@($parsedRepos | Where-Object { $_.type -eq 'A' -and $_.repo } | ForEach-Object { [string]$_.repo } | Select-Object -Unique)
 $repoList=($aRepos | ForEach-Object { "'"+($_ -replace "'","''")+"'" }) -join ', '
-$fnFile=Join-Path $root 'netlify\functions\releases.mjs'
+$fnFile=Join-Path $root 'scripts\releases-fn-legacy.mjs'
 $fnText=[IO.File]::ReadAllText($fnFile,[Text.Encoding]::UTF8)
 $fnPattern='(?m)^[ \t]*const A_REPOS = \[.*\];$'
 $fnComment='/* 由 build-static.ps1 从 REPOS_DL(type=A) 生成，请勿手改。 */'
 # 幂等：先清掉历史构建留下的同名注释。旧写法只替换 A_REPOS 行、不吃掉上方注释，
 # 导致每构建一次就多一行（曾累积到 24 行），并让每次构建都产生一次无意义提交。
 $fnText=[regex]::Replace($fnText,'(?m)^[ \t]*'+[regex]::Escape($fnComment)+'\r?\n?','')
-if(-not [regex]::IsMatch($fnText,$fnPattern)){ throw 'netlify/functions/releases.mjs 里找不到 A_REPOS 声明' }
+if(-not [regex]::IsMatch($fnText,$fnPattern)){ throw 'scripts/releases-fn-legacy.mjs 里找不到 A_REPOS 声明' }
 $fnNl=if($fnText.Contains("`r`n")){"`r`n"}else{"`n"}
 $fnText=[regex]::Replace($fnText,$fnPattern,($fnComment+$fnNl+'const A_REPOS = ['+$repoList+'];'))
 WriteUtf8 $fnFile $fnText
